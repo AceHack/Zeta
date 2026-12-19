@@ -131,6 +131,49 @@ SeaweedFS additionally: stop only when no Barman backup or WAL archive is mid-fl
 Gitaly: **last, and only on the owner's word that the GitLab upgrade agent is finished.** The default-branch SHA of every project
 in group `flowdent` is recorded before and compared after, plus a clone and a pipeline.
 
+### Relocating an upgraded node's local-path directory
+
+`local-storage-placement.sh` deliberately does nothing on a node whose `/var/lib/zeta-local-storage` already holds
+volumes, so an upgraded node keeps every local-path PV on root until someone moves the **directory** (all of it, at
+once, with the cluster's pods stopped). That is what turned a full blob store into node-wide DiskPressure on
+2026-12-19 ([`BLOB-STORE-FULL-INCIDENT.md`](BLOB-STORE-FULL-INCIDENT.md)). The unit also has to exist: NixOS
+changes reach a node only through `nixos-rebuild`, never through Argo CD.
+
+Order matters: the unit goes in FIRST, so there is no moment at which a reboot could start k3s over an empty
+directory. Run on the node, as root. **Precondition:** every step from 3 on restarts or starts k3s, so on a node
+whose NIC carries more than one address confirm k3s will come back on the address etcd was registered with (see
+"A second, latent failure" in [`BLOB-STORE-FULL-INCIDENT.md`](BLOB-STORE-FULL-INCIDENT.md)) before you stop it.
+
+1. **Check what you have.** `systemctl status zeta-local-storage-placement` (not found = the node predates it) or
+   `journalctl -u zeta-local-storage-placement | grep STAYS-ON-ROOT`; and `findmnt -T /var/lib/zeta-local-storage`
+   (source is the root device). Pick the disk the script would pick: the largest `/var/lib/longhorn-disk*`. Let any
+   in-flight Barman WAL backlog drain first if you can (less to copy), but do not wait on it.
+2. **Install the unit while everything is still running.** Copy `local-storage.nix` and `local-storage-placement.sh`
+   from `nixos/modules/` into `/etc/zeta/full-ai-cluster/nixos/modules/` (`git add -N` the new `.sh`; a flake only
+   sees tracked files) and `nixos-rebuild switch --impure --flake /etc/zeta/full-ai-cluster#<host>`. Build first with
+   `nixos-rebuild build` and `nix store diff-closures /run/current-system ./result`: the only differences should be
+   the script and the unit. The unit may or may not run during the switch (it is `requiredBy` k3s, which is already
+   active); `systemctl cat zeta-local-storage-placement` is the check that it is installed. If it does run on the
+   populated directory it logs `STAYS-ON-ROOT` and exits 0, which is harmless. (Updating the whole of `/etc/zeta` instead pulls in every module change since the
+   install, which is a different and larger decision.)
+3. **Stop everything that writes there.** `systemctl stop k3s`, then run `k3s-killall.sh` as root and let it return
+   (it takes minutes; stopping the unit alone leaves the containers running, still holding the old directory).
+   Do not run it from a shell that cannot take that outage.
+4. **Copy, then prove the copy.** `rsync -aHAX --numeric-ids /var/lib/zeta-local-storage/ <disk>/zeta-local-storage/`,
+   then a second `rsync -aHAXn --itemize-changes` pass that must print nothing, and equal file and byte counts.
+5. **Write the sentinel** (`echo <disk>/zeta-local-storage > /var/lib/zeta-local-storage.placed`; the path is the disk's
+   mount point plus the subdirectory, **no trailing slash**), only after step 4 **and only if k3s is still stopped**
+   (`systemctl is-active k3s` inactive, no `containerd-shim` left). If the node rebooted since step 4, k3s restarted
+   on the root directory and the proof is stale: redo steps 3 and 4. From here a reboot is safe for the *storage*: the
+   unit finds the sentinel, re-places the copy, and refuses to start k3s if that disk is gone.
+6. **Move the old copy onto the data disk, not aside on root.** `mv /var/lib/zeta-local-storage
+   <disk>/zeta-local-storage.pre-relocation`, then `mkdir /var/lib/zeta-local-storage`. Keeping it on root would
+   leave the node as full as before and, on a node that was under DiskPressure, would keep k3s from scheduling
+   anything when it starts. Delete the `.pre-relocation` directory after >= 48 h and with the owner's word, as with
+   the Retained PVs above.
+7. **Mount with the unit, not by hand, then start k3s.** `systemctl restart zeta-local-storage-placement` must log
+   `RE-PLACED`; check `findmnt -T /var/lib/zeta-local-storage` shows the data disk; then `systemctl start k3s`.
+
 ### Single-instance CNPG (`temporal-postgres`, `gitlab-rails-db`) -- why they stay
 
 Moving a one-instance CNPG cluster needs a second instance on the new class and a switchover (`instances: 2`, move, `instances: 1`), or a

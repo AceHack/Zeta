@@ -45,6 +45,26 @@ spec:
           # audit-observability-chain `loki:` check refuses RF > writers).
           commonConfig:
             replication_factor: 1
+          # LOGS EXPIRE, BECAUSE THE BUCKET THEY LIVE IN IS FIXED-SIZE AND SHARED. `loki-chunks` is
+          # in the one SeaweedFS volume (seaweedfs/Application.yaml) that also holds the GitLab
+          # registry and the CNPG WAL + base backups. Loki's retention defaults to OFF, so chunks
+          # only ever accumulated: measured 2026-12-19, 7.6 GB of a 20 GiB volume (the biggest
+          # tenant, ahead of Mimir's 6.3 GB), and when the volume filled it was the backups that
+          # stopped first -- WAL archiving failed, the unarchived WAL piled up on the node's root
+          # disk, and the node tripped DiskPressure (docs/ops/BLOB-STORE-FULL-INCIDENT.md).
+          # `retention_enabled` is what makes the compactor (it runs in loki-backend) delete
+          # expired chunks; `retention_period` alone is silently inert without it, and Loki 3
+          # refuses `retention_enabled` without a `delete_request_store`.
+          compactor:
+            retention_enabled: true
+            delete_request_store: s3
+          # `structuredConfig`, not `limits_config`: the chart defaults `limits_config` to a keyed
+          # map that does not list `retention_period`, which the inert-valuesobject-keys audit
+          # (rightly, for a typo) reads as a key the chart never consumes. structuredConfig is the
+          # chart's own free-form merge into the rendered Loki config, and the render proves it.
+          structuredConfig:
+            limits_config:
+              retention_period: 168h
           auth_enabled: false
           schemaConfig:
             configs:
