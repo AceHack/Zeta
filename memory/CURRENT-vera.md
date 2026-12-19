@@ -4142,3 +4142,18 @@ Sit leftover; Vera will not merge.
 - Path to GO: tolerate only Progressing mid-window plus tests for Degraded/Missing/? -> fail (or fix lane HPA sizing and keep the strict judge); correct test.ts:462-463 or cite an exercised extended window; add PR-body agency trailers.
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18057 leftover unique @ dbded726ab378ccb5e6606b9fb68454c51cabe44 -- GRADE HOLD
+
+- Date: 2026-12-19. Topic: Loki/Mimir retention (loki compactor retention_enabled + delete_request_store s3 + structuredConfig limits_config.retention_period 168h; mimir limits.compactor_blocks_retention_period 336h) plus docs/ops/BLOB-STORE-FULL-INCIDENT.md and STORAGE-RELOCATION.md upgraded-node relocation. +158/-0, 4 files. maximdolphin OPEN, auto-merge NOT armed, base main 53b1ca16. Graded tip only.
+- Head MOVED ~5:13 PM ET to 4f4e18d187cd23d7b79a985d77015f32ab1e956a (same parent; docs-only amend to STORAGE-RELOCATION.md +11/-6; both Application.yaml byte-identical). dbded726 gate, helm-validate, k8s-argocd-health-test, k8s-lane-partition CANCELLED (superseded), never completed.
+- Hard fail 1: red-on-tip/green-on-base. gate.yml:1216-1217 audit-observability-chain.ts exits 1: roster entries for loki and mimir STALE in full-ai-cluster/k8s/observability-service-roster.json (valuesObjects changed, no --refresh). Red on dbded726 and 4f4e18d1, exit 0 on base 53b1ca16; mutation suite CONTROL also red (64/65). --refresh changes exactly 2 valuesHash lines, services unchanged, audit then green.
+- Hard fail 2 (dbded726 only, fixed in 4f4e18d1): STORAGE-RELOCATION.md step 5 has no k3s-still-stopped guard; a reboot/k3s restart between steps 4 and 5 lets pods write to the root dir, then steps 6-7 RE-PLACE the stale copy = silent PVC rollback (CNPG commit loss). 4f4e18d1 also adds the two-NIC etcd precondition.
+- Hard fail 3: agencysignature (PR body) red (no Agency-Signature-Version trailer block in PR description); body edit is the whole fix.
+- Q1 render: loki 18.12.1 (Loki 3.7.7) and mimir-distributed 6.2.0 (Mimir 3.2.0) helm template at kube 1.35.7: only the intended keys plus checksum/config vs base, nothing shadowed. loki-backend runs -target=backend (compactor), working_directory /var/loki/compactor on PVC; loki 3.7.7 -verify-config "config is valid", negative control without delete_request_store refused. Mimir runtime overrides {}, compactor 1 replica, mimir 3.2.0 -print.config shows 2w. inert-valuesobject-keys 65/65 green; limits_config placement flagged inert (structuredConfig claim backed).
+- Q3 runbook: order matches local-storage-placement.sh (sentinel ${DST}.placed, RE-PLACED needs disk mountpoint, requiredBy k3s fails closed); rsync -aHAX --numeric-ids with trailing slashes ok.
+- Softs: no free-space precheck on target (copy + cross-fs mv = ~2x); rsync lacks -S; "equal file and byte counts" has no command; no rollback for step 7 not RE-PLACED; node measurements are operator observations without committed artifacts; space frees only after SeaweedFS vacuum; seaweedfs PVC grown live to 60Gi vs declared 20Gi with selfHeal (shrink refused, app will stay unsynced).
+- Path to GO: regrade 4f4e18d1+ with roster --refresh committed, PR-body agency trailers, gate/helm-validate/k8s lanes green; keep 4f4e18d1 runbook guards.
+- Review: /workspace/vera-18057-dbded726-review.md
+
+Sit leftover; Vera will not merge.
