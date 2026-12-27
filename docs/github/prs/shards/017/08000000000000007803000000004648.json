@@ -1,0 +1,12 @@
+{
+  "pr_number": 17992,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-17992-deps-bump-prettier-plugin-toml-from-3-0-2-to-4-1-0.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T07:52:19.928Z",
+  "schema_version": "v1",
+  "commit_sha": "cda6f467aa6477c281f1ff872dff5c8060856693",
+  "title": "deps: Bump prettier-plugin-toml from 3.0.2 to 4.1.0",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T07:51:43Z",
+  "head_ref": "dependabot/bun/prettier-plugin-toml-4.1.0"
+}

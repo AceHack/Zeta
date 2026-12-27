@@ -1,0 +1,12 @@
+{
+  "pr_number": 18041,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18041-deps-bump-xunit-runner-visualstudio-from-3-1-5-to-4-0-2.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T07:51:16.145Z",
+  "schema_version": "v1",
+  "commit_sha": "9c4933500f4a8b2e8e360fdd30bbd9aaaaf060b2",
+  "title": "deps: Bump xunit.runner.visualstudio from 3.1.5 to 4.0.2",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T07:50:31Z",
+  "head_ref": "dependabot/nuget/xunit.runner.visualstudio-4.0.2"
+}

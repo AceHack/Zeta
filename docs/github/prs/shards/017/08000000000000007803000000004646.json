@@ -1,0 +1,12 @@
+{
+  "pr_number": 17990,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-17990-deps-bump-stylelint-from-17-16-0-to-18-0-0.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T07:57:18.802Z",
+  "schema_version": "v1",
+  "commit_sha": "af79f46a87403c51bbf9ab62c483ae8259fccf1d",
+  "title": "deps: Bump stylelint from 17.16.0 to 18.0.0",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T07:56:45Z",
+  "head_ref": "dependabot/bun/stylelint-18.0.0"
+}
