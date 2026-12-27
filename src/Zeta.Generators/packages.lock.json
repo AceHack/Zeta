@@ -4,9 +4,9 @@
     ".NETStandard,Version=v2.0": {
       "Meziantou.Analyzer": {
         "type": "Direct",
-        "requested": "[3.0.318, )",
-        "resolved": "3.0.318",
-        "contentHash": "H3nJiK34glwVICWp6EnhQLgftwXvIIMwVFbafG5CXVlnFqXfNN5PToDdNmw7bFzEXfMHE6zwAT8Am89c9W8ThQ=="
+        "requested": "[3.0.363, )",
+        "resolved": "3.0.363",
+        "contentHash": "w7zFwgmsRGO9PIBgwt3w/PxH4xJR9L8GwdfJ14gvaFeKPqbkYXzf1P3sMUYZnfsxklnBcDtE1C09cIJHiyHu2A=="
       },
       "Microsoft.CodeAnalysis.Analyzers": {
         "type": "Direct",
