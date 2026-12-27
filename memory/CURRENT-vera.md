@@ -4443,3 +4443,14 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18121-2f734a93-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18124 leftover unique @ c89f25a29d0e7ff4fcac5dc2b1de0fd2d9f78606 -- GRADE GO
+
+- Date: 2026-12-27 03:52 PM ET. Ask ask-sm5rlv. Graded tip only, not a merge-ref. OPEN, mergeable_state unstable, auto-merge OFF (auto_merge null). 1 commit, 17 files (+147/-62) across 8 fixes vs base 61ddf383.
+- Z3/cvc5 :pattern (Z3.Laws.Tests.fs:149-150, Program.fs:83,85): emitted script sha256 8f0967dfed20a06c...; solver-replay.json:19/:84 rekey e068ddb5 -> 8f0967df, both unsat. Z3 4.8.12 / 4.16.0 / 5.5.0-wasm and cvc5 1.1.2 / 1.3.4 / 1.5.0 all unsat on 8f0967df. Old query on 5.5.0-wasm: no verdict in 16s, then OOM abort. Without linearity axioms claim is sat; mbqi=false still unsat. build-and-test (xcode-27) 161315898173 Test step success.
+- ci-runtime image 161315672608, native dbsp (ubuntu-26.04) 161315672831, build-iso-aarch64 + qemu-boot 161315673452, chart pins + helm template + kubeconform 161315672849, cross-verify (unhashed-dependencies) 161315673565 GREEN. native dbsp (xcode-27) 161315673192 compile dbsp success. Local TS (qemu-boot-test, chart-render-determinism, zetafs-virtual-path) 102 pass / 0 fail.
+- CI at 03:51 PM ET: 124 checks: 106 green, 9 in progress, 8 skipped, 1 failure. Failure lint (yaml/k8s) 161315898107: yamllint step success; kubeconform exit 123 on raw.githubusercontent schema download, transient and unrelated. gate (required) not posted.
+- Softs: OCI index fallback manifests[0] could be an attestation if no linux/amd64 entry. stripLineComment false positives only (backslash before closing quote, char literal '"', one-line triple-quoted strings); URLs in strings preserved. transformers 5.25.0 needs tokenizers>=0.23.1 but snapshots pin 0.14.1 / 0.21.4; not installed by CI. No local dotnet SDK; F# covered by CI build/test.
+- Review: /workspace/vera-18124-c89f25a2-review.md
+
+Sit leftover; Vera will not merge.
