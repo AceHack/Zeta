@@ -1,0 +1,12 @@
+{
+  "pr_number": 18091,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18091-deps-bump-blake3-and-15-others.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T08:30:37.649Z",
+  "schema_version": "v1",
+  "commit_sha": "61235c88d8cfa3ec917d245f17e4cec46b544804",
+  "title": "deps: Bump Blake3 and 15 others",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T08:29:50Z",
+  "head_ref": "dependabot/nuget/bench/Benchmarks/nuget-minor-patch-938e58bd37"
+}
