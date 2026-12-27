@@ -1,0 +1,12 @@
+{
+  "pr_number": 18006,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18006-chore-deps-bump-opentelemetry-api-from-1-45-1-to-1-45-2-in-src-interp-python-in-.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T06:12:16.512Z",
+  "schema_version": "v1",
+  "commit_sha": "efc8cb9551c6dbe4b08fbc81cee0d9342b84a379",
+  "title": "chore(deps): Bump opentelemetry-api from 1.45.1 to 1.45.2 in /src/Interp.Python in the uv group across 1 directory",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T06:11:31Z",
+  "head_ref": "dependabot/uv/src/Interp.Python/uv-5b7683a66b"
+}

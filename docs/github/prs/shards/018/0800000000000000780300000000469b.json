@@ -1,0 +1,12 @@
+{
+  "pr_number": 18075,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18075-deps-bump-axios-from-1-21-0-to-1-22-0-in-src-renderers-website.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T06:17:26.217Z",
+  "schema_version": "v1",
+  "commit_sha": "c5814be19cd821d9556daedcb3a75bb99d16f941",
+  "title": "deps: Bump axios from 1.21.0 to 1.22.0 in /src/Renderers/website",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T06:16:41Z",
+  "head_ref": "dependabot/npm_and_yarn/src/Renderers/website/axios-1.22.0"
+}

@@ -1,0 +1,12 @@
+{
+  "pr_number": 18061,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18061-deps-bump-the-uv-minor-patch-group-across-1-directory-with-6-updates.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T06:30:14.800Z",
+  "schema_version": "v1",
+  "commit_sha": "48f910254ec7ceb91bcd9203431f56480ce5b2a3",
+  "title": "deps: Bump the uv-minor-patch group across 1 directory with 6 updates",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T06:29:37Z",
+  "head_ref": "dependabot/uv/src/Core.Python/uv-minor-patch-29eac891c9"
+}

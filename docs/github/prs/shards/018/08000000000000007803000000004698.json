@@ -1,0 +1,12 @@
+{
+  "pr_number": 18072,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18072-deps-bump-vite-from-8-3-7-to-8-4-6-in-demo-identity-dla-site.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T06:14:24.721Z",
+  "schema_version": "v1",
+  "commit_sha": "aae945444fae23fec36dcc5ab1e0086d37722c60",
+  "title": "deps: Bump vite from 8.3.7 to 8.4.6 in /demo/identity-dla-site",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T06:13:38Z",
+  "head_ref": "dependabot/npm_and_yarn/demo/identity-dla-site/vite-8.4.6"
+}
