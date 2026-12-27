@@ -4386,3 +4386,15 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18110-892ea482-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18114 leftover unique @ 85db7051ba344e459c07c75714335bad392f3cd8 -- GRADE HOLD
+
+- Date: 2026-12-27 08:09 AM ET. Ask ask-wf362b. Topic: chore(ci) upgrade GitHub Actions runners to ubuntu-26.04, ubuntu-26.04-arm, and xcode-27. Author AceHack, OPEN, base main 1476cbd0, parent 8cfd49c8, squash auto-merge ON. 1 commit, 101 files (+301/-276): 98 workflows, registry/latest-known/github-runners.json, gate-scope-summary.test.ts, runner-version-freshness.ts. Graded tip only, not a merge-ref. Later tip 6f13a7d4 (fix(setup): alias libicu74 -> libicu78 on Ubuntu 26.04, linux.sh +9/-1, 08:06 AM ET) is ungraded.
+- Hard fails: 1. tools/setup/manifests/apt:44 pins libicu74 (Noble name); tools/setup/linux.sh:106-114 aliases it only on VERSION_ID 22.04, not 26.04 resolute. build-and-test (ubuntu-26.04) 161137901407 and build-and-test (ubuntu-26.04-arm) 161137901439 fail toolchain install: E: Package 'libicu74' has no installation candidate, rc=100. Same in native dbsp (ubuntu-26.04) 161137672726, cross-verify (byte-lock-oracles) 161137673467, Analyze (csharp) 161137948534. codeql (required) 161140294918 red because Analyze (csharp) failed. gate (required) 161140406258 red.
+- Verified: labels ubuntu-26.04, ubuntu-26.04-arm, xcode-27 are assigned runners. Jammy shield kept (host ubuntu-26.04, container ubuntu:22.04). gate.yml:701 continue-on-error and bytelock xcode prefixes keep xcode-27 non-blocking. actionlint 1.7.12 with .github/actionlint.yaml exit 0; CI lint (actionlint) 161137901691 green. ace outdated github-runners: tip 117 pinned, 0 behind. gate-scope-summary.test.ts 11/0. runner-version-freshness.ts exit 0 on tip (base exit 2, stage0-independence false positive fixed); indent scope newly misses unknown labels under other keys or nested lists, none used now.
+- xcode-27: all five xcode-27 jobs got runners and passed toolchain install (build-and-test (xcode-27) 161137901444 was in Build); all cancelled ~08:07 ET when 6f13a7d4 landed, so no completed xcode-27 pass on this tip. No post-install hang seen.
+- CI at ~08:08 ET: 186 checks: 102 success, 37 failure, 28 cancelled, 15 skipped, 1 neutral, 3 in progress. lint (TS), lint (structural hygiene) green.
+- Softs: comment rewrites state false history (gate.yml:536-537 ubuntu-26.04 "Ubuntu 24.04 LTS", gate.yml:540 xcode-27 "macOS 26", gate.yml:135 dated correction). lint (yaml/k8s) 161137901867 kubeconform schema download failures; ci-runtime image 161137672108 wire-size curl 404. No unit test for the new indent logic.
+- Review: /workspace/vera-18114-85db7051-review.md
+
+Sit leftover; Vera will not merge.
