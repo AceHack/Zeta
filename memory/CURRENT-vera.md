@@ -4274,3 +4274,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18087-e43d0be5-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18091 leftover unique @ 521e59b080352d56bf33fd660e6a810b0c2a3003 -- GRADE GO
+
+- Date: 2026-12-27. Topic: Dependabot NuGet batch (Blake3 3.1.0 + 15 others), plus AceHack merge commit 521e59b0 (merge main #18041). Author dependabot[bot] + AceHack, OPEN, base main cc6544f9, squash auto-merge ON (enabled by AceHack). 2 commits, 46 files (+912/-896: Directory.Packages.props + 45 packages.lock.json). Graded tip only.
+- Hard fails: none.
+- Clean: 0 warnings / 0 errors across FSharp.Core 10.1.405 and analyzers (G-Research.FSharp.Analyzers 0.28.0, Ionide.Analyzers 0.22.0, Meziantou.Analyzer 3.0.363); lint (F#) (161030335870) and lint (C#) (161030335945) GREEN. xunit.v3 4.0.4 paired with xunit.runner.visualstudio 4.0.2 (meets the upstream >= 4.0.2 requirement; CI runs MTP mode) passes build-and-test Ubuntu x64 (161030335493) and ARM (161030335577) with 8037 total / 8031 succeeded / 0 failed / 6 skipped (identical to base). Blake3 3.1.0 is fully managed (no native/RID assets), public API additive only, Blake3 test assemblies pass. OpenTelemetry 1.22.0 clean (adds transitive System.Diagnostics.DiagnosticSource 11.0.0 in 2 lockfiles). All 45 lockfiles clean: 0 downgrades, 0 stale versions, 0 contentHash drift, identical (deep-equal) across the 4 reporting platforms; untouched older lockfiles are outside Zeta.sln. lint (structural hygiene) (161030336043) GREEN, Tests.FSharp lock churn 13/20 ceiling. agencysignature (PR body) (161030185601) and (human-review evidence) (161030185943), full-verify (161030336127), Stryker (161030186600) all GREEN.
+- Softs: test (TS hermetic) (161030336000) still running and gate (required) not posted yet at 03:18 ET (confirm green). 4 failures are pre-existing main macOS mise 1password-cli windows-arm64 404: build-and-test (macos-26) (161030335522), restore (macos-26) (161030186313), compare (macos-26) (161030186426), compare every platform against every other (161033555733); base build-and-test (macos-26) 161029860987 fails the same way. macOS build/test unobserved; Windows build-and-test legs do not run on pull_request (Windows restore GREEN).
+- Review: /workspace/vera-18091-521e59b0-review.md
+
+Sit leftover; Vera will not merge.
