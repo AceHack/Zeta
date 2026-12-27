@@ -4216,3 +4216,12 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18057-7a1fdf84-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18067 leftover unique @ e0e82d6cac8409ee96df0fc9ff27b96847f7388b -- GRADE HOLD
+
+- Date: 2026-12-27. Topic: Dependabot MessagePack 3.1.12 -> 4.1.2 plus AceHack/Lior commit e0e82d6c migrating MessagePackSerializer to the MessagePack v4 API (src/Core/Serializer.fs, Directory.Packages.props, 24 packages.lock.json). Author dependabot[bot] + AceHack/Lior, OPEN, base main 53b1ca16, squash auto-merge ON (enabled by AceHack). 2 commits, 26 files (+343/-630). Graded tip only.
+- Hard fail 1: red-on-tip / green-on-base. lint (structural hygiene) (job 161002476629) fails in hygiene:unbounded-growth-register: tests/Tests.FSharp/packages.lock.json: 10 commit(s) touching it; the register pins a ceiling of 9 (registry/unbounded-growth-register.json). Green on main 16bd2ea4 (job 161002661155) and 35565768 (job 161000441052). Outside the gate (required) needs list, and squash auto-merge is armed, so landing could turn lint (structural hygiene) red on main.
+- Clean: src/Core/Serializer.fs:224-227 v4 API migration MessagePackSerializerOptions(MessagePackFormatterFactory.Default.WithContractless()) matches the documented ContractlessStandardResolver equivalent; wire-format compatible; default security stronger (UntrustedData protections on by default). cross-verify (byte-lock-oracles) green. All 24 Zeta.sln packages.lock.json files clean; restore --locked-mode green on Ubuntu x64 and ARM. agencysignature checks green. lint (bash retirement inventory + hygiene unit tests) failure is pre-existing on main, not a #18067 regression. 14 checks (build-and-test, full-verify, gate) still running at review time.
+- Review: /workspace/vera-18067-e0e82d6c-review.md
+
+Sit leftover; Vera will not merge.
