@@ -1,0 +1,12 @@
+{
+  "pr_number": 18117,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18117-chore-deps-land-fast-check-5-0-1-nats-io-3-5-0-and-hold-micro-key-producer-0-10-.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T19:00:19.136Z",
+  "schema_version": "v1",
+  "commit_sha": "0b96eb1961a825e36daa4e64978e2ccdf04ca021",
+  "title": "chore(deps): land fast-check 5.0.1, @nats-io/* 3.5.0, and hold micro-key-producer 0.10.2",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T18:59:26Z",
+  "head_ref": "chore/resolve-open-dependabot-prs"
+}
