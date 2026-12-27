@@ -89,7 +89,7 @@ concurrency:
 jobs:
   rebuild:
     name: rebuild the git-native inverted index
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # ~30 s to build at the 2026-08-23 corpus; the rest is the installer, whose
     # apt wall budget this timeout is the ceiling on (audit-apt-budget-fits-job-
     # timeout.ts). A timeout is a cap, not a reservation.

@@ -28,7 +28,7 @@ on:
     # 2. Everything this lane could drift against is PINNED IN-REPO: kind
     #    0.31.0 / kubectl 1.36.1 / helm 4.2.0 (.mise.full.toml), argo-cd chart
     #    7.7.10, Gateway API v1.2.1 (vendored CRDs). What is NOT pinned is the
-    #    substrate underneath: the `ubuntu-24.04` runner image (Docker,
+    #    substrate underneath: the `ubuntu-26.04` runner image (Docker,
     #    containerd, kernel, cgroup layout), live registry + helm-repo
     #    availability, and main-branch changes outside this workflow's `paths`
     #    filter — `tools/setup/**` is notably absent from it, so an
@@ -417,7 +417,7 @@ jobs:
     env:
       ZETA_HOST_TIER: full
       MISE_ENV: full
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 12
     steps:
       - name: Checkout
@@ -857,7 +857,7 @@ jobs:
       #
       # `--measure-runner` first, and it is the load-bearing half: the envelope
       # in storage-profiles.json records GitHub's PUBLISHED spec for a hosted
-      # ubuntu-24.04 standard runner (4 vCPU / 16 GB), which is a vendor claim
+      # ubuntu-26.04 standard runner (4 vCPU / 16 GB), which is a vendor claim
       # and not a measurement. This step reads /proc on the actual runner and
       # exits 1 when the real machine is smaller than the record. Without it
       # every "it fits" the budget prints is arithmetic against a machine
@@ -977,7 +977,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04, ubuntu-24.04-arm]
+        runner: [ubuntu-26.04, ubuntu-26.04-arm]
     # k8s lane NEEDS .mise.full.toml (k3d/kubectl/helm) at install AND run time — job-level
     # env, never step-level (the shim resolve needs MISE_ENV=full; workitem 081KTWQZY7F).
     env:
@@ -1045,8 +1045,8 @@ jobs:
       # GitHub ever ships a smaller image, this is where it surfaces.
       #
       # ARMED as of run 32585090483, which is what the first (report-only) pass
-      # bought. It measured 77.06 GiB available on `ubuntu-24.04` and 99.02 GiB
-      # on `ubuntu-24.04-arm` -- one filesystem, no /mnt -- against a declared
+      # bought. It measured 77.06 GiB available on `ubuntu-26.04` and 99.02 GiB
+      # on `ubuntu-26.04-arm` -- one filesystem, no /mnt -- against a declared
       # 14. The catalogue's disk row now reads 70 GiB, a conservative floor
       # beneath both, so this step convicts on a materially smaller machine and
       # not on ordinary runner-image variation.
@@ -1113,7 +1113,7 @@ jobs:
         # WHY THIS IS GUARDED (081M24HZCYN087G0R002MT55TV). `if: always()` means this
         # step also runs when the TOOLCHAIN INSTALL failed -- and then there is no
         # `bun`, so it died with `bun: command not found` and exit 127. Measured
-        # 2026-09-10 on `live kind ArgoCD health (ubuntu-24.04-arm)`, run
+        # 2026-09-10 on `live kind ArgoCD health (ubuntu-26.04-arm)`, run
         # 34427150482: the job showed TWO reds, and the LAST one -- the one a reader
         # sees first -- was the missing bun. The actual cause was five steps earlier,
         # a GitHub attestation-service 503 that stopped `mise install`.
@@ -1206,7 +1206,7 @@ jobs:
   # config parses and the profile is accepted by k3d 5.8.3. Kubeconfig extraction
   # then FAILED, because k3d copies the file out of the container and podman on
   # macOS does not serve that copy. That is a runtime+platform limitation and it is
-  # NOT evidence about ubuntu-24.04 + docker, which is what this job runs. So the
+  # NOT evidence about ubuntu-26.04 + docker, which is what this job runs. So the
   # local run proves the profile is well-formed and proves nothing about the lane.
   # This job's first CI run is the first real measurement.
   live-k3d:
@@ -1217,7 +1217,7 @@ jobs:
       matrix:
         # x64 only to start. arm is a second axis on an unmeasured lane; add it
         # once this one has a green run, so a failure names one variable.
-        runner: [ubuntu-24.04]
+        runner: [ubuntu-26.04]
     env:
       ZETA_HOST_TIER: full
       MISE_ENV: full
@@ -1587,7 +1587,7 @@ jobs:
   #     (https://kind.sigs.k8s.io/docs/user/configuration/), and Cilium documents
   #     the kind install path (https://docs.cilium.io/en/stable/installation/kind/);
   #   * cilium/cilium's own .github/workflows/conformance-clustermesh.yaml runs
-  #     kind on GitHub-hosted ubuntu-24.04 with encryption.type=wireguard, so the
+  #     kind on GitHub-hosted ubuntu-26.04 with encryption.type=wireguard, so the
   #     WireGuard kernel path is exercised upstream on this runner image.
   #
   # WHAT IT DOES NOT CLAIM. On one node WireGuard encrypts nothing -- pod traffic
@@ -1607,7 +1607,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04]
+        runner: [ubuntu-26.04]
     env:
       ZETA_HOST_TIER: full
       MISE_ENV: full
@@ -1784,7 +1784,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04]
+        runner: [ubuntu-26.04]
     env:
       ZETA_HOST_TIER: full
       MISE_ENV: full
@@ -2014,7 +2014,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [ubuntu-24.04]
+        runner: [ubuntu-26.04]
     env:
       ZETA_HOST_TIER: full
       MISE_ENV: full
@@ -2099,8 +2099,8 @@ jobs:
       # GitHub ever ships a smaller image, this is where it surfaces.
       #
       # ARMED as of run 32585090483, which is what the first (report-only) pass
-      # bought. It measured 77.06 GiB available on `ubuntu-24.04` and 99.02 GiB
-      # on `ubuntu-24.04-arm` -- one filesystem, no /mnt -- against a declared
+      # bought. It measured 77.06 GiB available on `ubuntu-26.04` and 99.02 GiB
+      # on `ubuntu-26.04-arm` -- one filesystem, no /mnt -- against a declared
       # 14. The catalogue's disk row now reads 70 GiB, a conservative floor
       # beneath both, so this step convicts on a materially smaller machine and
       # not on ordinary runner-image variation.
@@ -2481,7 +2481,7 @@ jobs:
   # "If `useEmulation` is enabled, `qemu` will be used for software emulation, in
   # case that hardware emulation via `/dev/kvm` is unavailable." The recipe here
   # is upstream's own: kubevirt/kubevirt.core's .github/workflows/integration.yml
-  # runs on `ubuntu-latest` + helm/kind-action and its hack/e2e-setup.sh applies
+  # runs on `ubuntu-26.04` + helm/kind-action and its hack/e2e-setup.sh applies
   # exactly this merge patch when nested virt is off, then waits
   # `--for=condition=Available kubevirt kubevirt`.
   #
@@ -2496,7 +2496,7 @@ jobs:
     env:
       ZETA_HOST_TIER: full
       MISE_ENV: full
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 40
     steps:
       - name: Checkout

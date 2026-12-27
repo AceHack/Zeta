@@ -56,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-26]
+        os: [ubuntu-26.04, xcode-27]
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout Zeta
@@ -134,7 +134,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-26]
+        os: [ubuntu-26.04, xcode-27]
         pair:
           - rust: "1.97.0"
             expect: ice

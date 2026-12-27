@@ -236,7 +236,7 @@ jobs:
     name: Path gate
     # Timeout basis: observed med 1.1m / p90 5.0m / max 7.5m (n=39); no install.sh in this job.
     timeout-minutes: 15
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
       actions: read
@@ -449,13 +449,13 @@ jobs:
     # checks to actually appear on the PR — the merge gate kept
     # showing "Code quality results are pending for 4 analyzed
     # languages." Reverted to running the matrix on PR + push +
-    # schedule; cadence-fast-revisit deferred. macos-26 build +
+    # schedule; cadence-fast-revisit deferred. xcode-27 build +
     # Windows legs in gate.yml stay on the per-merge cadence
     # because they don't trip the same gate.
     name: Analyze (${{ matrix.language }})
     needs: path-gate
     if: needs.path-gate.outputs.code_changed == 'true'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
 
     permissions:
@@ -692,8 +692,8 @@ jobs:
           # Measured 2026-08-26T09:0xZ on the itemised `actions/caches` endpoint:
           # the SAME `Directory.Packages.props` digest was charged twice, as
           # `nuget-Linux-c922cac0...` (357 MB) and `nuget-Linux-ARM64-c922cac0...`
-          # (358 MB). This job runs on ubuntu-24.04 (Linux/X64), the same image and
-          # the same `full` tier as gate.yml's ubuntu-24.04 leg, so it is a
+          # (358 MB). This job runs on ubuntu-26.04 (Linux/X64), the same image and
+          # the same `full` tier as gate.yml's ubuntu-26.04 leg, so it is a
           # legitimate CO-WRITER of the unified key and stays read-write --
           # unlike low-memory.yml's ubuntu-slim lane, which writes a reduced-tier
           # SUBSET and is restore-only for exactly that reason.
@@ -867,7 +867,7 @@ jobs:
     #
     # Noisy-but-present beats quiet-but-absent. Every time.
     if: always()
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read

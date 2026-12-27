@@ -13,7 +13,7 @@
 #
 # Discipline mirrors build-ai-cluster-iso.yml (per the canonical
 # install-test workflow pattern):
-#   - Runner pinned to ubuntu-24.04 (NOT -latest)
+#   - Runner pinned to ubuntu-26.04 (NOT -latest)
 #   - Third-party actions SHA-pinned with trailing # vX.Y.Z comments
 #   - permissions: contents: read at workflow level
 #   - Concurrency: workflow-scoped, cancel-in-progress for PRs
@@ -126,7 +126,7 @@ concurrency:
 jobs:
   docker-test:
     name: docker-nixos-install-sh-test
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # 081KSKBP80008QG0R000E3RKPK Phase 1 Dockerfile validation steps include: install.sh
     # full run + mise install + bun = 1.3.x check + claude-code install
     # + gh nix-shell. Cold-cache run ~5-10 min upper bound; warm-cache

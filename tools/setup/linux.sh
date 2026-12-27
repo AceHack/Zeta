@@ -99,7 +99,8 @@ elif [ -f "$APT_MANIFEST" ]; then
   # that silently vanished would be the absent-check failure this repo refuses.
   PKGS="$(zeta_filter_manifest_by_tier "$APT_MANIFEST" | tr '\n' ' ')"
   # manifests/apt canonical names target Ubuntu 24.04 (Noble). Map to jammy
-  # equivalents so install.sh works on 22.04 dev boxes / cloud VMs too.
+  # (22.04) and resolute (26.04) equivalents so install.sh works across all
+  # supported Ubuntu LTS releases.
   if [ -f /etc/os-release ]; then
     # shellcheck disable=SC1091
     . /etc/os-release
@@ -114,6 +115,13 @@ elif [ -f "$APT_MANIFEST" ]; then
             ;;
         esac
       done
+    elif [ "${ID:-}" = "ubuntu" ] && [ "${VERSION_ID:-}" = "26.04" ]; then
+      case " $PKGS " in
+        *" libicu74 "*)
+          echo "↻ apt package alias: libicu74 → libicu78 (Ubuntu 26.04 resolute)"
+          PKGS="${PKGS//libicu74/libicu78}"
+          ;;
+      esac
     fi
   fi
   if [ -n "$PKGS" ]; then

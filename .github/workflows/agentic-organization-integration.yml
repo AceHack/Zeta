@@ -41,7 +41,7 @@ concurrency:
 jobs:
   integration:
     name: agentic-organization (integration vs real Cockroach + NATS)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # 25 minutes: two container pulls plus a 120s Cockroach readiness ceiling plus
     # install.sh's apt budget. A runaway cap, not a budget.
     timeout-minutes: 25

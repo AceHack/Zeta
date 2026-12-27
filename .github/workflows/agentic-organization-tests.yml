@@ -59,7 +59,7 @@ concurrency:
 jobs:
   unit:
     name: agentic-organization (unit + contract suite)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # 12 minutes: this job runs tools/setup/install.sh, so its timeout is the ceiling on
     # the installer's apt wall budget (audit-apt-budget-fits-job-timeout.ts). The suite
     # itself measures 5 seconds; a timeout is a cap, not a reservation.

@@ -14,11 +14,11 @@ name: interp-lane
 # COST, MEASURED (2026-08-25, wheel Content-Length), which is why it is
 # path-filtered rather than run on every PR:
 #
-#   ubuntu-24.04     torch 2.13.0+cpu  191.8 MB   (this job)
-#   ubuntu-24.04-arm torch 2.13.0+cpu  155.0 MB
-#   macos-26         torch 2.13.0      111.2 MB   CPU + MPS
+#   ubuntu-26.04     torch 2.13.0+cpu  191.8 MB   (this job)
+#   ubuntu-26.04-arm torch 2.13.0+cpu  155.0 MB
+#   xcode-27         torch 2.13.0      111.2 MB   CPU + MPS
 #
-# Estimated spend: ~6 min/run on one ubuntu-24.04 runner. It fires only when
+# Estimated spend: ~6 min/run on one ubuntu-26.04 runner. It fires only when
 # the lane or this file changes -- call it 4 runs/month at the current rate of
 # change on `src/Interp.Python/**`, so ~24 CI-minutes/month. If the lane starts
 # changing daily, revisit; a path-filtered job whose path changes constantly is
@@ -28,7 +28,7 @@ name: interp-lane
 # to prove a portability property nothing in this lane currently depends on: no
 # code here is platform-conditional except the torch index selection, and THAT
 # is asserted from the committed lock by `test_linux_resolves_the_cpu_wheel`
-# without downloading anything. When a test needs MPS, a macos-26 axis earns its
+# without downloading anything. When a test needs MPS, a xcode-27 axis earns its
 # slot then.
 
 on:
@@ -60,7 +60,7 @@ jobs:
   interp-tests:
     name: interp lane (drift check)
     timeout-minutes: 25
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

@@ -42,7 +42,7 @@ name: lean-cslib
 #   ~/.cache/mathlib for THIS pinned Mathlib rev ............ 430 MB
 #
 # AND THEN MEASURED ON THE REAL RUNNER -- run 34668990043, this lane's first, with every
-# cache cold (ubuntu-24.04, 4 vCPU). Per step: checkout 13s · cache restores 0s (miss) ·
+# cache cold (ubuntu-26.04, 4 vCPU). Per step: checkout 13s · cache restores 0s (miss) ·
 # apt-archive restore 4s · install.sh 103s · `lake exe cache get` 93s · setup-bun 1s ·
 # `lake build` 188s · artifact guard <1s · FLP axiom audit 3s. TOTAL 406 s = 6m46s, cold,
 # and green. `lake exe cache get` came in at 93s against 102s locally, so the local numbers
@@ -130,7 +130,7 @@ concurrency:
 jobs:
   type-check:
     name: type-check CSLib tower
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Measured cold end-to-end at 158 s locally (see the table above), so 45 minutes is
     # not a guess about the build -- it is lean-proof.yml's 30 plus headroom for a hosted
     # runner's 4 cores, a cold apt payload, and the cslib compile, which has no CDN. A

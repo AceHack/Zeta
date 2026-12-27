@@ -59,7 +59,7 @@ concurrency:
 jobs:
   audit:
     name: audit actions/cache paths vs git ls-files
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # 12 minutes, not 5: this job runs tools/setup/install.sh, so its timeout is
     # the CEILING on the installer's apt wall budget (audit-apt-budget-fits-job-
     # timeout.ts). At 5 minutes these three cadence jobs pinned that budget to

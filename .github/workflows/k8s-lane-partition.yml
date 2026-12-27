@@ -5,7 +5,7 @@
 # ----------------------------
 # `full-ai-cluster/k8s/storage-profiles.json` measures all 47 Applications at
 # 3941m / 15406Mi / 74.26 GiB of images at the `dev` rung, against a hosted
-# `ubuntu-24.04` runner's 2500m / 9216Mi / 66 GiB of unreserved capacity. CPU
+# `ubuntu-26.04` runner's 2500m / 9216Mi / 66 GiB of unreserved capacity. CPU
 # is over by 1.58x and disk by 1.13x. So "test every chart" is not reachable on
 # one hosted runner at any CPU ladder — a ladder cannot shrink an image.
 # Sharding is the only route.
@@ -133,7 +133,7 @@ jobs:
     env:
       ZETA_HOST_TIER: full
       MISE_ENV: full
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     outputs:
       matrix: ${{ steps.derive.outputs.matrix }}
@@ -224,7 +224,7 @@ jobs:
     env:
       ZETA_HOST_TIER: full
       MISE_ENV: full
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Install (~5) + pull/measure (~5) + kind+Cilium bring-up and ArgoCD sync (<=40,
     # the harness's 2400s, matching the passing included jobs) + vault init +
     # diagnostics. The old 30 covered only the first two.

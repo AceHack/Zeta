@@ -59,7 +59,7 @@
 # (`Microsoft.FSharp.NetSdk.targets`, gated by `DisableImplicitLibraryPacksFolder`)
 # and that .nupkg is built per platform.
 #
-# And it is not even stable per platform: macos-26 produced a FOURTH value in the
+# And it is not even stable per platform: xcode-27 produced a FOURTH value in the
 # second run, same SDK and same commit, ~30 minutes later. Four distinct hashes
 # for one resolved version, and one leg not self-consistent across runs. So this
 # lane fails until that is FIXED, not waived. A red run here is the standing finding, not a flake, and it should
@@ -110,7 +110,7 @@ env:
   # One roster, read by the matrix and by the compare job's expectation. Kept as
   # a literal in both places would be two rosters and eventually one of them
   # would drift; this is the single spelling.
-  EXPECTED_PLATFORMS: "ubuntu-24.04,ubuntu-24.04-arm,macos-26,windows-2025,windows-11-arm"
+  EXPECTED_PLATFORMS: "ubuntu-26.04,ubuntu-26.04-arm,xcode-27,windows-2025,windows-11-arm"
 
 jobs:
   restore:
@@ -122,7 +122,7 @@ jobs:
       # cancelling the others would throw away the comparison entirely.
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-26, windows-2025, windows-11-arm]
+        os: [ubuntu-26.04, ubuntu-26.04-arm, xcode-27, windows-2025, windows-11-arm]
     steps:
       # Windows MAX_PATH guard — must precede checkout, same as gate.yml.
       - name: Enable git long paths (Windows; pre-checkout)
@@ -247,7 +247,7 @@ jobs:
     # not less — and because `needs: restore` would otherwise skip this job and
     # report nothing at all, which is the silence this lane exists to avoid.
     if: always()
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     steps:
       - name: Checkout

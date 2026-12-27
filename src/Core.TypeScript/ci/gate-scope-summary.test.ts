@@ -223,8 +223,8 @@ test("the drift-check platform set is exactly what the maintainer classified", (
 
   // Every leg is classified, and the classification is the one on file. Adding a leg
   // without deciding its class fails HERE, not at the merge that should not have landed.
-  expect(drift).toEqual(["macos-26", "windows-11-arm", "windows-2025"]);
-  expect(blocking).toEqual(["ubuntu-24.04", "ubuntu-24.04-arm"]);
+  expect(drift).toEqual(["windows-11-arm", "windows-2025", "xcode-27"]);
+  expect(blocking).toEqual(["ubuntu-26.04", "ubuntu-26.04-arm"]);
 
   // Restoring blocking authority to a drift platform is a floor amendment and goes
   // through the consent path named at gate-required, not through an edit to the flag.

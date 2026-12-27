@@ -32,7 +32,7 @@
 # Pins (dep-pin-search-first, GitHub API 2026-05-31): actions/checkout v6.0.2
 # (SHA matches the other shields). Runner pinned to macos-15 (Sequoia, arm64 —
 # the current macos-latest), NOT macos-latest, matching the repo's runner-pin
-# discipline (ubuntu-24.04 / windows-2025); bump: GitHub's runner-images repo.
+# discipline (ubuntu-26.04 / windows-2025); bump: GitHub's runner-images repo.
 #
 # Security: runner pinned (macos-15, NOT -latest); third-party actions SHA-pinned
 # with trailing # vX.Y.Z; permissions contents: read; concurrency cancel-in-progress
@@ -119,7 +119,7 @@ concurrency:
 jobs:
   macos-test:
     name: macos-install-sh-test
-    runs-on: macos-26
+    runs-on: xcode-27
     # Cold run: brew ollama + mise toolchain (dotnet/python/java/bun/uv) + lean +
     # jars + ~398MB model pull. Matches the other shields' 40-min bound, +5 slack.
     timeout-minutes: 45

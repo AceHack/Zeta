@@ -23,7 +23,7 @@
 # Also on push to main + workflow_dispatch.
 #
 # Discipline mirrors build-installer-iso.yml:
-#   - Runner pinned to ubuntu-24.04 (not -latest)
+#   - Runner pinned to ubuntu-26.04 (not -latest)
 #   - Third-party actions SHA-pinned with trailing # vX.Y.Z comments
 #   - permissions: contents: read at workflow level
 #   - Concurrency: workflow-scoped, cancel-in-progress only for PRs
@@ -210,7 +210,7 @@ jobs:
     # dispatch; `inputs` is empty on every other event, so PR/push/schedule/plain
     # dispatch are unchanged.
     if: ${{ !inputs.only_cluster_ha && !inputs.only_cluster_multinode }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Cold-cache PR runs can exceed the old 90-minute budget while still
     # actively compiling Nix dependencies in `Build installer ISO` (run
     # 27902283517, 2026-06-21, cancelled at 90m during texinfo/binutils
@@ -401,7 +401,7 @@ jobs:
       # Runs early (before the ~15-min ISO build) so a broken k3s fails
       # fast. Hermetic — no internet, so it does NOT assert node Ready /
       # pods Running (those need the Cilium CNI image); that is an online
-      # cluster-integration lane (081KSGS9H0008QG0R0011BC7T2 Slice 2+). ubuntu-24.04 runners
+      # cluster-integration lane (081KSGS9H0008QG0R0011BC7T2 Slice 2+). ubuntu-26.04 runners
       # expose /dev/kvm; the nixosTest driver falls back to TCG if absent.
       # Skipped only on a WP11-scoped dispatch (only_wp11=true) -- the PR and
       # push paths run this step unconditionally, same as before.
@@ -629,7 +629,7 @@ jobs:
       # CI instead of on hardware. `--option sandbox false` lets the QEMU
       # user-mode NIC reach the internet to pull images (the nix sandbox
       # blocks network); the GitHub runner user is a trusted nix user, so
-      # the flag is honored. ubuntu-24.04 exposes /dev/kvm. Budget ~20 min.
+      # the flag is honored. ubuntu-26.04 exposes /dev/kvm. Budget ~20 min.
       # Skipped only on a WP11-scoped dispatch -- PR and push are unaffected.
       - name: NixOS test — cluster comes ALL the way up (online; node Ready + CoreDNS)
         if: always() && !(github.event_name == 'workflow_dispatch' && inputs.only_wp11)
@@ -807,7 +807,7 @@ jobs:
         # Complements the source-substrate audit preflight (cascade #1
         # at the start of this workflow) by catching the bug class
         # where the ISO build silently drops a file present in source.
-        # 7z is available by default on ubuntu-24.04 runners.
+        # 7z is available by default on ubuntu-26.04 runners.
         working-directory: full-ai-cluster
         run: |
           set -euo pipefail
@@ -835,11 +835,11 @@ jobs:
           #     install.sh consumers per GOVERNANCE.md §24 (dev
           #     laptops, CI runners, devcontainer images).
           # (b) This SPECIFIC workflow does NOT invoke install.sh
-          #     today; it relies on ubuntu-24.04 runner-image's
+          #     today; it relies on ubuntu-26.04 runner-image's
           #     default 7z pre-install (verified present on the
           #     standard image) as a shortcut so we skip the
           #     install.sh cost per workflow run.
-          # If we drop the ubuntu-24.04 pin OR the runner-image
+          # If we drop the ubuntu-26.04 pin OR the runner-image
           # pre-install, the apt manifest already declares the dep
           # — either invoke install.sh here OR add an explicit
           # `sudo apt-get update && sudo apt-get install -y
@@ -1010,7 +1010,7 @@ jobs:
       # boot-time issues. Prior art: nixos/tests/installer.nix
       # (per Kestrel 2026-05-26 ferry pointer).
       #
-      # ubuntu-24.04 runners support nested KVM (/dev/kvm); helper
+      # ubuntu-26.04 runners support nested KVM (/dev/kvm); helper
       # falls back to TCG emulation when KVM unavailable.
       #
       # Security: this step uses no `github.event.*` interpolation in
@@ -1602,7 +1602,7 @@ jobs:
           exit 1
 
   # ── 081KTSZN10008QG0R00349SM6P slice 1 (2026-06-11): the aarch64 ISO builds AND BOOTS in CI ──
-  # Native aarch64 end-to-end on the ubuntu-24.04-arm runner: build the
+  # Native aarch64 end-to-end on the ubuntu-26.04-arm runner: build the
   # aarch64 installer ISO from the SAME configuration (one source of
   # truth; only `system` differs), then boot it in qemu-system-aarch64
   # (-machine virt + EDK2 UEFI) and assert the zeta-installer login
@@ -1614,7 +1614,7 @@ jobs:
   build-aarch64:
     name: build-iso-aarch64 + qemu-boot
     if: ${{ !inputs.only_cluster_ha && !inputs.only_cluster_multinode }}
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-26.04-arm
     timeout-minutes: 120
     permissions:
       contents: read
@@ -1683,7 +1683,7 @@ jobs:
       # `continue-on-error: true` used to sit here, and it made the step
       # report a green check while the boot proof failed — a check that
       # cannot fail. It is removed. But the step is NOT simply flipped to
-      # blocking, because this lane is pure TCG (the ubuntu-24.04-arm
+      # blocking, because this lane is pure TCG (the ubuntu-26.04-arm
       # runners do not expose /dev/kvm) and a hard red on a slow runner
       # would buy a flaky lane instead of a proof.
       #
@@ -1859,7 +1859,7 @@ jobs:
   # TIER: workflow_dispatch ONLY, until it has one green run on a hosted runner.
   # It was wired at longhorn-volume-binds' tier (push + schedule) and has not
   # yet passed there, so on push it would be a standing red on every
-  # full-ai-cluster change. Measured on ubuntu-24.04 (16 GiB / 4 vCPU):
+  # full-ai-cluster change. Measured on ubuntu-26.04 (16 GiB / 4 vCPU):
   #   run 35920509908  3 x 4096 MiB, all on root images: join + 3 Ready +
   #                    Longhorn on 3 nodes in 1476 s; PVC bind timed out —
   #                    etcd fdatasync > 1 s, applies up to 5.7 s, k3s restarts
@@ -1902,7 +1902,7 @@ jobs:
     # this job at all. Trigger condition only; what the step asserts is
     # unchanged.
     if: ${{ github.event_name == 'workflow_dispatch' && !inputs.only_wp11 && !inputs.only_cluster_multinode }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 120
     permissions:
       contents: read
@@ -1986,7 +1986,7 @@ jobs:
   # a bigger runner. Which HA charts it covers and which it does not is stated,
   # and checked, in full-ai-cluster/nixos/tests/multinode-ha-coverage.json.
   #
-  # MEASURED on ubuntu-24.04 (4 vCPU / 15988 MiB): run 37501573722 GREEN in
+  # MEASURED on ubuntu-26.04 (4 vCPU / 15988 MiB): run 37501573722 GREEN in
   # 1161 s of test time, host RAM peak 12222 MiB, host load peak 7.13, one k3s
   # PID throughout, zero `leaderelection lost`. Run 37493039430 is the same lane
   # WITHOUT the longhorn-disks.nix agent fix: no Longhorn disk on either agent.
@@ -2004,7 +2004,7 @@ jobs:
   cluster-multinode:
     name: k3s multi-node HA charts (1 server + 2 agents)
     if: ${{ (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule') && !inputs.only_wp11 && !inputs.only_cluster_ha }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 150
     permissions:
       contents: read

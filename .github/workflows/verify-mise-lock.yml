@@ -59,7 +59,7 @@ jobs:
     name: committed mise digests are ours and are used
     # SAME image family as the linux install lane. Verifying on a different runner than the
     # one that will run it is how #9890 shipped broken.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 25
 
     steps:

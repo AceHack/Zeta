@@ -37,7 +37,7 @@
 #   CONVERGE WHEN THE CONTROL PLANE HAS TO COMPETE?", which the installed-disk
 #   lane otherwise charges a ~90-minute ISO build to ask.
 #
-# WHAT IT BINDS, AND WHY THAT IS THE POINT: both jobs run on ubuntu-24.04
+# WHAT IT BINDS, AND WHY THAT IS THE POINT: both jobs run on ubuntu-26.04
 # (4 vCPU / ~15.9 GiB), so --cpus=4 is at or above what the host gives anyway and
 # DOES NOT BIND -- the harness says so on every run (cpu-limit-binds=no). The CPU
 # tax the installed-disk lane pays is QEMU-s own overhead, which no --cpus number
@@ -130,7 +130,7 @@ concurrency:
 jobs:
   first-boot-replica:
     name: first-boot replica (real k3s manifest roster)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # MEASURED worst case with --serve-tree dev (WP1b) + --power-cycle (WP19):
     # stage1 300s + stage2 900s + stage3 2400s + stage4 900s + stage6
     # convergence-wait 1800s + soak 300s + stage7 180s + stage8 recovery-wait
@@ -247,7 +247,7 @@ jobs:
     name: first-boot replica (constrained to the installed-disk guest envelope)
     # Schedule + dispatch only -- see the header note for the measured argument.
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Same budget as the unconstrained job. This lane cannot be faster than that
     # one (same eight stages, strictly less memory, no swap), and sizing it
     # tighter would turn a slow convergence -- the very signal it exists to

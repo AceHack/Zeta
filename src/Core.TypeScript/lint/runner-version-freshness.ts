@@ -221,6 +221,29 @@ function scanUnknownScalar(
   return out;
 }
 
+function leadingIndent(line: string): number {
+  let i = 0;
+  while (i < line.length && (line[i] === " " || line[i] === "\t")) i++;
+  return i;
+}
+
+function updateBlockKeyIndent(
+  current: number | null,
+  line: string,
+  indent: number,
+  blockKeyRe: RegExp,
+  listItemRe: RegExp,
+): { next: number | null; isHeader: boolean } {
+  const stillInBlock =
+    current !== null &&
+    (indent > current || (indent === current && listItemRe.test(line)));
+  const active = stillInBlock ? current : null;
+  if (blockKeyRe.test(line)) {
+    return { next: indent, isHeader: true };
+  }
+  return { next: active, isHeader: false };
+}
+
 function scanUnknownMatrix(
   uncommented: string,
   rollingOrAllowed: string,
@@ -228,6 +251,8 @@ function scanUnknownMatrix(
 ): readonly string[] {
   const lines = uncommented.split("\n");
   const out: string[] = [];
+  const blockKeyRe = /^[\t ]*(?:os|runner|runs-on):[\t ]*$/;
+  const listItemRe = /^[\t ]*-[\t ]+/;
   const labelRe = new RegExp(
     `${MATRIX_PREFIX}[A-Za-z][A-Za-z0-9._-]*[0-9][A-Za-z0-9._-]*`,
   );
@@ -235,12 +260,22 @@ function scanUnknownMatrix(
     `${MATRIX_PREFIX_LN}(${rollingOrAllowed})(['"]?)([\\t ]|$|#)`,
   );
   const staleRe = new RegExp(`${MATRIX_PREFIX_LN}(${stalePattern})`);
+  let activeKeyIndent: number | null = null;
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i] ?? "";
+    if (line.trim() === "") continue;
+    const state = updateBlockKeyIndent(
+      activeKeyIndent,
+      line,
+      leadingIndent(line),
+      blockKeyRe,
+      listItemRe,
+    );
+    activeKeyIndent = state.next;
+    if (state.isHeader || activeKeyIndent === null) continue;
     if (!labelRe.test(line)) continue;
     const numbered = `${String(i + 1)}:${line}`;
-    if (allowedRe.test(numbered)) continue;
-    if (staleRe.test(numbered)) continue;
+    if (allowedRe.test(numbered) || staleRe.test(numbered)) continue;
     out.push(numbered);
   }
   return out;

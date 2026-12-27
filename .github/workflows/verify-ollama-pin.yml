@@ -40,7 +40,7 @@ jobs:
     # SAME image as agent-heartbeat.yml. Verifying on a different runner than the one that will
     # run it is how #9890 shipped broken — a scratch environment that differed from production
     # in exactly the way that decided the outcome.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
 
     steps:

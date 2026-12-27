@@ -109,7 +109,7 @@ jobs:
       # requests. The grant conferred close, merge, comment and label on every PR in the
       # repository and bought this lane nothing.
     name: LD001 — heal bun.lock desync
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 8
     steps:
       # ABSENCE IS A NAMED REFUSAL, NOT A SUBSTITUTION.

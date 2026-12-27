@@ -153,7 +153,7 @@ jobs:
     # hard gate without importing upstream flakiness. Base tier — bun is all it
     # needs.
     name: manifests (offline) + mutation proof
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     steps:
@@ -300,7 +300,7 @@ jobs:
     # k8s-argocd-health-test.yml so this job restores the artefacts that
     # workflow's daily run already paid for, instead of building its own.
     name: chart pins + helm template + kubeconform
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
     env:
       ZETA_HOST_TIER: full

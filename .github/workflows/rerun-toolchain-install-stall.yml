@@ -128,7 +128,7 @@ jobs:
       # NARROWED to job level 2026-09-09. Re-dispatches the stalled run.
       actions: write
     name: rerun toolchain-install stalls
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     steps:

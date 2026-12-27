@@ -40,7 +40,7 @@
 # `determinate: false` (upstream Nix only — no FlakeHub OIDC login, which flaked with
 # "Transient authentication mechanism error" on PR #8095), same
 # `--option sandbox false` to let the QEMU user-mode NIC reach the internet for image
-# pulls, same ubuntu-24.04 runner (exposes /dev/kvm; the nixosTest driver falls back to
+# pulls, same ubuntu-26.04 runner (exposes /dev/kvm; the nixosTest driver falls back to
 # TCG if absent, just slower).
 
 name: k3s-first-boot-roster-vm
@@ -84,7 +84,7 @@ concurrency:
 jobs:
   boot-real-roster:
     name: boot the real first-boot roster (online VM)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Test header budgets "45-70 min ... on a KVM-capable runner". 90 min gives real
     # cold-cache headroom (nix install + flake eval + ~10 GB of image pulls) without
     # matching the ISO lane's 180-240 min ceiling — this job builds one derivation,

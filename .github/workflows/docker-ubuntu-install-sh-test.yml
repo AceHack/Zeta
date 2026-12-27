@@ -113,7 +113,7 @@ permissions:
 jobs:
   docker-ubuntu-test:
     name: docker-ubuntu-install-sh-test
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Cold build: full install.sh (mise toolchain + lean + jars) + ollama 1.2GB +
     # 398MB model pull. Generous bound for the first uncached run.
     timeout-minutes: 45

@@ -108,7 +108,7 @@ jobs:
   validate-pr-body:
     name: agencysignature (PR body)
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 6
     steps:
       - name: Checkout
@@ -300,7 +300,7 @@ jobs:
   verify-human-review:
     name: agencysignature (human-review evidence)
     if: github.event_name == 'pull_request' || github.event_name == 'pull_request_review'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 6
     steps:
       - name: Checkout
@@ -366,7 +366,7 @@ jobs:
     # and report on a commit the event is not about. A negated event test grows
     # a new meaning every time a trigger is added; an explicit list does not.
     if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 6
     steps:
       - name: Checkout

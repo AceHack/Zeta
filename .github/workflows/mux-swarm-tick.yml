@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   swarm-tick:
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-26.04
     # BOUNDED. Without this the job inherits GitHub's 6-hour default, and this one HANGS every
     # time: 28 of the last 30 runs were cancelled and NONE has ever succeeded. The hang is in the
     # final step — a run observed sitting in "Run Mux-Duplex Swarm Tick" for 2h37m — after which

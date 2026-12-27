@@ -80,7 +80,7 @@ concurrency:
 jobs:
   check:
     name: every open PR has gate (required)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # 5 is a RUNAWAY CAP, not a budget: the measured run is 8.7s and nothing here polls,
     # waits, or retries beyond three transient-failure attempts.
     timeout-minutes: 5

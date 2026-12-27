@@ -57,7 +57,7 @@ jobs:
     # Timeout basis: no checkout and no install remain; the artifact download is
     # the only network step. 10m is generous against the observed 0.6m median.
     timeout-minutes: 10
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read # read-only: nothing is pushed (see WHY THE PUSH PATH IS GONE)
       actions: read # the artifact is read from the producer run via the Actions API (Copilot P0, #6393)

@@ -96,7 +96,7 @@ permissions:
 jobs:
   verify-flush-batch:
     name: verify flush batch
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     # A snapshot must be distinguished from a LANE: `heartbeat/otto` and
     # `heartbeat/tick-metrics` are both `heartbeat/*` and neither is a batch.

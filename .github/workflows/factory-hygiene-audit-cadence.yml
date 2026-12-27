@@ -62,7 +62,7 @@ concurrency:
 jobs:
   rule-cross-refs-audit:
     name: audit .claude/rules/ cross-references
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
 
     steps:
@@ -93,7 +93,7 @@ jobs:
 
   skill-path-refs-audit:
     name: audit .claude/skills/ path references
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
 
     steps:
@@ -127,7 +127,7 @@ jobs:
 
   memory-index-self-test:
     name: self-test memory-index audit tool
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
 
     steps:
@@ -148,7 +148,7 @@ jobs:
 
   stale-worktrees-self-test:
     name: self-test stale-worktrees audit tool
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
 
     steps:

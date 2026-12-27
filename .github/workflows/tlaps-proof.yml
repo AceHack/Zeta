@@ -72,7 +72,7 @@ concurrency:
 jobs:
   prove:
     name: prove TLAPS obligations (run-tlaps --all)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Cold opam source-build of tlapm (+ ~30 OCaml deps) is 20-40 min;
     # warm cache (~/.opam hit) drops to a few minutes (idempotency guard
     # in from-opam-git.ts no-ops the rebuild) + the proof run itself (~1 min).

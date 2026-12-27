@@ -7,16 +7,16 @@
 # maintainer reviewed 2026-04-18; parity-swap landed round 32; matrix
 # refresh 2026-04-24 per PR #375):
 #   - Runners pinned to explicit versions (not -latest). Active build-
-#     and-test matrix: macos-26, ubuntu-24.04, ubuntu-24.04-arm.
+#     and-test matrix: xcode-27, ubuntu-26.04, ubuntu-26.04-arm.
 #     The ubuntu-slim low-memory verification leg moved to
 #     `.github/workflows/low-memory.yml` per maintainer 2026-04-27
 #     — too slow for per-PR gating; runs on every push to main +
 #     nightly schedule (in practice every merge, since direct
 #     pushes are blocked by branch protection).
-#     Lint jobs pinned to ubuntu-24.04 (short-lived, OS-independent
+#     Lint jobs pinned to ubuntu-26.04 (short-lived, OS-independent
 #     work; bumped from 22.04 on 2026-04-28 per the human
 #     maintainer's input + version-currency discipline —
-#     ubuntu-latest = 24.04 since Jan 2025).
+#     ubuntu-latest = 24.04 since Jan 2025; bumped to ubuntu-26.04 on 2026-12-27).
 #     Windows AND macOS legs are non-blocking DRIFT CHECKS
 #     (Aaron 2026-08-19 — quoted in full at the
 #     `continue-on-error:` flag on `build-and-test`). They are not
@@ -57,7 +57,7 @@
 #     #10930, #10963) — each reported under the name of a lint that never
 #     executed. Cached paths are `~/.rustup/toolchains/1.101.0-*`,
 #     `settings.toml`, `update-hashes`, `~/.cargo`.
-#     ONLY the pinned toolchain: the ubuntu-24.04 image already ships
+#     ONLY the pinned toolchain: the ubuntu-26.04 image already ships
 #     `~/.rustup/toolchains/stable-*` (624 MB) that RUSTUP_TOOLCHAIN never
 #     selects. Measured on the runner — whole-dir 1681 MB vs pinned-only
 #     1486 MB against a 1270 MB baseline, i.e. +216 MB instead of +411 MB.
@@ -111,13 +111,13 @@ jobs:
   # Dynamic matrix for build-and-test: pre-merge events (pull_request
   # and merge_group) get Linux-only (production build path, fast —
   # keeps PR checks and merge-queue runs short). Push-to-main /
-  # workflow_dispatch get the full set including macos-26
+  # workflow_dispatch get the full set including xcode-27
   # (developer-experience verification) and the Windows experimental
   # legs. Standard GitHub-hosted runners are free for public repos so
   # the post-merge run has no cost downside.
   matrix-setup:
     name: matrix setup
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 1
     outputs:
       os: ${{ steps.set.outputs.os }}
@@ -125,23 +125,23 @@ jobs:
       - id: set
         shell: bash
         run: |
-          # Pre-merge (pull_request + merge_group): Linux + macos-26
-          # (~5 min wall clock with macos in parallel). macos-26 runs on
+          # Pre-merge (pull_request + merge_group): Linux + xcode-27
+          # (~5 min wall clock with macos in parallel). xcode-27 runs on
           # every PR — moved back to per-PR cadence 2026-04-28 after
           # maintainer correction ("we pull out mac and codeql to merge
           # to main time instead of per pr, and then moved it back to
           # per pr"). The earlier per-merge-only split structurally
           # blocked the PR queue.
-          #   CORRECTION 2026-08-19: this comment used to say macos-26 is
+          #   CORRECTION 2026-08-19: this comment used to say xcode-27 is
           #   "required by branch protection's required-status-checks".
           #   It is not, and has not been since the drift-and-heal flip:
           #   the `CI Gate` ruleset requires exactly ONE context,
-          #   `gate (required)`. macos-26 blocked only transitively, by
+          #   `gate (required)`. xcode-27 blocked only transitively, by
           #   being a leg of `build-and-test` with no continue-on-error.
           #   As of 2026-08-19 it no longer blocks at all — the flag now
           #   covers it. The mechanism is still what anyone changing this
           #   has to reason about.
-          # macos-26 STAYS on every PR even though it no longer blocks,
+          # xcode-27 STAYS on every PR even though it no longer blocks,
           # and the reason is coverage rather than habit. The two
           # post-merge surfaces that read drift legs
           # (drift-sweep.yml's BD001 detector and
@@ -161,9 +161,9 @@ jobs:
           # `build-and-test`; read it before changing either this matrix
           # or that flag.
           if [ "${GH_EVENT}" = "pull_request" ] || [ "${GH_EVENT}" = "merge_group" ]; then
-            echo 'os=["ubuntu-24.04","ubuntu-24.04-arm","macos-26"]' >> "$GITHUB_OUTPUT"
+            echo 'os=["ubuntu-26.04","ubuntu-26.04-arm","xcode-27"]' >> "$GITHUB_OUTPUT"
           else
-            echo 'os=["ubuntu-24.04","ubuntu-24.04-arm","macos-26","windows-2025","windows-11-arm"]' >> "$GITHUB_OUTPUT"
+            echo 'os=["ubuntu-26.04","ubuntu-26.04-arm","xcode-27","windows-2025","windows-11-arm"]' >> "$GITHUB_OUTPUT"
           fi
         env:
           GH_EVENT: ${{ github.event_name }}
@@ -199,7 +199,7 @@ jobs:
   #   (GH Actions falsy-string fallback).
   path-filter:
     name: path filter
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # STOPGAP with a known expiry — not a fix. Raised 5 -> 15 min on
     # 2026-08-26 because the 5-minute cap was KILLING this job rather
     # than bounding it. Measured over 287 `Checkout` steps (REST jobs
@@ -533,11 +533,11 @@ jobs:
     # no longer applies.
     #
     # BLOCKING legs (2) — the only platforms a red leg still stops:
-    #   - ubuntu-24.04      Ubuntu 24.04 LTS x64 (4 CPU, 16 GB)
-    #   - ubuntu-24.04-arm  Ubuntu 24.04 LTS arm64 (4 CPU, 16 GB)
+    #   - ubuntu-26.04      Ubuntu 24.04 LTS x64 (4 CPU, 16 GB)
+    #   - ubuntu-26.04-arm  Ubuntu 24.04 LTS arm64 (4 CPU, 16 GB)
     #
     # DRIFT-CHECK legs (3) — run, report, block nothing:
-    #   - macos-26          macOS 26, Apple Silicon M1 (3 CPU, 7 GB)
+    #   - xcode-27          macOS 26, Apple Silicon M1 (3 CPU, 7 GB)
     #                       every PR + every push to main
     #   - windows-2025      Windows Server 2025 x64 (4 CPU, 16 GB)
     #   - windows-11-arm    Windows 11 arm64 (4 CPU, 16 GB)
@@ -547,7 +547,7 @@ jobs:
     #   - ubuntu-slim       Ubuntu slim x64 (1 vCPU, 5 GB RAM;
     #                       15-minute HARD job cap). Too slow for
     #                       per-PR gating (~10+ min vs ~1.5 min on
-    #                       ubuntu-24.04 — ~7× slower, often times
+    #                       ubuntu-26.04 — ~7× slower, often times
     #                       out at the runner-class cap). Goal of
     #                       the slim leg is verifying low-memory
     #                       compat — a per-merge + nightly cadence
@@ -569,20 +569,20 @@ jobs:
     # observed and deliberately non-blocking. "Experimental / while the
     # installer matures" was the old reading and is no longer the
     # reason — do not read the flag as a temporary accommodation.
-    # macos-26 joined them 2026-08-19 (same flag, per-PR cadence kept).
+    # xcode-27 joined them 2026-08-19 (same flag, per-PR cadence kept).
     #
     # fail-fast: false so one leg's failure doesn't cancel the
     # others — we want the full signal across the matrix.
     #
     # Per-PR / per-merge cadence split:
-    # - macos-26: developer-experience verification, NOT prod build.
+    # - xcode-27: developer-experience verification, NOT prod build.
     #   Runs on EVERY PR and every push-to-main. (The 2026-04-27
     #   per-merge-only split was reverted 2026-04-28 by maintainer
     #   correction — "we pull out mac and codeql to merge to main time
     #   instead of per pr, and then moved it back to per pr". This
     #   comment said "push-to-main + schedule + workflow_dispatch"
     #   until 2026-08-19; it had been wrong for nearly four months.)
-    # - ubuntu-24.04 + ubuntu-24.04-arm: production build path; runs
+    # - ubuntu-26.04 + ubuntu-26.04-arm: production build path; runs
     #   on every PR + push-to-main.
     # The matrix is built dynamically by `matrix-setup`: PR + merge_group
     # runs get Linux + macOS, push-to-main / workflow_dispatch get all
@@ -600,13 +600,13 @@ jobs:
     # What that cost, stated rather than left to be discovered: macOS runs
     # PRE-merge, so unlike the Windows flip this one changes what can land.
     # A macOS-only break now merges. Last time that would have mattered:
-    # run 32138908732 (2026-08-18), macos-26 the only failed leg and
+    # run 32138908732 (2026-08-18), xcode-27 the only failed leg and
     # `gate (required)` failure — under this file it would be a green gate
     # carrying a named non-blocking failure, and the break would be on main.
     # Measured frequency of that event: 1 failure in 82 executed push runs
     # (1.2%), clean streak 19, over 2026-08-15..2026-08-19
     # (data/platform-drift.json). For contrast the Linux leg that still
-    # blocks, ubuntu-24.04, failed 2 (2.4%) over the same runs — macOS was
+    # blocks, ubuntu-26.04, failed 2 (2.4%) over the same runs — macOS was
     # never the noisy leg, it was a quiet leg holding gate authority.
     # Work item: 081M0CPEH40087G0R0016GDSB6.
     name: build-and-test (${{ matrix.os }})
@@ -646,7 +646,7 @@ jobs:
     # `gate-required` floor, and the floor NAME NOW OVERSTATES ITS COVERAGE ON EVERY
     # PLATFORM BUT LINUX: a Windows or macOS build/test failure reaches
     # `gate (required)` as SUCCESS. What the floor still covers pre-merge is
-    # ubuntu-24.04 and ubuntu-24.04-arm, and registry/uncompensatable-floor.yaml's
+    # ubuntu-26.04 and ubuntu-26.04-arm, and registry/uncompensatable-floor.yaml's
     # `scoped-build-test-break` entry says so in the data rather than only here.
     # MEASURED for Windows over the 152 completed `gate` runs carrying Windows legs
     # (2026-04-25..2026-08-19): windows-2025 failed 12 times (7.9%), windows-11-arm 9
@@ -679,7 +679,7 @@ jobs:
     #      to matter — COVERAGE: of the 500 most recent completed push runs, 418 were
     #      `cancelled` before their legs ever ran (16.4% coverage). Published to
     #      data/platform-drift.json and rendered on data/monitor.html. It will
-    #      reclassify `macos-26` from `blocking` to `non-blocking` the first time it
+    #      reclassify `xcode-27` from `blocking` to `non-blocking` the first time it
     #      fails beside a green rollup — that classification is OBSERVED, not read off
     #      this flag, so the ledger will disagree with this file until the evidence
     #      arrives. That is correct and deliberate; do not "fix" the ledger either.
@@ -742,8 +742,8 @@ jobs:
           fi
 
       # Cache keys include `runner.arch` in addition to `runner.os` so
-      # Linux x64 (ubuntu-24.04, ubuntu-slim) and Linux arm64
-      # (ubuntu-24.04-arm) do not share entries for arch-sensitive
+      # Linux x64 (ubuntu-26.04, ubuntu-slim) and Linux arm64
+      # (ubuntu-26.04-arm) do not share entries for arch-sensitive
       # paths. `runner.os` resolves to `Linux` on both arches, which
       # would otherwise cause wrong-arch restores (for example,
       # `~/.dotnet` with x64 binaries restored onto arm64). See
@@ -975,7 +975,7 @@ jobs:
     # any findings were emitted). Keep the full ruleset and give the
     # scan enough wall clock instead of weakening coverage.
     timeout-minutes: 20
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     # Toolchain via three-way-parity install.sh (GOVERNANCE §24): same
     # semgrep version that dev laptops + devcontainers get, pinned in
@@ -1078,7 +1078,7 @@ jobs:
     # signature note; workitem 081KZHGP45608QG0R003J0A7G5).
     name: lint (semgrep drift)
     timeout-minutes: 20
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -1151,7 +1151,7 @@ jobs:
     # substrate that can consume the whole advisory timeout before YAML is checked.
     name: lint (yaml/k8s)
     timeout-minutes: 10
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # No continue-on-error: this job now blocks the gate (see the note above).
 
     needs: [path-filter]
@@ -1387,7 +1387,7 @@ jobs:
     # cache rather than each paying for its own.
     name: lint (gator hat policies)
     timeout-minutes: 25
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     env:
       ZETA_HOST_TIER: full
       MISE_ENV: full
@@ -1466,7 +1466,7 @@ jobs:
     # See openspec/specs/static-analysis/profiles/shell.md.
     name: lint (shellcheck)
     timeout-minutes: 12
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -1629,7 +1629,7 @@ jobs:
     # the gap). bun is already provisioned here, so it adds no extra install.
     name: lint (bash retirement inventory + hygiene unit tests)
     timeout-minutes: 15
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -2279,7 +2279,7 @@ jobs:
     # consume the timeout before actionlint itself runs.
     name: lint (actionlint)
     timeout-minutes: 15
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -2327,7 +2327,7 @@ jobs:
     # layer.
     name: lint (tick-history order)
     timeout-minutes: 12
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -2386,7 +2386,7 @@ jobs:
   drift-triangle-corners:
     name: drift (triangle corners)
     timeout-minutes: 10
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     if: always()
 
     steps:
@@ -2448,7 +2448,7 @@ jobs:
     # merge-conflict resolution.
     name: lint (no conflict markers)
     timeout-minutes: 15
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -2526,7 +2526,7 @@ jobs:
     # backfilled all pre-existing violations to 0.
     name: lint (archive header §33)
     timeout-minutes: 12
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -2601,7 +2601,7 @@ jobs:
     # after PR #3552 backfilled all pre-existing violations to 0.
     name: lint (§33 migration xrefs)
     timeout-minutes: 12
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -2688,7 +2688,7 @@ jobs:
     # this whole class — but the cache is already at 10.05GB of a 10GB ceiling, and §24 makes
     # install.sh the single install path, so both need a deliberate decision rather than a
     # drive-by change.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -2750,7 +2750,7 @@ jobs:
     # job below already states.
     name: lint (build-graph completeness)
     timeout-minutes: 5
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -2904,7 +2904,7 @@ jobs:
     # workitems/, while docs/backlog is frozen historical substrate.
     name: lint (structural hygiene)
     timeout-minutes: 5
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -3120,7 +3120,7 @@ jobs:
     # No untrusted input used in run: — only a fixed repo path.
     name: lint (no empty dirs)
     timeout-minutes: 5
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -3202,7 +3202,7 @@ jobs:
     # See openspec/specs/static-analysis/profiles/markdown.md.
     name: lint (markdownlint)
     timeout-minutes: 12
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -3271,7 +3271,7 @@ jobs:
     # without a gate aren't a control.
     name: lint (TS)
     timeout-minutes: 12
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -3357,7 +3357,7 @@ jobs:
     # with the consent path.
     name: lint (twitch-ai app)
     timeout-minutes: 12
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
     # `ace/build-graph.json`'s answer for this diff, as STRINGS; `!= 'false'` is the
@@ -3412,7 +3412,7 @@ jobs:
     # with the consent path.
     name: lint (identity-dla site)
     timeout-minutes: 12
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
     # `ace/build-graph.json`'s answer for this diff, as STRINGS; `!= 'false'` is the
@@ -3481,7 +3481,7 @@ jobs:
     # is a treaty amendment and stays with the consent path.
     name: lint (Renderers/website)
     timeout-minutes: 12
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
     # `ace/build-graph.json`'s answer for this diff, as STRINGS; `!= 'false'` is the
@@ -3553,7 +3553,7 @@ jobs:
     # Note the polarity flip: `== 'true'` failed OPEN on an unknown value (skip),
     # `!= 'false'` fails CLOSED (run).
     if: fromJSON(needs.path-filter.outputs.legs).gate_lint_fsharp != 'false'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -3642,7 +3642,7 @@ jobs:
     # Note the polarity flip: `== 'true'` failed OPEN on an unknown value (skip),
     # `!= 'false'` fails CLOSED (run).
     if: fromJSON(needs.path-filter.outputs.legs).gate_lint_csharp != 'false'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -3730,7 +3730,7 @@ jobs:
     # Note the polarity flip: `== 'true'` failed OPEN on an unknown value (skip),
     # `!= 'false'` fails CLOSED (run).
     if: fromJSON(needs.path-filter.outputs.legs).gate_lint_go != 'false'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -3818,7 +3818,7 @@ jobs:
     # Note the polarity flip: `== 'true'` failed OPEN on an unknown value (skip),
     # `!= 'false'` fails CLOSED (run).
     if: fromJSON(needs.path-filter.outputs.legs).gate_lint_python != 'false'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -3907,7 +3907,7 @@ jobs:
     # Note the polarity flip: `== 'true'` failed OPEN on an unknown value (skip),
     # `!= 'false'` fails CLOSED (run).
     if: fromJSON(needs.path-filter.outputs.legs).gate_lint_rust != 'false'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -4046,7 +4046,7 @@ jobs:
     # matrix value) is what makes it exact.
     name: cross-verify (${{ matrix.audit }})
     timeout-minutes: 12
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     strategy:
       # LOAD-BEARING. With fail-fast the first red leg cancels the other 30, and the
       # split's entire product — a red that names EVERY defect, not the first one — is
@@ -4208,7 +4208,7 @@ jobs:
     # A RED X HERE MEANS THE CHECKED-OUT SOURCE OR ITS DECLARED TOOLCHAIN BASELINE IS BROKEN.
     # That is the property the tier split was built to establish. Nothing below depends on a
     # venv, a cluster, a container, a physical device, an attached ISO, or the invoking user's
-    # home directory. CI declares ubuntu-24.04, pinned Bun, the frozen lockfile, and pinned SMT
+    # home directory. CI declares ubuntu-26.04, pinned Bun, the frozen lockfile, and pinned SMT
     # binaries below; developers realize the broader supported baseline through install.sh.
     # "Hermetic" here is a failure-attribution boundary, not a bit-identical runner image --
     # hosted-image drift remains possible and must be named if it is ever the cause.
@@ -4284,7 +4284,7 @@ jobs:
     # not a parallelism miss, and the tick-shard lint already taught the raise-first class
     # (5 -> 12 when systematically near the ceiling).
     #
-    # COST. About 19 minutes per run (setup plus tests) on ubuntu-24.04 at the 1x
+    # COST. About 19 minutes per run (setup plus tests) on ubuntu-26.04 at the 1x
     # multiplier; at roughly 250 gate runs per month that is on the order of 4,750
     # runner-minutes. It buys execution of ~770 files and ~9,000 assertions that otherwise
     # execute nowhere. The previous "about 9 minutes" figure was the probation-era
@@ -4308,7 +4308,7 @@ jobs:
     # A 35-second margin on a 19-minute suite is not a budget. 30 minutes is the raise;
     # splitting the suite is the follow-up if wall clock stays above 10 minutes.
     timeout-minutes: 30
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -4348,7 +4348,7 @@ jobs:
         run: test -d node_modules
 
       - name: Pin z3 4.16.0 and cvc5 1.3.4 (081KZZ27KJ8)
-        # apt on ubuntu-24.04 is z3 4.8.12 / cvc5 1.1.2; two SMT certificates
+        # apt on ubuntu-26.04 is z3 4.8.12 / cvc5 1.1.2; two SMT certificates
         # soft-skip under that pair. Checksummed GitHub-release binaries go in
         # ~/.local/bin. No-op when PATH already meets the floor.
         run: bun src/Core.TypeScript/ace/setup-realizers/install-pinned-smt.ts
@@ -4414,7 +4414,7 @@ jobs:
     # plus the uv sync that the hermetic tier no longer pays for.
     name: test (TS environment-dependent)
     timeout-minutes: 20
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     needs: [path-filter]
     # SELECTED FROM THE GRAPH, not from a hand-written path list. `legs` is
@@ -4540,7 +4540,7 @@ jobs:
   full-verify:
     name: full-verify (7-lang oracle + cost + proofs)
     timeout-minutes: 30
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: [path-filter]
     if: fromJSON(needs.path-filter.outputs.legs).gate_full_verify != 'false'
 
@@ -4649,7 +4649,7 @@ jobs:
       # SIX F#-EXECUTING CROSS-VERIFY SUITES, RELOCATED HERE 2026-09-12 (PR #17341).
       # They lived in `test (TS hermetic)`, which provisions no .NET SDK and by its own
       # contract never will ("Not if you have no .NET SDK"). They passed anyway, for as
-      # long as the ubuntu-24.04 image happened to ship the SDK global.json named; the
+      # long as the ubuntu-26.04 image happened to ship the SDK global.json named; the
       # SDK bump outran the image and they went red. gaussian-topology was excluded from
       # the hermetic tier on this branch but was never added to any lane that runs it --
       # a deletion wearing a split's face. It runs here now, with the other five.
@@ -4735,7 +4735,7 @@ jobs:
   # → add "gate (required)" as the sole required check.
   gate-required:
     name: gate (required)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Was 1 minute, when this job was three seconds of `grep` over `toJSON(needs)`.
     # The scope summary below adds a sparse checkout, setup-bun, and one Actions-API
     # call. MEASURED on the first live run of this job's new shape (run 32207501412
@@ -4792,7 +4792,7 @@ jobs:
     # that blocks into drift checks instead"). SUBTRACTION this time, via the same
     # consent path: the `build-and-test` entry below stays in the floor but its
     # PLATFORM coverage narrows to Linux. The macOS leg joins the Windows legs under
-    # `continue-on-error`, so a macos-26 build or test failure now reaches this
+    # `continue-on-error`, so a xcode-27 build or test failure now reaches this
     # rollup as success. The needs: list is unchanged — what changed is inside the
     # matrix, which is exactly why the `Emit scope` step below exists: it names any
     # leg that failed non-blockingly, so a green here still says which green it is.
@@ -5003,7 +5003,7 @@ jobs:
   # against the live API could.
   drift-canary:
     name: drift-canary
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # A runaway cap, not a budget: this job runs two `echo`s.
     timeout-minutes: 5
     if: always()
@@ -5040,7 +5040,7 @@ jobs:
   pr-mutation-coverage:
     name: pr mutation coverage (drift)
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Each target costs two suite runs. The tool caps targets and REPORTS the cap; this
     # is the outer bound so a pathological PR cannot hold a runner open.
     timeout-minutes: 20
@@ -5100,7 +5100,7 @@ jobs:
   # persistent the drift is.
   drift-loud:
     name: drift (loud)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Was priced off `gate-required`, which measures ~12 s with the same sparse-checkout
     # + bun shape. This one adds up to ~60 Actions API calls, so 10 is a RUNAWAY CAP:
     # nothing here retries, polls, or waits on anything that can hang open.

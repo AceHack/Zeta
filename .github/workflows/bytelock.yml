@@ -125,9 +125,9 @@ jobs:
           # execute and inventing a number would be asserting instead of reading. Run
           # 33991852357 measured it, and these are that reading:
           #
-          #   ubuntu-24.04       9 executed, 9 pass
-          #   ubuntu-24.04-arm   9 executed, 9 pass
-          #   macos-26           8 executed, 8 pass, Lua 5.4 TOOLING-ABSENT
+          #   ubuntu-26.04       9 executed, 9 pass
+          #   ubuntu-26.04-arm   9 executed, 9 pass
+          #   xcode-27           8 executed, 8 pass, Lua 5.4 TOOLING-ABSENT
           #
           # The promise made when the placeholder landed ("RAISE THESE once the first
           # runs report") is kept here. A permanently-1 floor would have been the
@@ -140,11 +140,11 @@ jobs:
           # three legs in the measured run, so the identity floor now covers it. The
           # aggregate floor of 9 would have caught Go going dark; the per-route list
           # would not have NAMED it, which is the whole reason that list exists.
-          - os: ubuntu-24.04
+          - os: ubuntu-26.04
             min_substrates: "9"
             required_substrates: "WAT,LLVM/C,Emscripten,Rust,AssemblyScript,Zig,JS (V8),Lua 5.4,Go"
             blocking: true
-          - os: ubuntu-24.04-arm
+          - os: ubuntu-26.04-arm
             min_substrates: "9"
             required_substrates: "WAT,LLVM/C,Emscripten,Rust,AssemblyScript,Zig,JS (V8),Lua 5.4,Go"
             blocking: true
@@ -159,7 +159,7 @@ jobs:
           # All three legs now execute the same nine substrates, which is what makes
           # the cross-processor comparison maximally wide: 36 shared (substrate, seed)
           # pairs rather than a subset limited by the weakest toolchain.
-          - os: macos-26
+          - os: xcode-27
             min_substrates: "9"
             required_substrates: "WAT,LLVM/C,Emscripten,Rust,AssemblyScript,Zig,JS (V8),Lua 5.4,Go"
             blocking: false
@@ -180,7 +180,7 @@ jobs:
           # matrix, so the runners are known to exist; what is unknown is the
           # toolchain. `windows-11-arm` is the more interesting of the two for THIS
           # workflow's purpose: it is a fourth distinct processor, where
-          # `windows-2025` shares x86_64 with `ubuntu-24.04` and adds an OS rather
+          # `windows-2025` shares x86_64 with `ubuntu-26.04` and adds an OS rather
           # than an architecture.
           - os: windows-2025
             min_substrates: "8"
@@ -508,7 +508,7 @@ jobs:
     needs: bytelock
     if: always()
     timeout-minutes: 10
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -538,4 +538,4 @@ jobs:
         # failures; only the first is a divergence, and the message says which.
         run: |
           node src/wasm-dla/bytelock/compare-across-legs.mjs legs \
-            --expect-legs=ubuntu-24.04,ubuntu-24.04-arm,macos-26,windows-2025,windows-11-arm
+            --expect-legs=ubuntu-26.04,ubuntu-26.04-arm,xcode-27,windows-2025,windows-11-arm

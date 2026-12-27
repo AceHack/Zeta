@@ -79,7 +79,7 @@ jobs:
       actions: write    # bounded self-re-dispatch
     # Timeout basis: observed n=1 at 0.2m; validate + append-only event commit.
     timeout-minutes: 10
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - name: Validate inputs (allow-list agent, numeric iterations)
         id: validate

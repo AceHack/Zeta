@@ -25,7 +25,7 @@ jobs:
   build:
     # Timeout basis: observed med 1.1m / max 3.9m (n=26).
     timeout-minutes: 10
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -197,7 +197,7 @@ jobs:
     needs: build
     # Timeout basis: observed med 0.5m / max 7.0m (n=26); tail is the Pages API deployment wait.
     timeout-minutes: 15
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

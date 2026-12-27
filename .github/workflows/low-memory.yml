@@ -17,7 +17,7 @@
 #
 # Why post-merge + nightly instead of per-PR (maintainer 2026-04-27):
 #   The ubuntu-slim leg takes ~10+ minutes vs ~1.5 minutes on the
-#   regular ubuntu-24.04 runner — ~7x slower — and frequently times
+#   regular ubuntu-26.04 runner — ~7x slower — and frequently times
 #   out at the 15-minute hard cap GitHub enforces on this runner
 #   class. As a per-PR gate it bottlenecks landing without adding
 #   proportional signal.
@@ -184,8 +184,8 @@ jobs:
       #     content sat in the cache under the arch-qualified key the whole time.
       #
       # gate.yml's own comment already states the convention and names THIS runner:
-      # "Cache keys include `runner.arch` ... so Linux x64 (ubuntu-24.04, ubuntu-slim)
-      # and Linux arm64 (ubuntu-24.04-arm) do not share entries". `ubuntu-slim` is this
+      # "Cache keys include `runner.arch` ... so Linux x64 (ubuntu-26.04, ubuntu-slim)
+      # and Linux arm64 (ubuntu-26.04-arm) do not share entries". `ubuntu-slim` is this
       # lane. The convention was written to cover it; these two steps missed it.
       #
       # RESTORE-ONLY rather than merely re-keyed, because unifying the namespace
@@ -231,7 +231,7 @@ jobs:
         # THIS LINE IS NOW LOAD-BEARING FOR THE APT PHASE TOO
         # (081M0K36K69087G0R003BYSCF8). manifests/apt used to be installed in full on every
         # host — 388 packages / 713 MiB resolved — because linux.sh had no tier gate, and on
-        # a 1-vCPU runner that phase measured 148s against ubuntu-24.04's 38s. It now honours
+        # a 1-vCPU runner that phase measured 148s against ubuntu-26.04's 38s. It now honours
         # `tier=` the way macos.sh has always honoured it for brew, so this declaration
         # selects the 149-package / 139.7 MiB slim set. Delete the line and the lane goes
         # back over budget with nothing red to explain why —
@@ -240,7 +240,7 @@ jobs:
         # WHAT THAT STOPS DETECTING, stated rather than discovered later: this lane no longer
         # proves the standard-tier packages (agda, emscripten, llvm, r-base, pandoc, podman,
         # qemu, opam) install on a 1-vCPU / 5 GB host. They are still installed and exercised
-        # on every ubuntu-24.04 gate job, so the packages are covered; what is uncovered is
+        # on every ubuntu-26.04 gate job, so the packages are covered; what is uncovered is
         # that specific pairing — and nothing in Zeta claims it, since manifests/brew has
         # declared those same tools out of scope for a slim host since 081KTWQZY7F.
         env:

@@ -31,7 +31,7 @@
 # Nix only -- no FlakeHub OIDC login, which flaked with "Transient
 # authentication mechanism error" on PR #8095), same `--option sandbox false`
 # so the QEMU user-mode NIC can reach the internet for Cilium's image, same
-# ubuntu-24.04 runner (exposes /dev/kvm; the nixosTest driver falls back to TCG
+# ubuntu-26.04 runner (exposes /dev/kvm; the nixosTest driver falls back to TCG
 # if absent, just slower).
 
 name: control-plane-host-boots-k3s-vm
@@ -71,7 +71,7 @@ concurrency:
 jobs:
   boot-real-control-plane-host:
     name: boot the real control-plane host config (online VM)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Heavier than k3s-first-boot-roster-vm.yml's 90 min: this closure adds the
     # full byte-lock toolchain (wabt/binaryen/emscripten/nodejs/zig/llvm/
     # rustup/go/lua5) plus avahi/samba/docker/three AI-agent services on top of

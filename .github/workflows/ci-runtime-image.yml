@@ -33,7 +33,7 @@
 # and deliberately not performed here — one job proven beats twelve proposed.
 #
 # Security discipline mirrors build-platform-images.yml (the proven image path in this repo):
-# runner pinned to ubuntu-24.04, third-party actions SHA-pinned, workflow-level
+# runner pinned to ubuntu-26.04, third-party actions SHA-pinned, workflow-level
 # `contents: read` with elevated scopes job-scoped, no `github.event.*` interpolated into any
 # `run:` line, and push + cosign only on trusted in-repo events (never from a PR).
 
@@ -76,7 +76,7 @@ concurrency:
 jobs:
   image:
     name: ci-runtime image (build + one-job proof + toolchain drift)
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Cold build: the slim apt set + the whole mise tool graph + dotnet. The sibling
     # docker-ubuntu-install-sh-test lane budgets 45 min for a heavier build (it adds
     # ollama and a 398 MB model pull); this one is smaller but uncached, so 45 is a
@@ -112,7 +112,7 @@ jobs:
           if command -v bun >/dev/null 2>&1; then
             echo "::error title=vacuous control::\`bun\` is already on this runner, so the"
             echo "control cannot fail and the containerized green below would be unattributable."
-            echo "The GitHub ubuntu-24.04 image did not ship bun when this was written; if that"
+            echo "The GitHub ubuntu-26.04 image did not ship bun when this was written; if that"
             echo "changed, pick a payload whose toolchain the runner still lacks."
             exit 1
           fi
@@ -387,7 +387,7 @@ jobs:
     name: cold pull of the published digest (leg ${{ matrix.leg }})
     needs: image
     if: github.event_name != 'pull_request' && needs.image.outputs.digest != ''
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: read

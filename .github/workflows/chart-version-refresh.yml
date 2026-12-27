@@ -94,7 +94,7 @@ concurrency:
 jobs:
   refresh:
     name: refresh the chart snapshots from upstream registries, then report currency
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 15
 
     steps:

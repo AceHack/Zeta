@@ -46,7 +46,7 @@ permissions:
 jobs:
   measure:
     name: pull the two biggest images and measure
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
       - name: Checkout

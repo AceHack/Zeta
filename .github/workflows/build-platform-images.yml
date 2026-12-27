@@ -19,7 +19,7 @@
 # `kubectl rollout restart` (or the portal's own restart button) re-pulls.
 #
 # Discipline mirrors build-ai-cluster-iso.yml:
-#   - Runner pinned to ubuntu-24.04 (not -latest)
+#   - Runner pinned to ubuntu-26.04 (not -latest)
 #   - Third-party actions SHA-pinned with trailing # vX.Y.Z comments
 #   - permissions: contents: read at workflow level; elevated perms job-scoped
 #   - Concurrency: workflow-scoped, cancel-in-progress only for PRs
@@ -70,7 +70,7 @@ concurrency:
 jobs:
   build:
     name: build-${{ matrix.image }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 30
     permissions:
       contents: read

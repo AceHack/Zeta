@@ -86,13 +86,13 @@ concurrency:
 
 jobs:
   proof:
-    name: GitLab live proof (kind + Cilium, ubuntu-24.04)
+    name: GitLab live proof (kind + Cilium, ubuntu-26.04)
     # `.mise.full.toml` carries kind/kubectl/helm and the shim resolve needs MISE_ENV=full at install AND
     # run time -- job level, never step level (workitem 081KTWQZY7F).
     env:
       ZETA_HOST_TIER: full
       MISE_ENV: full
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 120
     steps:
       - name: Checkout

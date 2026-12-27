@@ -66,7 +66,7 @@ concurrency:
 jobs:
   type-check:
     name: type-check Lean proofs
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     # Mathlib's lake cache get + the actual type-check is fast
     # (~2-5 min) on warm cache; cold cache (cache miss on first
     # run after lean-toolchain bump) can take 15-25 min.

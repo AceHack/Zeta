@@ -26,7 +26,7 @@ name: backlog-index-integrity
 #   - Only first-party trusted context (github.sha) — no
 #     user-authored text is referenced.
 #   - Concurrency group + cancel-in-progress: false.
-#   - runs-on: ubuntu-24.04 pinned.
+#   - runs-on: ubuntu-26.04 pinned.
 
 on:
   pull_request:
@@ -54,7 +54,7 @@ jobs:
     name: check frozen legacy backlog drift
     # Timeout basis: healthy med 2.7m / p90 4.7m (n=39); uncached install.sh, so one apt stall-and-recover fits.
     timeout-minutes: 20
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

@@ -45,7 +45,7 @@ jobs:
     name: pinned rustup install works end-to-end
     # SAME image family as the linux install lane. Verifying on a different runner than the one
     # that will run it is how #9890 shipped broken.
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 20
 
     steps:
@@ -106,7 +106,7 @@ jobs:
           echo "[verify] live refusal OK (rc=$RC) — the digest check can fail"
 
       - name: Clear the runner's preinstalled Rust
-        # ubuntu-24.04 images ship a rustup already, and rustup-init refuses to install over
+        # ubuntu-26.04 images ship a rustup already, and rustup-init refuses to install over
         # one. install-rust-wasm32.sh never reaches this path on such a host (it checks
         # `command -v rustup` first), so removing it here is what puts the runner into the
         # state this lane is meant to verify: a machine with no Rust.

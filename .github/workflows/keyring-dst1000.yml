@@ -1,7 +1,7 @@
 # keyring 1000× DST — automates the watchable local test (Aaron: "git workflows can just
 # automate it"). Runs the byte-lock + determinism + rotation DST for the keyring treaty oracle.
 # Non-gating, paths-scoped (only on keyring changes) + manual dispatch. SHA-pinned actions,
-# ubuntu-24.04 pinned, concurrency-grouped (cancel-in-progress) — Dejan CI conventions.
+# ubuntu-26.04 pinned, concurrency-grouped (cancel-in-progress) — Dejan CI conventions.
 name: keyring 1000x DST
 
 on:
@@ -22,7 +22,7 @@ jobs:
     name: keyring byte-lock + 1000x determinism
     # Timeout basis: observed med 2.4m / max 3.4m (n=39).
     timeout-minutes: 10
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0

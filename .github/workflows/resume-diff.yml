@@ -34,7 +34,7 @@
 #     the comment.
 #   - concurrency: workflow-scoped; cancel-in-progress for PR
 #     events.
-#   - Runner pinned to ubuntu-24.04 (not -latest, so OS image
+#   - Runner pinned to ubuntu-26.04 (not -latest, so OS image
 #     changes are explicit and tracked).
 #   - Graceful no-change handling: if the diff has no claim-
 #     bearing lines, posts a clarifying message and passes.
@@ -59,7 +59,7 @@ concurrency:
 jobs:
   resume-diff:
     name: claim-level diff
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read
