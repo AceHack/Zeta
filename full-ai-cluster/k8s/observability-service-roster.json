@@ -24,7 +24,7 @@
       "chart": "loki",
       "repoURL": "https://grafana-community.github.io/helm-charts",
       "version": "18.12.1",
-      "valuesHash": "sha256:adc6f13175865ad3042a9fb1910d7195b4fecc5060bf6e55faab07e66825a327",
+      "valuesHash": "sha256:2d7345e624f54b18794a3cde34d38a38af1010f8a9f449a938a02fd4bc56890e",
       "services": {
         "loki-query-scheduler-discovery": [
           3100,
@@ -79,7 +79,7 @@
       "chart": "mimir-distributed",
       "repoURL": "https://grafana.github.io/helm-charts",
       "version": "6.2.0",
-      "valuesHash": "sha256:d7b11b19a840628723a9828e49cd0c007816292416c7c2ab09e698e46209fa06",
+      "valuesHash": "sha256:046e1418627ef9a2a149b7eb2615ce39838be77c0bb253ff156cfd4cc35bb3b8",
       "services": {
         "mimir-rollout-operator": [
           443

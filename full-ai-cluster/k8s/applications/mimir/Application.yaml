@@ -62,6 +62,16 @@ spec:
             # change -- the audit-observability-chain `mimir:` check refuses one without
             # the other.
             multitenancy_enabled: false
+            # METRICS EXPIRE, BECAUSE THE BUCKET THEY LIVE IN IS FIXED-SIZE AND SHARED. Mimir keeps
+            # blocks forever by default (`compactor_blocks_retention_period: 0`). `mimir-tsdb` is
+            # in the one SeaweedFS volume that also holds the CNPG WAL + base backups, the GitLab
+            # registry and Loki: measured 2026-12-19, 6.3 GB of a 20 GiB volume. When that volume
+            # filled, WAL archiving failed and the node went DiskPressure
+            # (docs/ops/BLOB-STORE-FULL-INCIDENT.md). The compactor deletes a block once it is
+            # older than this; the note below about the PVCs holding no history still stands --
+            # this bounds the OBJECT STORE, which is where the history actually lives.
+            limits:
+              compactor_blocks_retention_period: 336h
             blocks_storage:
               backend: s3
               s3:
