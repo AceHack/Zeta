@@ -4354,3 +4354,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18099-34896440-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18110 leftover unique @ 1f79bcf8995d15e50adea06cad4369eff215fe49 -- GRADE HOLD
+
+- Date: 2026-12-27. Topic: chore(toolchains,docker) upgrade Rust 1.101.0, Go 1.27.5, Bun 1.5.0, Node 26, Zulu 27, k8s CLIs and busybox preload; 1f79bcf8 syncs bun-version 1.5.0 workflows, holds python 3.14.6 and shellcheck 0.11.0, fixes Merkle clippy, re-locks mise. Author AceHack, OPEN, base main 7cfd69ac, merge-base 74693fb9, mergeable_state unstable, squash auto-merge ON. 2 commits, 66 files (+589/-403). Graded tip only; supersedes 581f09f3. Later tip 7bf55b59 (mise.lock -106, dedupe) is ungraded.
+- Hard fails: 1. mise.lock commits duplicate [[tools.node]] (lines 363 and 418) and duplicate [[tools."npm:markdownlint-cli2"]] (lines 470 and 477), the output pinned mise 2026.6.12 writes around the node compile=false and markdownlint trust_policy_excludes option tables. committed mise digests are ours and are used (161116880227) passes the re-lock comparison but fails the self-heal step: mise install shellcheck rewrites the lock, dropping the first node block and node.compile=false. Reproduced locally with mise 2026.6.12.
+- Clean: bun-pin-parity (161117659995), unhashed-dependencies (161117659936), lint (shellcheck) (161117851553), lint (TS), lint (structural hygiene) green. Merkle lib.rs:144 iterator rewrite is equivalent; clippy -D warnings and fmt clean on all 36 Core.Rust crates on 1.101.0. oven/bun:1.5.0-alpine digest sha256:7e147893...7645 matches live registry, Dockerfiles, pinned-refs; refresh-pins --verify 8/8. busybox preload digest matches live amd64 manifest; total 1051039814 equals sum of 27. github-runners.json only drops unused macos-15 entry. Held pins gator 3.23.1, zig 0.13.0, micro-key-producer 0.10.2 untouched. tsc clean; 1043 ace/gate/unseal tests pass.
+- Softs: at 07:10 ET 160 checks: 117 success, 1 failure, 28 cancelled, 7 in progress, 6 skipped, 1 neutral. gate (required) not posted; lint (Rust), full-verify, byte-lock-oracles, build-and-test, native dbsp and compare cancelled or unfinished after 7bf55b59 landed. Feldera dbsp on 1.101.0 not confirmed (local build unfinished). bytelock.yml:333 and pages-deploy.yml:48 still go-version 1.26.4. install.ps1:565 still java@zulu-25 on Windows ARM64. deps-graph-parse.test.ts:153 weakened to typeof boolean. ace-mechanism-pointers.json lost trailing newline.
+- Review: /workspace/vera-18110-1f79bcf8-review.md
+
+Sit leftover; Vera will not merge.
