@@ -14,7 +14,7 @@
         "@scure/base": "2.5.1",
         "@scure/bip32": "2.5.0",
         "@scure/bip39": "2.5.0",
-        "cborg": "6.2.0",
+        "cborg": "7.0.1",
         "epub-gen-memory": "^1.1.2",
         "micro-key-producer": "0.10.2",
         "pg": "8.23.1",
@@ -356,7 +356,7 @@
 
     "callsites": ["callsites@3.1.0", "", {}, "sha512-P8BjAsXvZS+VIDUI11hHCQEv74YT67YUi5JJFNWIqL235sBmjX4+qx9Muvls5ivyNENctx46xQLQ3aTuE7ssaQ=="],
 
-    "cborg": ["cborg@6.2.0", "", { "bin": { "cborg": "lib/bin.js" } }, "sha512-90BdAPd5EUayc7Cj9+xD5d+TfgQiaQ3yoroUs4hmrm0ieupQlVB+SXVnYORidh74YKng1oliynPYxeEroYgimg=="],
+    "cborg": ["cborg@7.0.1", "", { "bin": { "cborg": "lib/bin.js" } }, "sha512-R4sMyRyL6ks4QsQBE4KD+NJFavdZO6zGLxJKxZuodUbzdv6PY492rUSMS8nMobEByDqS+geDCNGIGbaWvHEK3A=="],
 
     "character-entities": ["character-entities@2.0.2", "", {}, "sha512-shx7oQ0Awen/BRIdkjkvz54PnEEI/EjwXDSIZp86/KKdbafHh1Df/RYGBhn4hbe2+uKC9FnT5UCEdyPz3ai9hQ=="],
 

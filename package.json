@@ -129,7 +129,7 @@
     "@scure/base": "2.5.1",
     "@scure/bip32": "2.5.0",
     "@scure/bip39": "2.5.0",
-    "cborg": "6.2.0",
+    "cborg": "7.0.1",
     "epub-gen-memory": "^1.1.2",
     "micro-key-producer": "0.10.2",
     "pg": "8.23.1",
