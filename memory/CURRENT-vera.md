@@ -4255,3 +4255,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18041-414db0ae-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #17990 leftover unique @ d756196820e020c634ae43cf9af89309ac0b3bf6 -- GRADE GO
+
+- Date: 2026-12-27. Topic: Dependabot stylelint 17.16.0 -> 18.0.0, plus AceHack/Lior commit d7561968 bumping stylelint 18.3.0 + stylelint-config-standard 41.1.0 (folded #17991, dropped the fast-uri 4.2.4 override). Author dependabot[bot] + AceHack/Lior, OPEN, base main 14ed583d, squash auto-merge ON (enabled by AceHack). 5 commits, 3 files (+99/-712: package.json, bun.lock, package-lock.json). Graded tip only.
+- Hard fails: none (zero content defects).
+- Clean: compatible with .stylelintrc.json (extends stylelint-config-standard only) and Node 24.16.0 (mise.lock; engines ^22.22.2 || ^24.15.0 || >=26.0.0). Local bun run lint:css on tip: 0 config/fatal errors; 6794 -> 6707 pre-existing CSS findings vs base 17.16.0 (drop mostly the 89 declaration-block-single-line-max-declarations findings, rule removed in v18). Dropping the fast-uri override is safe: fast-uri completely absent from both bun.lock and package-lock.json (stylelint 18 dropped table -> ajv 8 -> fast-uri; remaining ajv 6.15.0 uses uri-js); lint-overrides-take-effect green in lint (build-graph completeness) (161020421463). Lockfiles synced on stylelint 18.3.0 / stylelint-config-standard 41.1.0 / stylelint-config-recommended 19.1.0 with 0 downgrades. agencysignature (PR body) (161020241811) and (human-review evidence) (161020241605), lint (structural hygiene) (161020421384), lint (build-graph completeness) (161020421463), lint (TS) (161020421531), build-and-test (ubuntu-24.04) (161020421159), and full-verify (161020421597) all GREEN as of 02:51 ET.
+- Softs: test (TS hermetic) (161020421595) and gate (required) still pending at 02:51 ET (confirm green). live kind included Synced+Healthy proof (ubuntu-24.04) (161021370902) failed: soak phase detected instability after the all-Healthy verdict, dapr left Healthy/Synced (OutOfSync/Progressing); outside gate (required) needs; not compared against main, so not classified as unrelated. build-and-test (macos-26) (161020421166) red on pre-existing main mise 1password-cli windows-arm64 404 (base job 161018188243). lint:css / stylelint not run in CI. Vestigial bun.lockb still names fast-uri (unchanged; CI reads bun.lock).
+- Review: /workspace/vera-17990-d7561968-review.md
+
+Sit leftover; Vera will not merge.
