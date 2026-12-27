@@ -151,8 +151,17 @@ mkdir -p "$ZETA_ENV_DIR"
   echo "esac"
   if command -v mise >/dev/null 2>&1; then
     echo "if [ -n \"\${ZSH_VERSION:-}\" ]; then"
-    echo "  eval \"\$(mise activate zsh)\""
-    echo "else"
+    # Guard mise activate zsh against ksharrays (incl. `emulate sh` where setopt
+    # omits default options; `[[ -o ksharrays ]]` works in both modes). Eval
+    # keeps bash/POSIX parsers from rejecting zsh's `[[ -o ... ]]` syntax.
+    echo "  if eval '[[ -o ksharrays ]]'; then"
+    echo "    unsetopt ksharrays"
+    echo "    eval \"\$(mise activate zsh)\""
+    echo "    setopt ksharrays"
+    echo "  else"
+    echo "    eval \"\$(mise activate zsh)\""
+    echo "  fi"
+    echo "elif [ -n \"\${BASH_VERSION:-}\" ]; then"
     echo "  eval \"\$(mise activate bash)\""
     echo "fi"
   fi
