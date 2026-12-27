@@ -4265,3 +4265,12 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-17990-d7561968-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18087 leftover unique @ e43d0be5a4eaed104b41bb51896f6e5366bb1639 -- GRADE HOLD
+
+- Date: 2026-12-27. Topic: Dependabot bun-minor-patch group (30 updates), plus 3 AceHack commits (60779982, 9a3a339c, e43d0be5). Author dependabot[bot] + AceHack, OPEN, mergeable_state: dirty, squash auto-merge ON (enabled by AceHack). Base 1ac78a02 (live main af79f46a, #17990). 4 commits, 18 files (+496/-404). Graded tip only.
+- Hard fails (2): (1) bun.lock conflicts with main (af79f46a, #17990); git merge-tree exits 1. (2) 0 required pull_request CI checks ran on e43d0be5 (only 6 CodeQL/submit-nuget runs: 4 success, 2 CodeQL Analyze in progress). gate (required) unverified on this SHA.
+- Clean locally: all 10 TS2322 exitCode ?? 1 sites fail closed, unused eslint-disable and 4 as never casts removed (local tsc, eslint, markdownlint, persona-keys 954/0, 5 test files 55/0 pass); .mise.toml/mise.lock parity, micro-key-producer 0.10.2, root overrides (lint-overrides-take-effect 20/20), dual-lockfile parity, and churn ceilings (bun.lock 12/50, package-lock.json 5/12, mise.lock 6/12) clean. Codex comment 8114903668 on 0bf5cfbf was incomplete ("We couldn't complete this review", 0 findings).
+- Review: /workspace/vera-18087-e43d0be5-review.md
+
+Sit leftover; Vera will not merge.
