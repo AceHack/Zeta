@@ -4304,3 +4304,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18096-1d70c82a-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18097 leftover unique @ 74111269a5553c0716666475df81ab585ea1a0d7 -- GRADE HOLD
+
+- Date: 2026-12-27. Topic: feat(ace) live mise/docker/runner resolvers and coupled toolchain upgrade engine; 74111269 replaces CodeQL-flagged regexes with linear string parsing. Author AceHack, OPEN, base main 4e99522c, squash auto-merge ON. 2 commits, 9 files (+1462/-23). Graded tip only; supersedes e64be1a9.
+- Hard fails: 6, all reproduced on 74111269. (1) --apply docker edits only the pinned-refs mirror, never Dockerfiles; refresh-pins --verify fails. (2) dotnet chain plans 11.0-noble (toolchain-upgrade.ts:356), absent on MCR. (3) rust chain moves deliberate 1.99.0-beta.3 to stable 1.101.0 and misses tools/setup/common/install-rust-wasm32.sh (wrong path at :385). (4) github-runners rewrites 98 workflows / 261 lines incl. 89 comment lines and fails runner-version-freshness. (5) apply is not atomic (:526), no rollback, postSteps never run. (6) dotnet chain misses orleans-silo Directory.Build.props:19 net10.0.
+- Clean: new parseDockerfileFromImages and rewriteDockerRepoTag handle --platform, digests, ports, AS aliases, multiple matches. --plan all exit 0 with no writes. lint (TS) and lint (structural hygiene) green. Snapshots valid; nuget.json only FsCheck 3.6.0 -> 3.6.1.
+- Softs: parseDockerfileFromImages unused by inventory; --to ignored by k8s/docker/github-runners and unvalidated; tests unchanged. At 05:09 ET 98 checks: 69 success, 22 skipped, 1 neutral, 6 in progress, 0 failure; gate (required) not posted; CodeQL neutral (analyses pending).
+- Review: /workspace/vera-18097-74111269-review.md
+
+Sit leftover; Vera will not merge.
