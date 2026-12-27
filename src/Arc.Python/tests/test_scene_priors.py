@@ -538,10 +538,11 @@ def test_palette_relabeling_preserves_untrained_structural_probabilities() -> No
     first = forecast_scene(ScenePriorModel(), "new-a", original)
     second = forecast_scene(ScenePriorModel(), "new-b", relabelled)
 
-    assert [
-        (item.x, item.y, item.probability) for item in first.candidates
-    ] == pytest.approx(
-        [(item.x, item.y, item.probability) for item in second.candidates]
+    assert [(item.x, item.y) for item in first.candidates] == [
+        (item.x, item.y) for item in second.candidates
+    ]
+    assert [item.probability for item in first.candidates] == pytest.approx(
+        [item.probability for item in second.candidates]
     )
 
 

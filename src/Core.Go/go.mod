@@ -1,13 +1,10 @@
 module zeta
 
-go 1.26
+go 1.26.0
 
 require (
-	github.com/zeebo/xxh3 v1.1.0
+	github.com/zeebo/xxh3 v1.2.1
 	gopkg.in/yaml.v3 v3.0.1
 )
 
-require (
-	github.com/klauspost/cpuid/v2 v2.2.10 // indirect
-	golang.org/x/sys v0.44.0 // indirect
-)
+require golang.org/x/sys v0.51.0 // indirect

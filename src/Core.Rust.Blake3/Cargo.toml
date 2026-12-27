@@ -7,7 +7,7 @@ license = "Apache-2.0"
 publish = false
 
 [dependencies]
-blake3 = "1.5.1"
+blake3 = "1.8.9"
 zeta-core-merkle = { path = "../Core.Rust.Merkle" }
 
 [dev-dependencies]
