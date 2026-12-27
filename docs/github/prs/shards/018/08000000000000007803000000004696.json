@@ -1,0 +1,12 @@
+{
+  "pr_number": 18070,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18070-feat-lior-sqlnullzsetlift-lean-4-proof-fscheck-sql-null-zset-tests-triangle-2027.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T06:33:10.517Z",
+  "schema_version": "v1",
+  "commit_sha": "355657685c3161afce57a8eac3268b97e2aa6c35",
+  "title": "feat(lior): SqlNullZSetLift Lean 4 proof, FsCheck SQL-NULL/ZSet tests, Triangle 2027 outreach, redis Valkey self-heal & loop-tick fix",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T06:32:29Z",
+  "head_ref": "lior/20261208-sweep"
+}

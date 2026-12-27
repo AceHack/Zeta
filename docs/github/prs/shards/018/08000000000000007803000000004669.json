@@ -1,0 +1,19 @@
+{
+  "pr_number": 18025,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18025-fix-gitlab-gitlab-live-proof-goes-green-on-a-fresh-install-redis-secret-whole-ru.md",
+  "source_ids": [
+    "comment:PRRC_kwDOSF9kNM8AAAABGA58fQ",
+    "comment:PRRC_kwDOSF9kNM8AAAABGA81uA",
+    "comment:PRRC_kwDOSF9kNM8AAAABGAk0Cw",
+    "comment:PRRC_kwDOSF9kNM8AAAABLeMpCA",
+    "thread:PRRT_kwDOSF9kNM68A474",
+    "thread:PRRT_kwDOSF9kNM68By7t"
+  ],
+  "fetched_at": "2026-12-27T06:35:41.843Z",
+  "schema_version": "v1",
+  "commit_sha": "487de2f53e305753a74f2a78ef1fbec69a3ee920",
+  "title": "fix(gitlab): gitlab-live-proof goes green on a fresh install: Redis Secret, whole runner token, admin token, rollout-tolerant resync check",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T06:34:58Z",
+  "head_ref": "fix/gitlab-valkey-aof-self-heal-after-hard-shutdown"
+}
