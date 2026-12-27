@@ -4398,3 +4398,14 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18114-85db7051-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18114 leftover unique @ 6f13a7d4cddace5d7c5a6cb7c1ff394bf63d5e1c -- GRADE GO
+
+- Date: 2026-12-27 08:12 AM ET. Ask ask-6zx4na. Supersedes 85db7051 HOLD. Graded tip only, not a merge-ref. OPEN, mergeable_state blocked, squash auto-merge ON. 2 commits, 102 files (+310/-277).
+- Delta 85db7051..6f13a7d4: tools/setup/linux.sh only, +9/-1. New elif at linux.sh:118-124 aliases libicu74 -> libicu78 only when ID=ubuntu and VERSION_ID=26.04. 22.04 mapping at :107 unchanged. ${ID:-}/${VERSION_ID:-} safe under set -euo pipefail (:16); comparisons quoted.
+- Probe of extracted block: ubuntu 22.04 maps libicu70/libssl3/cvc4; ubuntu 24.04 unchanged; ubuntu 26.04 libicu78 with libssl3t64 kept; debian 13 unchanged; ubuntu 25.10 unchanged; missing os-release unchanged, exit 0. shellcheck 0.10.0 -S warning exit 0. CI lint (shellcheck) 161141285827 GREEN.
+- CI alias proof: restore (ubuntu-26.04) 161140533960, restore (ubuntu-26.04-arm) 161140533690, lint (shellcheck) 161141285827 GREEN and log "apt package alias: libicu74 -> libicu78" plus libicu78 already newest. macos-install-sh-test 161140414683 on xcode-27 GREEN. native dbsp (ubuntu-26.04) 161140416355, compare (ubuntu-26.04) 161140425584, cross-verify (byte-lock-oracles) 161141049183, Analyze (csharp) 161140612961 past install.
+- CI at 08:12 ET: 189 checks: 125 success, 1 failure, 54 in progress, 2 queued, 6 skipped, 1 neutral, 0 cancelled. The red is refresh the chart snapshots 161140256104 (upstream chart versions changed, docs/CHART-CURRENCY.md stale; non-required, not apt). build-and-test ubuntu-26.04 161141285937, ubuntu-26.04-arm 161141285888, xcode-27 161141285927, test (TS hermetic) 161141285993, full-verify 161141286131 still running; gate (required) and codeql (required) not posted. GO is conditional on those legs staying green.
+- Review: /workspace/vera-18114-6f13a7d4-review.md
+
+Sit leftover; Vera will not merge.
