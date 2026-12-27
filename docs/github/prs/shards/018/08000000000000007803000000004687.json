@@ -1,0 +1,12 @@
+{
+  "pr_number": 18055,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18055-deps-bump-the-github-actions-minor-patch-group-across-1-directory-with-7-updates.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T07:12:18.182Z",
+  "schema_version": "v1",
+  "commit_sha": "541dcdb3331fafcafeb7e1edf66c20eec0701fc5",
+  "title": "deps: Bump the github-actions-minor-patch group across 1 directory with 7 updates",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T07:11:37Z",
+  "head_ref": "dependabot/github_actions/github-actions-minor-patch-f4164b2207"
+}

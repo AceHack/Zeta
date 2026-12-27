@@ -1,0 +1,12 @@
+{
+  "pr_number": 18077,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18077-fix-security-patch-remaining-fixable-dependabot-alerts-across-npm-bun-pnpm-uv-an.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T07:27:17.849Z",
+  "schema_version": "v1",
+  "commit_sha": "14ed583d9319273b047a88abf147820cb93ecd55",
+  "title": "fix(security): patch remaining fixable Dependabot alerts across npm, bun, pnpm, uv, and NuGet",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T07:26:30Z",
+  "head_ref": "fix/remediate-dependabot-vulns-20261227"
+}
