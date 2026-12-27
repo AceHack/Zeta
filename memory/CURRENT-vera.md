@@ -4364,3 +4364,15 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18110-1f79bcf8-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18110 leftover unique @ 7bf55b59564ae603dc5ecb72e0a9b00b0e18f393 -- GRADE GO
+
+- Date: 2026-12-27 07:13 AM ET. Ask ask-mm4tff. Topic: fix(mise) regenerate clean mise.lock with pinned mise 2026.6.12. Author AceHack, OPEN, base main 7cfd69ac, merge-base 74693fb9, mergeable_state unstable, squash auto-merge ON. 3 commits, 66 files (+483/-403). Graded tip only; supersedes 1f79bcf8 HOLD.
+- Delta 1f79bcf8..7bf55b59: mise.lock only, +0/-106. Removes duplicate [[tools.node]] block (with node.options compile=false), duplicate markdownlint-cli2 block (with trust_policy_excludes), 11 1password-cli checksum lines and 33 url_api lines; base 74693fb9 had no 1password checksums and no url_api. One node table (line 328) and one markdownlint table (line 380) remain.
+- Hard fails: 0. committed mise digests are ours and are used (161118975120) GREEN: re-lock reproduces mise.lock and mise.full.lock, live refusal OK, self-heal byte-identical. Local mise 2026.6.12 re-lock and self-heal also byte-identical; audit-mise-lock-coverage exit 0. cross-verify (mise-lock-coverage) (161119813606), bun-pin-parity (161119813522), unhashed-dependencies (161119813488) green.
+- Feldera: local cargo build --release -p dbsp at 48312b69 on rustc 1.101.0 exit 0 (3m 31s). CI native dbsp and compare legs still in progress; Nexmark not run locally.
+- CI: at 07:13 ET 153 checks: 95 success, 0 failure, 51 in progress, 6 skipped, 1 neutral. gate (required) not posted; lint (Rust), build-and-test, test (TS hermetic), full-verify, byte-lock-oracles unfinished. GO is conditional on those legs staying green.
+- Softs (carried): bytelock.yml:333 and pages-deploy.yml:48 still go-version 1.26.4; install.ps1:565 java@zulu-25 on Windows ARM64; deps-graph-parse.test.ts:153 weakened to typeof boolean; ace-mechanism-pointers.json lost trailing newline; .mise.toml:140/:145 comments still say rust 1.99.0-beta.3.
+- Review: /workspace/vera-18110-7bf55b59-review.md
+
+Sit leftover; Vera will not merge.
