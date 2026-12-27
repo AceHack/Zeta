@@ -31,7 +31,7 @@ type ExitCode = 0 | 1 | 2;
 
 const SPAWN_MAX_BUFFER = 64 * 1024 * 1024;
 
-const LAST_VERIFIED = "2026-04-24";
+const LAST_VERIFIED = "2026-12-27";
 const VERIFY_URL =
   "https://docs.github.com/en/actions/how-tos/write-workflows/choose-where-workflows-run/choose-the-runner-for-a-job#standard-github-hosted-runners-for-public-repositories";
 
@@ -39,11 +39,14 @@ const ALLOWED_LABELS: readonly string[] = [
   "ubuntu-slim",
   "ubuntu-24.04",
   "ubuntu-24.04-arm",
+  "ubuntu-26.04",
+  "ubuntu-26.04-arm",
   "windows-2025",
   "windows-2025-vs2026",
   "windows-11-arm",
   "macos-26",
   "macos-26-intel",
+  "xcode-27",
 ];
 
 const ROLLING_ALIASES: readonly string[] = [

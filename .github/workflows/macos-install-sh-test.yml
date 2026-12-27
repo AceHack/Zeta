@@ -119,7 +119,7 @@ concurrency:
 jobs:
   macos-test:
     name: macos-install-sh-test
-    runs-on: macos-15
+    runs-on: macos-26
     # Cold run: brew ollama + mise toolchain (dotnet/python/java/bun/uv) + lean +
     # jars + ~398MB model pull. Matches the other shields' 40-min bound, +5 slack.
     timeout-minutes: 45

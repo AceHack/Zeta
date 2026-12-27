@@ -243,7 +243,7 @@ function runsOnlyOnNonLinux(runsOn: unknown): boolean {
   const text = JSON.stringify(runsOn ?? "").toLowerCase();
   if (text.includes("${{")) return false; // matrix expression — assume it can be Linux
   const namesLinux = text.includes("ubuntu") || text.includes("linux") || text.includes("self-hosted");
-  const namesOther = text.includes("windows") || text.includes("macos");
+  const namesOther = text.includes("windows") || text.includes("macos") || text.includes("xcode");
   return namesOther && !namesLinux;
 }
 

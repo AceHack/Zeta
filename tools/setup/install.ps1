@@ -287,7 +287,18 @@ if (-not (Have scoop)) {
   Write-Host "downloading scoop (user-mode)..."
   $scoopTmp = Join-Path $env:TEMP "scoop-install-$([guid]::NewGuid()).ps1"
   try {
-    Invoke-RestMethod -Uri https://get.scoop.sh -OutFile $scoopTmp
+    $maxAttempts = 5
+    for ($attempt = 1; $attempt -le $maxAttempts; $attempt++) {
+      try {
+        Invoke-RestMethod -Uri https://get.scoop.sh -OutFile $scoopTmp
+        break
+      } catch {
+        if ($attempt -eq $maxAttempts) { throw }
+        $backoff = @(10, 30, 60, 120)[$attempt - 1]
+        Write-Warning "get.scoop.sh failed (attempt $attempt/$maxAttempts): $($_.Exception.Message); retrying in ${backoff}s..."
+        Start-Sleep -Seconds $backoff
+      }
+    }
     if (-not (Test-Path $scoopTmp) -or (Get-Item $scoopTmp).Length -eq 0) { throw "scoop installer empty; refusing to run" }
     # scoop refuses admin by default (desktop = non-admin). In an admin context (CI / a Windows
     # container runs as ContainerAdministrator) pass -RunAsAdmin so the bootstrap proceeds; on a

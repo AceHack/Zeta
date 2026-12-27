@@ -209,7 +209,10 @@ shellcheck = "0.11.0"
 # pinned `op` in one line. Scoped service accounts + `op` give least-privilege agent
 # secret retrieval; the desktop app (mac cask) is deliberately NOT a dep (CLI suffices).
 # Pin per dep-pin-search-first (mise ls-remote 2026-06-21): 1password-cli 2.34.1.
-"1password-cli" = "2.34.1"
+# windows-arm64 is excluded declaratively because AgileBits publishes no Windows ARM64
+# archive (404 on both 2.34.1 and 2.44.0, matching install.ps1's $unsupported map);
+# without os = [...], mise 2026.12's generate-mode lockfile updater fails every macOS install.
+"1password-cli" = { version = "2.34.1", os = ["linux", "macos", "windows/x64"] }
 # Cluster integration + GitOps tooling (k3d/kind/kubectl/helm/kubeconform) moved to
 # .mise.full.toml (host-tier split, workitem 081KTWQZY7F08QG0R0034KN17T): full-tier hosts
 # (dev laptops, cluster nodes, CI k8s lanes) still converge on the one pinned tool graph

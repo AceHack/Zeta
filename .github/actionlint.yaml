@@ -1,0 +1,8 @@
+# actionlint 1.7.12 (latest release as of 2026-12-27) hardcodes runner labels
+# predating GitHub's GA xcode-27 (macOS 27.0.1 arm64) and ubuntu-26.04 images.
+# Authoritative source: https://github.com/actions/runner-images
+self-hosted-runner:
+  labels:
+    - xcode-27
+    - ubuntu-26.04
+    - ubuntu-26.04-arm

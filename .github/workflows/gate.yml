@@ -698,7 +698,7 @@ jobs:
     # block. The reasoning is in the work item; re-open it there, not here. macOS is not
     # covered by that pricing: it was already running per-PR before this change, so
     # keeping it there costs zero additional minutes.
-    continue-on-error: ${{ startsWith(matrix.os, 'windows-') || startsWith(matrix.os, 'macos-') }}
+    continue-on-error: ${{ startsWith(matrix.os, 'windows-') || startsWith(matrix.os, 'macos-') || startsWith(matrix.os, 'xcode-') }}
     strategy:
       fail-fast: false
       matrix:

@@ -40,6 +40,7 @@ describe("scope", () => {
   test("windows and macOS install lanes are out of scope — they have no apt", () => {
     expect(auditWorkflow("f.yml", wf({ runsOn: "windows-2025", cache: null }))).toHaveLength(0);
     expect(auditWorkflow("f.yml", wf({ runsOn: "macos-15", cache: null }))).toHaveLength(0);
+    expect(auditWorkflow("f.yml", wf({ runsOn: "xcode-27", cache: null }))).toHaveLength(0);
   });
 
   test("a MATRIX runner stays IN scope — `${{ matrix.os }}` may resolve to ubuntu", () => {

@@ -100,7 +100,7 @@ describe("cluster node: mise-pinned tools resolve outside the checkout", () => {
   });
 
   test("3b. no nix surface declares its own 1password/op package (that would fork the pin)", () => {
-    expect(MISE_TOML).toContain('"1password-cli" = "2.34.1"');
+    expect(MISE_TOML).toMatch(/^"1password-cli"\s*=\s*(?:"[^"]+"|\{[^}\n]*\bversion\s*=\s*"[^"]+")/m);
     // nixpkgs' attr is `_1password-cli`. If a future edit adds it to
     // systemPackages, the node's `op` silently stops being the pinned one.
     expect(COMMON_NIX_CODE).not.toContain("_1password");

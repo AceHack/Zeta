@@ -57,7 +57,7 @@ export const DRIFT_CLASS = "AH004";
 /** `run:` invocation of the installer. Comments are stripped before this is applied. */
 const INSTALL_SH = /(?<![\w-])\.?\/?tools\/setup\/install\.sh(?![\w-])/;
 /** Runners with no apt at all. `${{ ... }}` never matches, so a matrix stays IN scope. */
-const NON_LINUX_RUNNER = /^(windows|macos)-/;
+const NON_LINUX_RUNNER = /^(windows|macos|xcode)-/;
 
 export type Verdict = "ok" | "absent" | "miskeyed" | "after-install";
 

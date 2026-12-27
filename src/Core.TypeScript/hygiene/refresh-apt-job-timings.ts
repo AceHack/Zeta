@@ -149,7 +149,7 @@ export function apiNameMatcher(workflowYaml: string, jobKey: string): (apiName: 
     if (literalHead.length === 0 || !apiName.startsWith(literalHead)) return false;
     // A matrix expands to macOS and Windows legs too; the apt phase is Linux-only.
     const low = apiName.toLowerCase();
-    return !low.includes("macos") && !low.includes("windows");
+    return !low.includes("macos") && !low.includes("xcode") && !low.includes("windows");
   };
 }
 

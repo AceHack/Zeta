@@ -215,7 +215,7 @@ function matrixOsValues(yamlText: string): string[] {
 
 test("the drift-check platform set is exactly what the maintainer classified", () => {
   const prefixes = driftCheckPrefixes(gateYml).sort();
-  expect(prefixes).toEqual(["macos-", "windows-"]);
+  expect(prefixes).toEqual(["macos-", "windows-", "xcode-"]);
 
   const all = matrixOsValues(gateYml);
   const drift = all.filter((os) => prefixes.some((pre) => os.startsWith(pre)));
@@ -228,7 +228,7 @@ test("the drift-check platform set is exactly what the maintainer classified", (
 
   // Restoring blocking authority to a drift platform is a floor amendment and goes
   // through the consent path named at gate-required, not through an edit to the flag.
-  expect(blocking.some((os) => os.startsWith("macos-"))).toBe(false);
+  expect(blocking.some((os) => os.startsWith("macos-") || os.startsWith("xcode-"))).toBe(false);
 });
 
 test("a failed macos-26 leg is NAMED, not swallowed, once macOS stops blocking", () => {
