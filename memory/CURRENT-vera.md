@@ -4344,3 +4344,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18099-d2669ebb-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18099 leftover unique @ 348964404b433df97821eaf6ac351c6c95c5553b -- GRADE HOLD
+
+- Date: 2026-12-27. Topic: chore(dotnet) upgrade .NET SDK 10.0.403/net10.0 to 11.0.101/net11.0; 34896440 updates BDN 0.16 API, annotates F# 11 StartsWith prefix as string, and moves generated oracle.csproj TFM net10.0 -> net11.0. Author AceHack, OPEN, base main f8f65076, merge-base 16b4f95d, mergeable_state blocked, squash auto-merge ON. 3 commits, 177 files (+1047/-1365). Graded tip only; supersedes d2669ebb.
+- Hard fails: 1. 7 packages.lock.json files still keyed net10.0 (zetafs-webdav, SchemaEvolution, Core.FSharp.Mcp, Z3Verify, MetadataProbe, SwarmRunner, vocab; each line 4), unchanged from base; local dotnet restore --locked-mode fails NU1004 on all 7 under SDK 11.0.101. lock-cross-os restores them with --force-evaluate, which rewrites the key, so that lane does not enforce the committed lock.
+- Clean: BenPort.Tests.fs:65 now InProcessEmitToolchain.From(InProcessEmitSettings()); local Zeta.sln Release build exit 0, 0 warnings, 0 errors. Adinkra FS0041 cleared locally; cross-verify (byte-lock-oracles) (161094720933) success. cross-verify-ir.ts:174 generated oracle.csproj is net11.0.
+- Softs: at 06:07 ET 132 checks: 99 success, 0 failure, 28 in progress, 4 skipped, 1 neutral. gate (required) not posted; build-and-test legs, Stryker.NET (161094035258), full-verify, and test (TS hermetic) unfinished.
+- Review: /workspace/vera-18099-34896440-review.md
+
+Sit leftover; Vera will not merge.
