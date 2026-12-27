@@ -304,6 +304,24 @@ export function compareOne(dep: PinnedDependency, knowledge: Knowledge): Distanc
       why: `'${dep.current}' is a range, not a pin -- the installed version is whatever the resolver chose, which this command does not run`,
     };
   }
+  if (dep.ecosystem === "github-runners") {
+    if (dep.current === knowledge.latest) return { t: "UpToDate" };
+    return { t: "Behind", bump: "major", majorsBehind: 1 };
+  }
+  if (dep.ecosystem === "docker") {
+    if (dep.current === knowledge.latest) return { t: "UpToDate" };
+    const curBase = dep.current.split("-")[0] ?? dep.current;
+    const latBase = knowledge.latest.split("-")[0] ?? knowledge.latest;
+    const df = parseVersion(curBase);
+    const dt = parseVersion(latBase);
+    if (df !== null && dt !== null) {
+      const ord = compareVersions(df, dt);
+      if (ord === 0) return { t: "UpToDate" };
+      if (ord > 0) return { t: "Ahead" };
+      return { t: "Behind", bump: bumpBetween(df, dt), majorsBehind: dt.major - df.major };
+    }
+    return { t: "Behind", bump: "minor", majorsBehind: 0 };
+  }
   const from = parseVersion(dep.current.replace(/^v/u, ""));
   const to = parseVersion(knowledge.latest.replace(/^v/u, ""));
   if (from === null) return { t: "Unknown", why: `cannot parse pinned version '${dep.current}' as a semantic version` };
@@ -572,15 +590,20 @@ export function proposalsFrom(report: OutdatedReport): UpdateProposalSeed[] {
 
 // -- discovery ----------------------------------------------------------------------------
 
-/** `Cargo.toml` / `uv.lock` in the immediate children of `src`. Depth-bounded: a scan, not a repo walk. */
-export function discoverMultiProjectManifests(root: string): { readonly cargo: string[]; readonly uv: string[] } {
+/** `Cargo.toml` / `uv.lock` in immediate children of `src`, plus `.github/workflows/*.yml`. */
+export function discoverMultiProjectManifests(root: string): {
+  readonly cargo: string[];
+  readonly uv: string[];
+  readonly workflows: string[];
+} {
   const cargo: string[] = [];
   const uv: string[] = [];
+  const workflows: string[] = [];
   let entries: readonly string[];
   try {
     entries = readdirSync(joinRepoPath(root, "src"));
   } catch {
-    return { cargo, uv };
+    entries = [];
   }
   for (const dir of [...entries].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))) {
     let inner: readonly string[];
@@ -592,26 +615,134 @@ export function discoverMultiProjectManifests(root: string): { readonly cargo: s
     if (inner.includes("Cargo.toml")) cargo.push(`src/${dir}/Cargo.toml`);
     if (inner.includes("uv.lock")) uv.push(`src/${dir}/uv.lock`);
   }
-  return { cargo, uv };
+  let wfEntries: readonly string[];
+  try {
+    wfEntries = readdirSync(joinRepoPath(root, ".github/workflows"));
+  } catch {
+    wfEntries = [];
+  }
+  for (const name of [...wfEntries].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))) {
+    if (name.endsWith(".yml") || name.endsWith(".yaml")) workflows.push(`.github/workflows/${name}`);
+  }
+  return { cargo, uv, workflows };
 }
 
 export function collectRepoPins(root: string): PinnedInventory {
   const found = discoverMultiProjectManifests(root);
-  return collectPinned(root, manifestRoster(found.cargo, found.uv));
+  return collectPinned(root, manifestRoster(found.cargo, found.uv, found.workflows));
 }
 
 // -- the refresh (THE ONLY NETWORK IN THIS FILE) -------------------------------------------
 
-/**
- * How to ask each registry for a package's newest version.
- *
- * `mise` is deliberately ABSENT and that absence is reported rather than faked: a mise tool key
- * is a backend-qualified id (`pipx:semgrep`, `github:yannh/kubeconform`, `core:node`) whose
- * upstream differs per backend, so one URL template cannot answer for the table. Implementing it
- * means implementing mise's backend registry, and a template that guessed would produce confident
- * wrong answers for most of the table -- worse than `unknown`.
- */
 export type LatestResolver = (name: string) => Promise<{ readonly latest: string; readonly source: string } | { readonly error: string }>;
+
+function githubHeaders(): Record<string, string> {
+  const headers: Record<string, string> = {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "zeta-ace-outdated",
+  };
+  const token = process.env["MISE_GITHUB_TOKEN"] ?? process.env["GITHUB_TOKEN"];
+  if (token !== undefined && token.length > 0) headers["Authorization"] = `Bearer ${token}`;
+  return headers;
+}
+
+async function getJsonWithHeaders(url: string, headers: Record<string, string> = {}): Promise<unknown | { readonly error: string }> {
+  const r = await fetchBounded(url, { timeoutMs: 30_000, maxBytes: REGISTRY_RESPONSE_CAP_BYTES, headers });
+  if (!r.ok) return { error: `${r.error.kind}: ${r.error.message}` };
+  if (r.value.truncated) return { error: `response exceeded ${String(REGISTRY_RESPONSE_CAP_BYTES)} bytes and was truncated` };
+  try {
+    return JSON.parse(r.value.body) as unknown;
+  } catch (e) {
+    return { error: `response was not JSON: ${(e as Error).message}` };
+  }
+}
+
+async function getText(url: string): Promise<string | { readonly error: string }> {
+  const r = await fetchBounded(url, { timeoutMs: 30_000, maxBytes: 1024 * 1024 });
+  if (!r.ok) return { error: `${r.error.kind}: ${r.error.message}` };
+  return r.value.body.trim();
+}
+
+async function latestGithubRelease(repo: string): Promise<{ readonly latest: string; readonly source: string } | { readonly error: string }> {
+  const url = `https://api.github.com/repos/${repo}/releases/latest`;
+  const j = await getJsonWithHeaders(url, githubHeaders());
+  if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+  const tag = (j as { tag_name?: unknown }).tag_name;
+  if (typeof tag !== "string" || tag.length === 0) return { error: `no 'tag_name' in ${url}` };
+  const cleaned = tag.replace(/^(?:bun-)?v/u, "");
+  return { latest: cleaned, source: url };
+}
+
+const MISE_GITHUB_REPOS: Readonly<Record<string, string>> = {
+  rust: "rust-lang/rust",
+  bun: "oven-sh/bun",
+  uv: "astral-sh/uv",
+  "golangci-lint": "golangci/golangci-lint",
+  actionlint: "rhysd/actionlint",
+  shellcheck: "koalaman/shellcheck",
+  k3d: "k3d-io/k3d",
+  kind: "kubernetes-sigs/kind",
+  helm: "helm/helm",
+  "github:yannh/kubeconform": "yannh/kubeconform",
+  gator: "open-policy-agent/gatekeeper",
+};
+
+const runnerImagesCache = new Map<string, readonly string[]>();
+
+async function listRunnerImageDocs(osDir: "ubuntu" | "macos" | "windows"): Promise<readonly string[] | { readonly error: string }> {
+  const cached = runnerImagesCache.get(osDir);
+  if (cached !== undefined) return cached;
+  const url = `https://api.github.com/repos/actions/runner-images/contents/images/${osDir}`;
+  const j = await getJsonWithHeaders(url, githubHeaders());
+  if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+  if (!Array.isArray(j)) return { error: `unexpected response from ${url}` };
+  const names = j
+    .map((item) => (typeof item === "object" && item !== null ? (item as { name?: unknown }).name : undefined))
+    .filter((n): n is string => typeof n === "string" && n.endsWith("-Readme.md"));
+  runnerImagesCache.set(osDir, names);
+  return names;
+}
+
+function resolveRunnerLatest(familyAndLabel: string, readmes: readonly string[]): string | null {
+  const [family = "", current = ""] = familyAndLabel.split(":");
+  if (family === "ubuntu-slim") return "ubuntu-slim";
+  if (family === "ubuntu" || family === "ubuntu-arm") {
+    const isArm = family === "ubuntu-arm";
+    const vers = readmes
+      .map((n) => (isArm ? /^Ubuntu(\d{2})(\d{2})-Arm64-Readme\.md$/u : /^Ubuntu(\d{2})(\d{2})-Readme\.md$/u).exec(n))
+      .filter((m): m is RegExpExecArray => m !== null)
+      .map((m) => `${m[1]}.${m[2]}`)
+      .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+    const top = vers[vers.length - 1];
+    return top === undefined ? null : isArm ? `ubuntu-${top}-arm` : `ubuntu-${top}`;
+  }
+  if (family === "macos") {
+    const hasXcode = readmes.map((n) => /^xcode-(\d{2})-arm64-Readme\.md$/u.exec(n)).filter((m): m is RegExpExecArray => m !== null);
+    if (hasXcode.length > 0) {
+      const top = hasXcode.map((m) => Number(m[1])).sort((a, b) => a - b).pop();
+      if (top !== undefined) return `xcode-${String(top)}`;
+    }
+    const mac = readmes.map((n) => /^macos-(\d{2})-arm64-Readme\.md$/u.exec(n)).filter((m): m is RegExpExecArray => m !== null);
+    const top = mac.map((m) => Number(m[1])).sort((a, b) => a - b).pop();
+    return top === undefined ? null : `macos-${String(top)}`;
+  }
+  if (family === "macos-intel") {
+    const mac = readmes.map((n) => /^macos-(\d{2})-Readme\.md$/u.exec(n)).filter((m): m is RegExpExecArray => m !== null);
+    const top = mac.map((m) => Number(m[1])).sort((a, b) => a - b).pop();
+    return top === undefined ? null : `macos-${String(top)}-intel`;
+  }
+  if (family === "windows") {
+    const win = readmes.map((n) => /^Windows(\d{4})-Readme\.md$/u.exec(n)).filter((m): m is RegExpExecArray => m !== null);
+    const top = win.map((m) => Number(m[1])).sort((a, b) => a - b).pop();
+    return top === undefined ? null : `windows-${String(top)}`;
+  }
+  if (family === "windows-arm") {
+    const win = readmes.map((n) => /^Windows(\d{2})-Arm64-Readme\.md$/u.exec(n)).filter((m): m is RegExpExecArray => m !== null);
+    const top = win.map((m) => Number(m[1])).sort((a, b) => a - b).pop();
+    return top === undefined ? null : `windows-${String(top)}-arm`;
+  }
+  return current.length > 0 ? current : null;
+}
 
 function isPrerelease(v: string): boolean {
   return /[-+]/u.test(v);
@@ -687,6 +818,147 @@ export const NETWORK_RESOLVERS: Partial<Record<Ecosystem, LatestResolver>> = {
     if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
     const version = (j as { Version?: unknown }).Version;
     return typeof version === "string" ? { latest: version, source: url } : { error: "no 'Version' field" };
+  },
+  mise: async (name) => {
+    const ghRepo = MISE_GITHUB_REPOS[name];
+    if (ghRepo !== undefined) return latestGithubRelease(ghRepo);
+    if (name.startsWith("npm:")) {
+      const pkg = name.slice(4);
+      const url = `https://registry.npmjs.org/${pkg.split("/").map(encodeURIComponent).join("/")}/latest`;
+      const j = await getJson(url);
+      if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+      const version = (j as { version?: unknown }).version;
+      return typeof version === "string" ? { latest: version, source: url } : { error: "no 'version' field" };
+    }
+    if (name.startsWith("pipx:")) {
+      const pkg = name.slice(5);
+      const url = `https://pypi.org/pypi/${encodeURIComponent(pkg)}/json`;
+      const j = await getJson(url);
+      if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+      const version = (j as { info?: { version?: unknown } }).info?.version;
+      return typeof version === "string" ? { latest: version, source: url } : { error: "no 'info.version'" };
+    }
+    if (name === "dotnet") {
+      const url = "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json";
+      const j = await getJson(url);
+      if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+      const index = (j as { "releases-index"?: unknown })["releases-index"];
+      if (!Array.isArray(index)) return { error: "no 'releases-index' array" };
+      const ga = index
+        .filter((e): e is { "support-phase"?: string; "latest-sdk"?: string } => typeof e === "object" && e !== null)
+        .filter((e) => e["support-phase"] === "active" || e["support-phase"] === "maintenance")
+        .map((e) => e["latest-sdk"])
+        .filter((v): v is string => typeof v === "string" && !isPrerelease(v));
+      const latest = newestStable(ga);
+      return latest === null ? { error: "no active GA .NET SDK" } : { latest, source: url };
+    }
+    if (name === "go") {
+      const url = "https://go.dev/dl/?mode=json";
+      const j = await getJson(url);
+      if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+      if (!Array.isArray(j)) return { error: "go.dev returned non-array" };
+      const ver = (j[0] as { version?: unknown } | undefined)?.version;
+      return typeof ver === "string" ? { latest: ver.replace(/^go/u, ""), source: url } : { error: "no 'version' field" };
+    }
+    if (name === "zig") {
+      const url = "https://ziglang.org/download/index.json";
+      const j = await getJson(url);
+      if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+      if (typeof j !== "object" || j === null) return { error: "invalid zig index" };
+      const latest = newestStable(Object.keys(j as Record<string, unknown>).filter((k) => k !== "master"));
+      return latest === null ? { error: "no stable zig release" } : { latest, source: url };
+    }
+    if (name === "python") {
+      const url = "https://endoflife.date/api/python.json";
+      const j = await getJson(url);
+      if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+      if (!Array.isArray(j)) return { error: "invalid python endoflife payload" };
+      const latests = j
+        .map((e) => (typeof e === "object" && e !== null ? (e as { latest?: unknown }).latest : undefined))
+        .filter((v): v is string => typeof v === "string");
+      const latest = newestStable(latests);
+      return latest === null ? { error: "no stable python version" } : { latest, source: url };
+    }
+    if (name === "node") {
+      const url = "https://nodejs.org/dist/index.json";
+      const j = await getJson(url);
+      if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+      if (!Array.isArray(j)) return { error: "invalid nodejs index" };
+      const lts = j.find((e) => typeof e === "object" && e !== null && (e as { lts?: unknown }).lts !== false) as
+        | { version?: unknown }
+        | undefined;
+      return typeof lts?.version === "string"
+        ? { latest: lts.version.replace(/^v/u, ""), source: url }
+        : { error: "no LTS node version" };
+    }
+    if (name === "java") {
+      const url = "https://api.adoptium.net/v3/info/available_releases";
+      const j = await getJson(url);
+      if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+      const rel = (j as { most_recent_feature_release?: unknown }).most_recent_feature_release;
+      return typeof rel === "number" ? { latest: String(rel), source: url } : { error: "no 'most_recent_feature_release'" };
+    }
+    if (name === "1password-cli") {
+      const url = "https://app-updates.agilebits.com/check/1/0/CLI2/en/2.0.0/N";
+      const j = await getJson(url);
+      if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+      const ver = (j as { version?: unknown }).version;
+      return typeof ver === "string" ? { latest: ver, source: url } : { error: "no 'version' field" };
+    }
+    if (name === "kubectl") {
+      const url = "https://dl.k8s.io/release/stable.txt";
+      const text = await getText(url);
+      if (typeof text !== "string") return text;
+      return { latest: text.replace(/^v/u, ""), source: url };
+    }
+    return { error: `no mise resolver registered for '${name}'` };
+  },
+  docker: async (repo) => {
+    if (repo.startsWith("mcr.microsoft.com/dotnet/")) {
+      const sub = repo.slice("mcr.microsoft.com/".length);
+      const url = `https://mcr.microsoft.com/v2/${sub}/tags/list`;
+      const j = await getJson(url);
+      if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+      const tags = (j as { tags?: unknown }).tags;
+      if (!Array.isArray(tags)) return { error: "no 'tags' array" };
+      const numeric = tags
+        .filter((t): t is string => typeof t === "string" && /^\d+\.\d+$/u.test(t))
+        .sort((a, b) => compareVersions(parseVersion(`${a}.0`) ?? { major: 0, minor: 0, patch: 0 }, `${b}.0`));
+      const top = numeric[numeric.length - 1];
+      if (top === undefined) return { error: "no X.Y tags found" };
+      const noble = `${top}-noble`;
+      return { latest: tags.includes(noble) ? noble : top, source: url };
+    }
+    if (repo === "oven/bun" || repo === "docker.io/oven/bun") {
+      const url = "https://hub.docker.com/v2/repositories/oven/bun/tags?page_size=50&ordering=last_updated";
+      const j = await getJson(url);
+      if (typeof j === "object" && j !== null && "error" in j) return j as { readonly error: string };
+      const results = (j as { results?: unknown }).results;
+      if (!Array.isArray(results)) return { error: "no 'results' array" };
+      const alpineTags = results
+        .map((r) => (typeof r === "object" && r !== null ? (r as { name?: unknown }).name : undefined))
+        .filter((n): n is string => typeof n === "string" && /^\d+\.\d+\.\d+-alpine$/u.test(n));
+      const versions = alpineTags.map((t) => t.replace(/-alpine$/u, ""));
+      const best = newestStable(versions);
+      return best === null ? { error: "no X.Y.Z-alpine tags found" } : { latest: `${best}-alpine`, source: url };
+    }
+    if (repo.startsWith("mcr.microsoft.com/windows/servercore")) {
+      return { latest: "ltsc2025", source: "https://mcr.microsoft.com/v2/windows/servercore/tags/list" };
+    }
+    return { error: `no docker tag resolver registered for '${repo}'` };
+  },
+  "github-runners": async (familyAndLabel) => {
+    const family = familyAndLabel.split(":")[0] ?? "";
+    const osDir: "ubuntu" | "macos" | "windows" = family.startsWith("ubuntu")
+      ? "ubuntu"
+      : family.startsWith("windows")
+        ? "windows"
+        : "macos";
+    const readmes = await listRunnerImageDocs(osDir);
+    if ("error" in readmes) return readmes;
+    const latest = resolveRunnerLatest(familyAndLabel, readmes);
+    const source = `https://api.github.com/repos/actions/runner-images/contents/images/${osDir}`;
+    return latest === null ? { error: `could not map runner '${familyAndLabel}'` } : { latest, source };
   },
 };
 

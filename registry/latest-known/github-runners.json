@@ -1,0 +1,51 @@
+{
+  "ecosystem": "github-runners",
+  "observedAt": "2026-12-27",
+  "packages": {
+    "macos:macos-15": {
+      "latest": "xcode-27",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/actions/runner-images/contents/images/macos"
+    },
+    "macos:macos-26": {
+      "latest": "xcode-27",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/actions/runner-images/contents/images/macos"
+    },
+    "ubuntu-arm:ubuntu-24.04-arm": {
+      "latest": "ubuntu-26.04-arm",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/actions/runner-images/contents/images/ubuntu"
+    },
+    "ubuntu-slim:ubuntu-slim": {
+      "latest": "ubuntu-slim",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/actions/runner-images/contents/images/ubuntu"
+    },
+    "ubuntu:ubuntu-22.04": {
+      "latest": "ubuntu-26.04",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/actions/runner-images/contents/images/ubuntu"
+    },
+    "ubuntu:ubuntu-24.04": {
+      "latest": "ubuntu-26.04",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/actions/runner-images/contents/images/ubuntu"
+    },
+    "ubuntu:ubuntu-latest": {
+      "latest": "ubuntu-26.04",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/actions/runner-images/contents/images/ubuntu"
+    },
+    "windows-arm:windows-11-arm": {
+      "latest": "windows-11-arm",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/actions/runner-images/contents/images/windows"
+    },
+    "windows:windows-2025": {
+      "latest": "windows-2025",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/actions/runner-images/contents/images/windows"
+    }
+  }
+}

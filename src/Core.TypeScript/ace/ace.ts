@@ -64,6 +64,15 @@ import {
   type ExitPolicy,
 } from "./outdated.ts";
 import { ECOSYSTEMS, type Ecosystem } from "./outdated-inventory.ts";
+import {
+  applyUpgradePlan,
+  isToolchainChain,
+  planAllChains,
+  planChainUpgrade,
+  renderUpgradePlan,
+  TOOLCHAIN_CHAINS,
+  type ToolchainChain,
+} from "./toolchain-upgrade.ts";
 
 function isValidDepEdge(e: unknown): boolean {
   if (typeof e !== "object" || e === null) return false;
@@ -262,6 +271,15 @@ interface OutdatedArgs {
   readonly maxSnapshotAgeDays: number | null;
 }
 
+interface UpgradeArgs {
+  readonly command: "upgrade";
+  readonly mode: "plan" | "apply";
+  readonly chain: ToolchainChain | "all";
+  readonly to?: string;
+  readonly json: boolean;
+  readonly skipVerify: boolean;
+}
+
 type ParsedArgs =
   | ListArgs
   | HelpArgs
@@ -273,6 +291,7 @@ type ParsedArgs =
   | RegistryArgs
   | UpdateArgs
   | OutdatedArgs
+  | UpgradeArgs
   | DepsArgs;
 
 interface ArgError {
@@ -643,6 +662,64 @@ export function parseArgs(argv: readonly string[]): ParsedArgs | ArgError {
     return { command: "outdated", json, showAll, refresh, only, failOnUnknown, maxSnapshotAgeDays };
   }
 
+  if (command === "upgrade") {
+    let mode: "plan" | "apply" = "plan";
+    let chain: ToolchainChain | "all" = "all";
+    let chainSet = false;
+    let to: string | undefined;
+    let json = false;
+    let skipVerify = false;
+    for (let i = 1; i < argv.length; i++) {
+      const a = argv[i];
+      if (a === "--plan") {
+        mode = "plan";
+        const next = argv[i + 1];
+        if (next && !next.startsWith("-")) {
+          if (next === "all") chain = "all";
+          else if (isToolchainChain(next)) chain = next;
+          else return { error: `unknown chain '${next}' -- known: all, ${TOOLCHAIN_CHAINS.join(", ")}` };
+          chainSet = true;
+          i++;
+        }
+      } else if (a === "--apply") {
+        mode = "apply";
+        const next = argv[i + 1];
+        if (!next || next.startsWith("-")) {
+          return { error: `--apply requires a chain: ${TOOLCHAIN_CHAINS.join(", ")}` };
+        }
+        if (!isToolchainChain(next)) {
+          return { error: `unknown chain '${next}' -- known: ${TOOLCHAIN_CHAINS.join(", ")}` };
+        }
+        chain = next;
+        chainSet = true;
+        i++;
+      } else if (a === "--to") {
+        const next = argv[i + 1];
+        if (!next || next.startsWith("-")) return { error: "--to requires a version string" };
+        to = next;
+        i++;
+      } else if (a === "--json") {
+        json = true;
+      } else if (a === "--skip-verify") {
+        skipVerify = true;
+      } else if (a && !a.startsWith("-") && !chainSet) {
+        if (a === "all") chain = "all";
+        else if (isToolchainChain(a)) chain = a;
+        else return { error: `unknown chain '${a}' -- known: all, ${TOOLCHAIN_CHAINS.join(", ")}` };
+        chainSet = true;
+      } else {
+        return { error: `Unknown option for upgrade: ${String(a)}` };
+      }
+    }
+    if (mode === "apply" && chain === "all") {
+      return { error: `--apply requires a single chain (${TOOLCHAIN_CHAINS.join(", ")}), not 'all'` };
+    }
+    if (to !== undefined && chain === "all") {
+      return { error: "--to requires a single chain, not 'all'" };
+    }
+    return { command: "upgrade", mode, chain, ...(to !== undefined ? { to } : {}), json, skipVerify };
+  }
+
   if (command === "deps") {
     const sub = argv[1];
     if (sub !== "validate" && sub !== "resolve" && sub !== "query" && sub !== "evaluate-schedule") {
@@ -786,6 +863,11 @@ Usage:
                                                    A dependency with no known latest reports 'unknown', never 'up to date'
   ace outdated --refresh [--ecosystem <e>]       Re-observe known-latest from the registries and rewrite registry/latest-known/<e>.json
                                                    THE ONLY networked path. Never run implicitly by the report above.
+  ace upgrade --plan [chain|all] [--to <version>] [--json]
+                                                   Plan coordinated coupled upgrades across manifests, Dockerfiles, and runner OSes.
+                                                   Chains: ${TOOLCHAIN_CHAINS.join(", ")}
+  ace upgrade --apply <chain> [--to <version>] [--skip-verify]
+                                                   Apply one chain's coupled edits and run its parity/hygiene verifiers. Never commits.
   ace help                                       Show this help
 
 Future commands (not yet implemented):
@@ -2057,6 +2139,49 @@ export async function main(argv: readonly string[]): Promise<number> {
     const code = exitCodeFor(report, exitPolicy);
     if (code === 2) aceErr(`ace outdated: COULD NOT RUN -- ${summaryLine(report)}`);
     return code;
+  }
+
+  // ── upgrade ──────────────────────────────────────────────────────────────────────────────
+  if (parsed.command === "upgrade") {
+    const root = process.env["REPO_ROOT"] ?? process.cwd();
+    if (parsed.mode === "plan") {
+      const plans =
+        parsed.chain === "all"
+          ? await planAllChains(root)
+          : [await planChainUpgrade(root, parsed.chain, parsed.to)];
+      if (parsed.json) {
+        writeSync(1, `${JSON.stringify(plans, null, 2)}\n`);
+      } else {
+        writeSync(1, `${plans.map(renderUpgradePlan).join("\n\n")}\n`);
+      }
+      return 0;
+    }
+    if (parsed.chain === "all") {
+      aceErr("ace upgrade --apply requires a single chain");
+      return 2;
+    }
+    const plan = await planChainUpgrade(root, parsed.chain, parsed.to);
+    const result = applyUpgradePlan(root, plan, parsed.skipVerify);
+    if (parsed.json) {
+      writeSync(1, `${JSON.stringify(result, null, 2)}\n`);
+    } else {
+      const lines = [
+        `ace upgrade --apply ${result.chain} -> ${result.target}`,
+        `  files written: ${String(result.filesWritten.length)}`,
+        ...result.filesWritten.map((f) => `    - ${f}`),
+        `  verifiers passed: ${String(result.verifiersPassed.length)}`,
+        ...result.verifiersPassed.map((v) => `    ✓ ${v}`),
+        ...(result.verifiersFailed.length > 0
+          ? [
+              `  verifiers failed: ${String(result.verifiersFailed.length)}`,
+              ...result.verifiersFailed.map((v) => `    ✗ ${v.cmd} (exit ${String(v.exitCode)})`),
+            ]
+          : []),
+        ...(result.notes.length > 0 ? ["  notes:", ...result.notes.map((n) => `    ! ${n}`)] : []),
+      ];
+      writeSync(1, `${lines.join("\n")}\n`);
+    }
+    return result.verifiersFailed.length === 0 ? 0 : 1;
   }
 
   if (parsed.command === "deps") {

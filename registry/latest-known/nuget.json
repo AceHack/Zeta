@@ -33,12 +33,12 @@
       "source": "https://api.nuget.org/v3-flatcontainer/fsharp.core/index.json"
     },
     "FsCheck": {
-      "latest": "3.6.0",
+      "latest": "3.6.1",
       "observedAt": "2026-12-27",
       "source": "https://api.nuget.org/v3-flatcontainer/fscheck/index.json"
     },
     "FsCheck.Xunit.v3": {
-      "latest": "3.6.0",
+      "latest": "3.6.1",
       "observedAt": "2026-12-27",
       "source": "https://api.nuget.org/v3-flatcontainer/fscheck.xunit.v3/index.json"
     },

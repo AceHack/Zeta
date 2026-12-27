@@ -1,0 +1,126 @@
+{
+  "ecosystem": "mise",
+  "observedAt": "2026-12-27",
+  "packages": {
+    "1password-cli": {
+      "latest": "2.44.0",
+      "observedAt": "2026-12-27",
+      "source": "https://app-updates.agilebits.com/check/1/0/CLI2/en/2.0.0/N"
+    },
+    "actionlint": {
+      "latest": "1.7.12",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/rhysd/actionlint/releases/latest"
+    },
+    "bun": {
+      "latest": "1.5.0",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/oven-sh/bun/releases/latest"
+    },
+    "dotnet": {
+      "latest": "11.0.101",
+      "observedAt": "2026-12-27",
+      "source": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json"
+    },
+    "gator": {
+      "latest": "3.24.0",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/open-policy-agent/gatekeeper/releases/latest"
+    },
+    "github:yannh/kubeconform": {
+      "latest": "0.8.0",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/yannh/kubeconform/releases/latest"
+    },
+    "go": {
+      "latest": "1.27.5",
+      "observedAt": "2026-12-27",
+      "source": "https://go.dev/dl/?mode=json"
+    },
+    "golangci-lint": {
+      "latest": "2.16.0",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/golangci/golangci-lint/releases/latest"
+    },
+    "helm": {
+      "latest": "4.3.3",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/helm/helm/releases/latest"
+    },
+    "java": {
+      "latest": "27",
+      "observedAt": "2026-12-27",
+      "source": "https://api.adoptium.net/v3/info/available_releases"
+    },
+    "k3d": {
+      "latest": "5.9.0",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/k3d-io/k3d/releases/latest"
+    },
+    "kind": {
+      "latest": "0.33.0",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/kubernetes-sigs/kind/releases/latest"
+    },
+    "kubectl": {
+      "latest": "1.38.0",
+      "observedAt": "2026-12-27",
+      "source": "https://dl.k8s.io/release/stable.txt"
+    },
+    "node": {
+      "latest": "26.15.1",
+      "observedAt": "2026-12-27",
+      "source": "https://nodejs.org/dist/index.json"
+    },
+    "npm:markdownlint-cli2": {
+      "latest": "0.25.0",
+      "observedAt": "2026-12-27",
+      "source": "https://registry.npmjs.org/markdownlint-cli2/latest"
+    },
+    "pipx:mypy": {
+      "latest": "2.5.0",
+      "observedAt": "2026-12-27",
+      "source": "https://pypi.org/pypi/mypy/json"
+    },
+    "pipx:ruff": {
+      "latest": "0.17.8",
+      "observedAt": "2026-12-27",
+      "source": "https://pypi.org/pypi/ruff/json"
+    },
+    "pipx:semgrep": {
+      "latest": "1.190.0",
+      "observedAt": "2026-12-27",
+      "source": "https://pypi.org/pypi/semgrep/json"
+    },
+    "pipx:yamllint": {
+      "latest": "1.38.0",
+      "observedAt": "2026-12-27",
+      "source": "https://pypi.org/pypi/yamllint/json"
+    },
+    "python": {
+      "latest": "3.15.3",
+      "observedAt": "2026-12-27",
+      "source": "https://endoflife.date/api/python.json"
+    },
+    "rust": {
+      "latest": "1.101.0",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/rust-lang/rust/releases/latest"
+    },
+    "shellcheck": {
+      "latest": "0.12.0",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/koalaman/shellcheck/releases/latest"
+    },
+    "uv": {
+      "latest": "0.14.0",
+      "observedAt": "2026-12-27",
+      "source": "https://api.github.com/repos/astral-sh/uv/releases/latest"
+    },
+    "zig": {
+      "latest": "0.17.1",
+      "observedAt": "2026-12-27",
+      "source": "https://ziglang.org/download/index.json"
+    }
+  }
+}

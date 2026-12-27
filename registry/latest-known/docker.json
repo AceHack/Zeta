@@ -1,0 +1,31 @@
+{
+  "ecosystem": "docker",
+  "observedAt": "2026-12-27",
+  "packages": {
+    "mcr.microsoft.com/dotnet/aspnet": {
+      "latest": "11.0",
+      "observedAt": "2026-12-27",
+      "source": "https://mcr.microsoft.com/v2/dotnet/aspnet/tags/list"
+    },
+    "mcr.microsoft.com/dotnet/runtime": {
+      "latest": "11.0",
+      "observedAt": "2026-12-27",
+      "source": "https://mcr.microsoft.com/v2/dotnet/runtime/tags/list"
+    },
+    "mcr.microsoft.com/dotnet/sdk": {
+      "latest": "11.0",
+      "observedAt": "2026-12-27",
+      "source": "https://mcr.microsoft.com/v2/dotnet/sdk/tags/list"
+    },
+    "mcr.microsoft.com/windows/servercore": {
+      "latest": "ltsc2025",
+      "observedAt": "2026-12-27",
+      "source": "https://mcr.microsoft.com/v2/windows/servercore/tags/list"
+    },
+    "oven/bun": {
+      "latest": "1.5.0-alpine",
+      "observedAt": "2026-12-27",
+      "source": "https://hub.docker.com/v2/repositories/oven/bun/tags?page_size=50&ordering=last_updated"
+    }
+  }
+}

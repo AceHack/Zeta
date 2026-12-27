@@ -42,9 +42,26 @@ import { parseDeclaredTools } from "../ci/toolchain-manifest.ts";
  * "zero dependencies found" and "this resolver does not read that ecosystem" are the same output
  * and very different facts.
  */
-export type Ecosystem = "nuget" | "npm" | "mise" | "go" | "cargo" | "pypi";
+export type Ecosystem =
+  | "nuget"
+  | "npm"
+  | "mise"
+  | "go"
+  | "cargo"
+  | "pypi"
+  | "docker"
+  | "github-runners";
 
-export const ECOSYSTEMS: readonly Ecosystem[] = ["cargo", "go", "mise", "npm", "nuget", "pypi"];
+export const ECOSYSTEMS: readonly Ecosystem[] = [
+  "cargo",
+  "docker",
+  "github-runners",
+  "go",
+  "mise",
+  "npm",
+  "nuget",
+  "pypi",
+];
 
 /**
  * How the version was written down.
@@ -325,6 +342,105 @@ export function parseUvLock(toml: string, source: string): PinnedDependency[] {
   return out;
 }
 
+// -- Docker: pinned-refs & Dockerfiles ---------------------------------------------------
+
+/** Parse `container <file> <repo:tag> sha256:...` rows from `tools/setup/manifests/pinned-refs`. */
+export function parsePinnedRefContainers(text: string, source: string): PinnedDependency[] {
+  const out: PinnedDependency[] = [];
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (line.length === 0 || line.startsWith("#")) continue;
+    const parts = line.split(/\s+/u);
+    if (parts[0] !== "container") continue;
+    const ref = parts[2] ?? "";
+    const colon = ref.lastIndexOf(":");
+    if (colon <= 0) continue;
+    const name = ref.slice(0, colon);
+    const tag = ref.slice(colon + 1);
+    const file = parts[1] ?? source;
+    if (name.length === 0 || tag.length === 0) continue;
+    out.push({ ecosystem: "docker", name, current: tag, pinKind: "exact", source: file });
+  }
+  return out;
+}
+
+/** Parse `FROM [--platform=...] <repo>:<tag>[@sha256:...]` lines from a Dockerfile. */
+export function parseDockerfileFromImages(text: string, source: string): PinnedDependency[] {
+  const out: PinnedDependency[] = [];
+  for (const raw of text.split("\n")) {
+    const line = raw.trim();
+    if (!/^FROM\s+/iu.test(line)) continue;
+    const tokens = line.split(/\s+/u);
+    let idx = 1;
+    while (idx < tokens.length && (tokens[idx] ?? "").startsWith("--")) idx++;
+    const imageSpec = tokens[idx] ?? "";
+    const withoutDigest = imageSpec.split("@")[0] ?? "";
+    const colon = withoutDigest.lastIndexOf(":");
+    const slash = withoutDigest.lastIndexOf("/");
+    if (colon <= 0 || colon < slash) continue;
+    const name = withoutDigest.slice(0, colon);
+    const tag = withoutDigest.slice(colon + 1);
+    // Skip build-stage aliases / ARG interpolations
+    if (name.length === 0 || tag.length === 0 || tag.includes("$")) continue;
+    out.push({ ecosystem: "docker", name, current: tag, pinKind: "exact", source });
+  }
+  return out;
+}
+
+// -- GitHub Actions runners --------------------------------------------------------------
+
+const RUNNER_LABEL_RE = /^(?:ubuntu-(?:\d{2}\.\d{2}(?:-arm)?|slim|latest)|macos-(?:\d{2}(?:-intel|-large|-xlarge)?|latest)|xcode-\d{2}(?:-xlarge)?|windows-(?:\d{4}(?:-vs\d{4})?|11(?:-vs\d{4})?-arm|latest))$/u;
+
+/** Extract concrete GitHub-hosted runner labels from workflow `runs-on:` and `os:` matrix entries. */
+export function parseWorkflowRunnerLabels(yaml: string, source: string): PinnedDependency[] {
+  const seen = new Set<string>();
+  const out: PinnedDependency[] = [];
+  const add = (label: string): void => {
+    const trimmed = label.trim().replace(/^["']|["']$/gu, "");
+    if (!RUNNER_LABEL_RE.test(trimmed) || seen.has(trimmed)) return;
+    seen.add(trimmed);
+    const family = trimmed.startsWith("ubuntu-")
+      ? trimmed.endsWith("-arm")
+        ? "ubuntu-arm"
+        : trimmed === "ubuntu-slim"
+          ? "ubuntu-slim"
+          : "ubuntu"
+      : trimmed.startsWith("windows-11")
+        ? "windows-arm"
+        : trimmed.startsWith("windows-")
+          ? "windows"
+          : trimmed.includes("-intel")
+            ? "macos-intel"
+            : "macos";
+    out.push({ ecosystem: "github-runners", name: `${family}:${trimmed}`, current: trimmed, pinKind: "exact", source });
+  };
+
+  for (const raw of yaml.split("\n")) {
+    const line = raw.replace(/#.*$/u, "").trim();
+    if (line.length === 0) continue;
+    const runsOn = /^runs-on:\s*(.+)$/u.exec(line);
+    if (runsOn !== null) {
+      add(runsOn[1] ?? "");
+      continue;
+    }
+    const osList = /^(?:-\s*)?os:\s*\[([^\]]+)\]/u.exec(line);
+    if (osList !== null) {
+      for (const item of (osList[1] ?? "").split(",")) add(item);
+      continue;
+    }
+    const osSingle = /^-\s*os:\s*(.+)$/u.exec(line);
+    if (osSingle !== null) {
+      add(osSingle[1] ?? "");
+      continue;
+    }
+    const matrixEcho = /os=\[([^\]]+)\]/u.exec(line);
+    if (matrixEcho !== null) {
+      for (const item of (matrixEcho[1] ?? "").split(",")) add(item);
+    }
+  }
+  return out;
+}
+
 // -- collection ---------------------------------------------------------------------------
 
 /** Where each ecosystem's pins live, relative to the repo root. */
@@ -347,20 +463,39 @@ export interface ManifestLocation {
  * `Directory.Packages.props` stops being readable, that is an unreadable source the command
  * reports, rather than a silent zero-row NuGet result.
  *
- * The Cargo and uv entries are PASSED IN rather than globbed here, so this function stays pure
- * and testable; `discoverMultiProjectManifests` in `outdated.ts` does the directory walk. They
- * are optional because most of this repo's ~30 Rust crates declare no registry dependency at all
- * -- a crate with an empty `[dependencies]` table contributes no rows, and that is correct.
+ * The Cargo, uv, mise-full, docker, and workflow entries are PASSED IN rather than globbed here,
+ * so this function stays pure and testable; `discoverMultiProjectManifests` in `outdated.ts`
+ * does the directory walk.
  */
-export function manifestRoster(cargoManifests: readonly string[], uvLocks: readonly string[]): readonly ManifestLocation[] {
+export function manifestRoster(
+  cargoManifests: readonly string[],
+  uvLocks: readonly string[],
+  workflows: readonly string[] = [],
+  includeFullMise = true,
+  includePinnedRefs = true,
+): readonly ManifestLocation[] {
   const out: ManifestLocation[] = [
     { ecosystem: "nuget", path: "Directory.Packages.props", parse: parseNuGetCentralVersions, optional: false },
     { ecosystem: "npm", path: "package.json", parse: parsePackageJsonDependencies, optional: false },
     { ecosystem: "mise", path: ".mise.toml", parse: parseMiseTools, optional: false },
     { ecosystem: "go", path: "src/Core.Go/go.mod", parse: parseGoMod, optional: false },
   ];
+  if (includeFullMise) {
+    out.push({ ecosystem: "mise", path: ".mise.full.toml", parse: parseMiseTools, optional: true });
+  }
+  if (includePinnedRefs) {
+    out.push({
+      ecosystem: "docker",
+      path: "tools/setup/manifests/pinned-refs",
+      parse: parsePinnedRefContainers,
+      optional: true,
+    });
+  }
   for (const p of cargoManifests) out.push({ ecosystem: "cargo", path: p, parse: parseCargoDependencies, optional: true });
   for (const p of uvLocks) out.push({ ecosystem: "pypi", path: p, parse: parseUvLock, optional: true });
+  for (const p of workflows) {
+    out.push({ ecosystem: "github-runners", path: p, parse: parseWorkflowRunnerLabels, optional: true });
+  }
   return out;
 }
 
