@@ -1,0 +1,12 @@
+{
+  "pr_number": 18110,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18110-chore-toolchains-docker-upgrade-rust-1-101-go-1-27-5-python-3-15-3-bun-1-5-node-.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T12:52:54.880Z",
+  "schema_version": "v1",
+  "commit_sha": "8cfd49c8653a56d34bd953d5a3d4a927d9e32e4b",
+  "title": "chore(toolchains,docker): upgrade Rust 1.101, Go 1.27.5, Python 3.15.3, Bun 1.5, Node 26, Zulu 27, k8s & busybox preload",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T12:52:09Z",
+  "head_ref": "chore/upgrade-toolchains-and-docker"
+}
