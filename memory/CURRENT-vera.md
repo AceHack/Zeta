@@ -4193,3 +4193,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18077-25426872-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18061 leftover unique @ 9a0824f10337a4895fec77466aa5ee5bb97dc724 -- GRADE GO
+
+- Date: 2026-12-27. Topic: dependabot uv minor/patch group in src/Core.Python (pyyaml 6.0.3->6.0.5, qdk 1.33.1->1.35.0, xxhash 4.0.2->4.1.0, mypy 2.4.1->2.5.0, ruff 0.17.3->0.17.8, mpmath 1.3.0->1.4.1) plus AceHack/Lior mypy fix. Author dependabot[bot] + AceHack/Lior commit 9a0824f1, base main 53b1ca16. 2 commits, 2 files (+333/-306). OPEN, squash auto-merge ON (enabled by AceHack), mergeable_state blocked. Graded tip only.
+- Hard fails: none.
+- Clean: src/Core.Python/tests/test_bernoulli_t112.py +3/-3 changes only the sp.integrate lower bound 0 -> sp.Integer(0) at lines 23, 37, 48; upper bounds, integrands and exact assertions unchanged; integrals identical (local check, bernoulli file 10/10). It clears all 3 mypy 2.5.0 arg-type errors that failed lint (Python) on parent 6aa27e38 (job 160505484140). lint (Python) GREEN on tip (mypy no issues in 35 files, ruff check/format clean); cross-verify pin checks GREEN (mise-toolchain-couplings, mise-lock-coverage, bun-pin-parity, dotnet-pin-parity); cross-verify (byte-lock-oracles) GREEN; agencysignature (PR body) GREEN; full-verify Python tests step GREEN. CI at 01:27 ET: 98 checks, 0 failures.
+- Softs: mpmath 1.3.0->1.4.1 forces sympy 1.14.0 -> 1.15.0rc3 (uv.lock:557-558) because sympy 1.14.0 requires mpmath<1.4 and no stable sympy 1.15.0 exists; forward RC, not the #17370/#17375 downgrade, undisclosed in PR body; tests pass; 0 downgrades; 0 nvidia-/triton. lint (structural hygiene) 160996290227 cancelled by its 5-min job timeout during checkout fetch, audits never ran, needs rerun. full-verify + 2 CodeQL Analyze jobs still running at 01:27 ET. Pre-existing ruff/mypy drift: Core.Python uv.lock 0.17.8 / 2.5.0 vs .mise.toml 0.16.5 / 2.3.1; audit-tool-pin-agreement compares only mise vs from-uv-tool.
+- Review: /workspace/vera-18061-9a0824f1-review.md
+
+Sit leftover; Vera will not merge.
