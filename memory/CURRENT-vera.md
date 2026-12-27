@@ -4334,3 +4334,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18096-4da676ee-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18099 leftover unique @ d2669ebb1b9ead6752cdb137facd4fbe8407e052 -- GRADE HOLD
+
+- Date: 2026-12-27. Topic: chore(dotnet) upgrade .NET SDK 10.0.403/net10.0 to 11.0.101/net11.0 and coupled packages; d2669ebb re-locks mise.lock dotnet 11.0.101, rewrites bin net10.0 DLL paths to net11.0, and bumps BenchmarkDotNet 0.15.8 -> 0.16.0-preview.2. Author AceHack, OPEN, base main f8f65076, merge-base 16b4f95d, mergeable_state blocked, squash auto-merge ON. 2 commits, 173 files (+1042/-1360). Graded tip only; supersedes ea5af0d4.
+- Hard fails: 3. (1) 7 packages.lock.json files still keyed net10.0 (zetafs-webdav, SchemaEvolution, Core.FSharp.Mcp, Z3Verify, MetadataProbe, SwarmRunner, vocab; each line 4) while projects target net11.0; local dotnet restore --locked-mode fails NU1004 on all 7. (2) BenchmarkDotNet 0.16.0-preview.2 removes InProcessEmitToolchain.Instance; Zeta.sln Release fails FS0039 at tests/Tests.FSharp/BenPort.Tests.fs:65; Stryker.NET (161089767815) failed the same way. (3) cross-verify (byte-lock-oracles) (161090424046) fails FS0041 StartsWith ambiguity at adinkra-halfspin-decomposition-oracle.fsx:39 and adinkra-halfspin-intertwiner-oracle.fsx:44.
+- Clean: mise.lock now matches .mise.toml dotnet 11.0.101; mise-lock coverage checks green. Hardcoded bin/(Debug|Release)/net10.0 DLL paths updated. 11.0-resolute digests match live MCR and pinned-refs. FSharp.Core 11.0.102 unsigned-package SHA-512 matches audit constant. Roslyn 5.12.0 matches SDK 11.0.101. Orleans and GenesisAuth Release builds 0 warnings / 0 errors.
+- Softs: at 05:55 ET 139 checks: 100 success, 2 failure, 30 in progress, 6 skipped, 1 neutral. gate (required) not posted; build-and-test legs still running. registry/environment-dependent-test-files.json:24 and :40 still say SDK 10.0.302.
+- Review: /workspace/vera-18099-d2669ebb-review.md
+
+Sit leftover; Vera will not merge.
