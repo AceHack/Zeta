@@ -337,13 +337,13 @@ describe("buildQemuArgsPure", () => {
     expect(args[args.indexOf("-nic") + 1]).toBe("none");
   });
 
-  it("falls back to TCG -cpu max when /dev/kvm is absent", () => {
+  it("falls back to TCG -cpu cortex-a76 when /dev/kvm is absent", () => {
     const args = buildQemuArgsPure("aarch64", iso, "/tmp/s.log", {
       kvmAvailable: false,
       hostArch: "arm64",
     });
     expect(args).not.toContain("-enable-kvm");
-    expect(args[args.indexOf("-cpu") + 1]).toBe("max");
+    expect(args[args.indexOf("-cpu") + 1]).toBe("cortex-a76");
   });
 
   it("uses same-arch KVM when /dev/kvm is present on an arm64 host", () => {

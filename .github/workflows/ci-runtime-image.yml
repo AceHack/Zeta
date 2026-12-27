@@ -222,8 +222,16 @@ jobs:
           docker tag zeta-ci-runtime:build 127.0.0.1:5000/zeta-ci-runtime:wire
           docker push 127.0.0.1:5000/zeta-ci-runtime:wire >/dev/null
           curl -fsS \
-            -H 'Accept: application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json' \
-            http://127.0.0.1:5000/v2/zeta-ci-runtime/manifests/wire > /tmp/wire-manifest.json
+            -H 'Accept: application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json, application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json' \
+            http://127.0.0.1:5000/v2/zeta-ci-runtime/manifests/wire > /tmp/wire-raw.json
+          if jq -e '.manifests | type == "array"' /tmp/wire-raw.json >/dev/null; then
+            manifest_digest=$(jq -r '([.manifests[] | select(.platform.os=="linux" and .platform.architecture=="amd64") | .digest] + [.manifests[0].digest])[0]' /tmp/wire-raw.json)
+            curl -fsS \
+              -H 'Accept: application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json' \
+              "http://127.0.0.1:5000/v2/zeta-ci-runtime/manifests/${manifest_digest}" > /tmp/wire-manifest.json
+          else
+            cp /tmp/wire-raw.json /tmp/wire-manifest.json
+          fi
           docker rm -f zeta-localreg >/dev/null 2>&1 || true
           docker run --rm -v "$PWD":/w -w /w -e MISE_TRUSTED_CONFIG_PATHS=/w \
             -v /tmp/wire-manifest.json:/tmp/wire-manifest.json:ro \

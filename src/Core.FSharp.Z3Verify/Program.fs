@@ -80,9 +80,9 @@ let main _ =
         "(declare-fun g (Int) Int)\n" +
         "(declare-const z0 Int)\n(declare-const z1 Int)\n" +
         // Linearity of f: f(x+y) = f(x)+f(y)
-        "(assert (forall ((x Int) (y Int)) (= (f (+ x y)) (+ (f x) (f y)))))\n" +
+        "(assert (forall ((x Int) (y Int)) (! (= (f (+ x y)) (+ (f x) (f y))) :pattern ((f (+ x y))) :pattern ((f x) (f y)))))\n" +
         // Linearity of g: g(x+y) = g(x)+g(y)
-        "(assert (forall ((x Int) (y Int)) (= (g (+ x y)) (+ (g x) (g y)))))\n" +
+        "(assert (forall ((x Int) (y Int)) (! (= (g (+ x y)) (+ (g x) (g y))) :pattern ((g (+ x y))) :pattern ((g x) (g y)))))\n" +
         // Claim: (f∘g)(z1) - (f∘g)(z0) = f(g(z1) - g(z0))
         "(assert (not (= (- (f (g z1)) (f (g z0))) (f (- (g z1) (g z0))))))\n" +
         "(check-sat)\n"

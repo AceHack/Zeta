@@ -73,6 +73,18 @@ describe("detector", () => {
     const t = tree({ "src/Core/ZetaFsPath.fs": zetafsModule("        // replaces Path.Combine") });
     expect(zetafsVirtualPathDetector.detect(t)).toEqual([]);
   });
+
+  test("ignores // and /// comments mentioning Path.* while still catching real code", () => {
+    const t = tree({
+      "src/Core/ZetaFsDeltaLog.fs": zetafsModule(
+        '        /// Avoids Path.GetFullPath and Path.Combine on virtual roots.\n        // Path.GetDirectoryName is also host-dependent\n        let ok = ZetaFsPath.resolveStoreRoot dir // Path.Combine(a, b)\n        let note = "safe" // Path.GetFullPath dir\n        let bad = Path.GetFullPath dir',
+      ),
+    });
+    const findings = zetafsVirtualPathDetector.detect(t);
+    expect(findings).toHaveLength(1);
+    expect(findings[0]?.rule).toBe("zetafs-virtual-path/fullpath-tier2");
+    expect(findings[0]?.detail).toContain("line 9:");
+  });
 });
 
 describe("rewrite", () => {

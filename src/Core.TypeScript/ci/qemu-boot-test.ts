@@ -496,10 +496,10 @@ export function buildQemuArgsPure(
     if (host.kvmAvailable && host.hostArch === "arm64") {
       args.push("-enable-kvm", "-cpu", "host");
     } else {
-      // Measured 2026-08-16: cortex-a72 / neoverse-n1 / pauth-impdef are
-      // all within noise of `max` under TCG, so there is no cheap CPU
-      // -model win to take here. Left as `max`.
-      args.push("-cpu", "max");
+      // Use cortex-a76 (48-bit PARange) instead of `max` under TCG to bypass
+      // Tianocore EDK2 #11962 / Debian #1124749 (LPA2 52-bit early-ID-map hang
+      // in Ubuntu 26.04's qemu-efi-aarch64 2025.11-3ubuntu7.4).
+      args.push("-cpu", "cortex-a76");
     }
     return args;
   }

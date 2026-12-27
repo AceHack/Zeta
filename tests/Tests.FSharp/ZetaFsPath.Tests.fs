@@ -74,3 +74,9 @@ let ``a backslash is an ordinary character here, never a separator`` () =
     // exists to avoid making unconditionally.
     Assert.Equal<string>("/store/a\\b", ZetaFsPath.combine2 "/store" "a\\b")
     Assert.Equal<string>("/store", ZetaFsPath.directoryName "/store/a\\b")
+
+[<Fact>]
+let ``resolveStoreRoot preserves virtual POSIX-rooted paths and resolves relative ones`` () =
+    Assert.Equal<string>("/store", ZetaFsPath.resolveStoreRoot "/store")
+    Assert.Equal<string>("/freeze-mem/cas", ZetaFsPath.resolveStoreRoot "/freeze-mem/cas")
+    Assert.Equal<string>(System.IO.Path.GetFullPath "relative/store", ZetaFsPath.resolveStoreRoot "relative/store")

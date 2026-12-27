@@ -67,6 +67,24 @@ const GET_DIRECTORY_NAME = /Path\.GetDirectoryName\b/g;
 /** Reported, never rewritten — see the header. */
 const GET_FULL_PATH = /Path\.GetFullPath\b/g;
 
+/** Strip an F# single-line `//` comment outside string literals so doc prose is not flagged. */
+function stripLineComment(line: string): string {
+  let inString = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (inString) {
+      if (c === '"' && line[i - 1] !== "\\") inString = false;
+      continue;
+    }
+    if (c === '"') {
+      inString = true;
+    } else if (c === "/" && line[i + 1] === "/") {
+      return line.slice(0, i);
+    }
+  }
+  return line;
+}
+
 export const zetafsVirtualPathDetector: Detector = {
   name: "zetafs-virtual-path",
   detect(tree: FileTree): readonly Finding[] {
@@ -75,7 +93,7 @@ export const zetafsVirtualPathDetector: Detector = {
       if (!inScope(path, content)) continue;
       const lines = content.split("\n");
       for (let i = 0; i < lines.length; i++) {
-        const line = lines[i]!;
+        const line = stripLineComment(lines[i]!);
         // The module that DEFINES the replacement names the old calls in its own docs.
         if (path.endsWith("ZetaFsPath.fs")) continue;
         if (/Path\.Combine\(/.test(line))

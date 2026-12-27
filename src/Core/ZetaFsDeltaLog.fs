@@ -56,8 +56,7 @@ type ZetaFsDeltaLog<'K when 'K : comparison>
     ///
     /// So real-path callers keep their behaviour to the byte, and virtual paths stop being
     /// rewritten into a filesystem that does not hold them.
-    let root =
-        if dir.StartsWith("/", StringComparison.Ordinal) then dir else Path.GetFullPath dir
+    let root = ZetaFsPath.resolveStoreRoot dir
     let objectsDir = ZetaFsPath.combine2 root "objects"
     let refsDir = ZetaFsPath.combine3 root "refs" "heads"
     let headFile = ZetaFsPath.combine2 root "HEAD"

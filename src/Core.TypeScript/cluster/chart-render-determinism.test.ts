@@ -55,6 +55,10 @@ describe("wildcardPairedSuffix — derived from the PAIR, never guessed from one
     ).toBe("Pod/ns/gitlab-webservice-test-runner-*");
     // All-letters on both sides, which the digit-requiring guess could not see.
     expect(wildcardPairedSuffix("Pod/ns/r-jjcvk", "Pod/ns/r-abcde")).toBe("Pod/ns/r-*");
+    // Two random suffixes that happen to share their first character still rewind to `-*`.
+    expect(
+      wildcardPairedSuffix("Pod/gitlab/gitlab-webservice-test-runner-w1a2b", "Pod/gitlab/gitlab-webservice-test-runner-w9x8z"),
+    ).toBe("Pod/gitlab/gitlab-webservice-test-runner-*");
   });
 
   test("identical keys are not a suffix case", () => {

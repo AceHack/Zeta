@@ -142,6 +142,19 @@ export function wildcardPairedSuffix(first: string, second: string): string | nu
   // separator in them. A pair differing across a `-` is two different objects,
   // not one object with a random suffix.
   if (!/^[a-z0-9]+$/.test(tailA) || !/^[a-z0-9]+$/.test(tailB)) return null;
+  // Rewind to the trailing `-` inside the name segment so random suffixes that
+  // happen to share a leading character (e.g. `-w1a2b` vs `-w9x8z`) still
+  // collapse to `-*` instead of churning the baseline on a 1/36 collision.
+  const prefix = first.slice(0, shared);
+  const lastSlash = prefix.lastIndexOf("/");
+  const lastDash = prefix.lastIndexOf("-");
+  if (lastDash > lastSlash && shared > lastDash + 1) {
+    const rewoundA = first.slice(lastDash + 1);
+    const rewoundB = second.slice(lastDash + 1);
+    if (/^[a-z0-9]+$/.test(rewoundA) && /^[a-z0-9]+$/.test(rewoundB)) {
+      shared = lastDash + 1;
+    }
+  }
   return `${first.slice(0, shared)}*`;
 }
 

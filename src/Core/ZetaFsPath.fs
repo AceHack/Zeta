@@ -94,3 +94,15 @@ module ZetaFsPath =
             | -1 -> ""
             | 0 -> "/"
             | i -> trimmed.Substring(0, i)
+
+    /// Resolve a ZetaFS store root while preserving virtual POSIX-rooted paths.
+    ///
+    /// Already-POSIX-rooted paths (e.g. `/store`) belong to the virtual ZetaFS namespace
+    /// and must not be passed to `Path.GetFullPath`, which on Windows drive-qualifies them
+    /// against the process CWD (`D:\store`) and breaks `InMemoryFileSystem` lookups.
+    /// Relative or host-rooted paths keep standard CWD resolution for real-disk callers.
+    let resolveStoreRoot (dir: string) : string =
+        if dir.StartsWith(string Separator, System.StringComparison.Ordinal) then
+            dir
+        else
+            System.IO.Path.GetFullPath dir
