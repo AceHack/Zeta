@@ -1,0 +1,12 @@
+{
+  "pr_number": 18042,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18042-chore-deps-bump-the-pip-group-across-2-directories-with-1-update.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T06:04:32.807Z",
+  "schema_version": "v1",
+  "commit_sha": "0d03aac6647bac1548f8e496bacc11231be0ebbe",
+  "title": "chore(deps): Bump the pip group across 2 directories with 1 update",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T06:03:54Z",
+  "head_ref": "dependabot/pip/docs/research/2026-09-08-character-evolution/reconstruction-sources/pip-14e896eb2c"
+}
