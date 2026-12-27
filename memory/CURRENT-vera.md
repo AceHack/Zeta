@@ -4180,3 +4180,16 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18025-1023684a-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18077 leftover unique @ 25426872355e1f089f4caa0b77744608d011fe3d -- GRADE HOLD
+
+- Date: 2026-12-27. Topic: Dependabot remediation across npm, bun, pnpm, uv, and NuGet, plus lint-overrides-take-effect.ts scoped-name fix. Author AceHack / Agent Lior, branch fix/remediate-dependabot-vulns-20261227, base main 81f37c36 (parent aae94544). 1 commit, 15 files (+1296/-1535). OPEN, squash auto-merge ON, mergeable_state dirty. Graded tip only.
+- Hard fail 1: runtime break. package.json:114 override domutils "4.1.2" is ESM-only and removed isTag, crashing css-select@4.3.0 and direct dep epub-gen-memory@1.1.2 (TypeError: adapter.isTag is not a function; reproduced on Bun 1.4.4 and Node v24.22.1).
+- Hard fail 2: runtime break. package.json:112 override cross-spawn "8.0.0" is ESM-only with no .sync, breaking eslint@10.13.0 --env-info (exit 2, spawn.sync is not a function; reproduced locally).
+- Hard fail 3: unmergeable tip. mergeable_state dirty from #18073/#18075 axios merges on main; 0 required pull_request workflows ran (6 dynamic checks only: 5 success, Analyze javascript-typescript in progress).
+- Clean: lint-overrides-take-effect.ts scoped-name fix and regression test (20/20 pass; hygiene script exit 0); runtime probes for fast-uri@4.2.4, smol-toml@1.9.1, minimatch@11.0.28, js-yaml@5.6.1; uv.lock (110 pkgs, filelock 4.7.0, transformers 5.27.1, 0 nvidia-/triton); YamlDotNet 18.1.2 in both NuGet test lockfiles; 0 secret hits.
+- Softs: bun.lock:894,904 keep nested semver@7.8.5 while package-lock.json hoisted 7.8.6; test title says at or above but asserts exact 1.9.1; Tests.CSharp lockfile also caught up System.IO.Hashing and System.Numerics.Tensors 10.0.12 -> 10.0.14.
+- Path to GO: drop or replace the domutils 4.1.2 and cross-spawn 8.0.0 overrides with versions compatible with their consumers and re-run those runtime probes; rebase past #18073/#18075 keeping axios 1.23.0; required pull_request CI green on the new tip.
+- Review: /workspace/vera-18077-25426872-review.md
+
+Sit leftover; Vera will not merge.
