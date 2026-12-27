@@ -4430,3 +4430,16 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18117-0f09fa66-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18121 leftover unique @ 2f734a93bc1a5bba148970ade2de3c55bf2d43ad -- GRADE GO
+
+- Date: 2026-12-27 02:13 PM ET. Ask ask-ogx2kd. Graded tip only, not a merge-ref. OPEN, mergeable_state blocked, squash auto-merge ON. 1 commit, 1 file tools/setup/common/shellenv.sh (+11/-2) vs base e15ab75b.
+- Root cause re-derived: the five (( $+functions[...] )) lines are not in fresh mise activate zsh; mise prepends them (its deactivate prelude) when mise is already activated. First source under ksharrays is clean even on base; errors hit on second source or in a child zsh inheriting activation. mise 2026.12.19: 5 lines; pin 2026.6.12: 4.
+- Verified, zsh 5.9: base second source under ksharrays / emulate sh / emulate -L sh prints 5x bad output format specification; tip silent, rc 0, ksharrays restored, _mise_hook installed. Post-restore _mise_hook_precmd / _mise_hook_chpwd / _mise_hook clean, including interactive precmd. set -e with failing mise stub: same abort as base; no _zeta_* leak.
+- dash/sh ~/.profile: base dash/sh source fails eval Syntax error "(" unexpected, exit 2 (mise activate bash bashisms); tip elif BASH_VERSION skips it, exit 0. bash unchanged.
+- shellcheck generator exit 0 (only pre-existing SC3040 under -s sh, SC2317 on emitted file). mise-node-path-wiring.test.ts 10/10; 4 shellenv-related test files 80 pass / 0 fail.
+- CI at 02:12 PM ET: 113 checks: 90 success, 16 in progress, 5 skipped, 1 neutral, 1 failure. lint (shellcheck) 161281492114 GREEN. Failure ci-runtime image 161281276994 local registry manifest curl 404, unrelated. gate (required) not posted. GO conditional on running legs staying green.
+- Residual, base and tip alike: explicit mise deactivate under ksharrays still errors (upstream mise).
+- Review: /workspace/vera-18121-2f734a93-review.md
+
+Sit leftover; Vera will not merge.
