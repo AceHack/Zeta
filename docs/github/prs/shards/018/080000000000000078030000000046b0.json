@@ -1,0 +1,12 @@
+{
+  "pr_number": 18096,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18096-fix-ci-setup-fix-1password-cli-macos-404-retry-scoop-upgrade-macos-runner-to-xco.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T11:07:43.788Z",
+  "schema_version": "v1",
+  "commit_sha": "ce304bdcb03ac94be5b4891a66b3e626d3563ec4",
+  "title": "fix(ci,setup): fix 1password-cli macOS 404, retry scoop, upgrade macOS runner to xcode-27",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T11:07:04Z",
+  "head_ref": "fix/ci-optional-failures-and-runners"
+}
