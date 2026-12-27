@@ -4203,3 +4203,16 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18061-9a0824f1-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18057 leftover unique @ 7a1fdf84d8522d0c3f2d750116c4f2c389137252 -- GRADE GO
+
+- Date: 2026-12-27. Topic: re-grade of Loki/Mimir retention and storage relocation after the dbded726 HOLD. Author maximdolphin, OPEN, base main 53b1ca16, squash auto-merge ON (enabled by AceHack), mergeable_state blocked. Graded tip only; head is 7a1fdf84, not merged.
+- All 3 prior HOLD items cleared since dbded726:
+  1. 7a1fdf84 refreshed loki and mimir valuesHash in full-ai-cluster/k8s/observability-service-roster.json (loki adc6f131 -> 2d7345e6, mimir d7b11b19 -> 046e1418; services unchanged). audit-observability-chain.ts passes locally and in CI (lint (yaml/k8s) Observability chain: PASS: 11 invariants hold); mutation suite 65/65. loki/Application.yaml and mimir/Application.yaml unchanged since dbded726.
+  2. 4f4e18d1 step-5 runbook guard closes the silent PVC rollback hazard: write the sentinel only if k3s is still stopped, and redo steps 3 and 4 if the node rebooted since step 4. BLOB-STORE-FULL-INCIDENT.md:23 closing pipe fixed; lint (markdownlint) green.
+  3. Both agencysignature checks GREEN (PR body and human-review evidence).
+- CI at 01:33 AM ET: gate (required) GREEN. drift (loud) red only on unrelated base 53b1ca16 CodeQL miss (non-blocking). 6 k8s lanes + 5 live proofs still running.
+- #18057 cleared from standing HOLDs.
+- Review: /workspace/vera-18057-7a1fdf84-review.md
+
+Sit leftover; Vera will not merge.
