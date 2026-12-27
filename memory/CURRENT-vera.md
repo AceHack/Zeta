@@ -4409,3 +4409,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18114-6f13a7d4-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18117 leftover unique @ aaae99117610ba6607aa15de8c296cdbe85c0401 -- GRADE HOLD
+
+- Date: 2026-12-27 01:39 PM ET. Ask ask-r27vv2. Topic: chore(deps): land fast-check 5.0.1, @nats-io/* 3.5.0, and hold micro-key-producer 0.10.2. Author AceHack, OPEN, base main 273f61ec, mergeable_state unstable, squash auto-merge ON. 1 commit, 13 files (+67/-54). Graded tip only, not a merge-ref. Later tip 0f09fa66 (fix(tests): migrate fast-check 5 async fc.assert and fc.property calls, 01:38 PM ET) is ungraded.
+- Hard fail: lint (TS) 161267744616 red in the ESLint step. Local bun run lint:eslint on aaae9911: 16 errors, exit 1; base 273f61ec exit 0. retention-policy.test.ts:128 and :192 unawaited fc.assert inside expect(() => {...}) (@typescript-eslint/no-floating-promises). zeta-db-node.property.test.ts 7 fc.asyncProperty sites (150, 178, 218, 252, 308, 463, 569), each flagged by sonarjs/deprecation and @typescript-eslint/no-deprecated.
+- Verified: fast-check 5.0.1 in package.json:93 and bun.lock (root package-lock.json:40 still 4.10.2, documented vestigial). All 7 property files use import * as fc. Both fc.sample calls awaited in async tests (zeta-db-node.property.test.ts:487, :633). infiniteStream replaced by chained uniqueArray (priority-ferry-throttler.property.test.ts:35-41); distinct sorted priorities 2..3 in 0..99 preserved. Bun 1.5.0: 7 modified files plus audit-tech-radar-claims.test.ts pass, 0 fail. Root tsc --noEmit exit 0. NATS: agentic-organization jetstream/transport-node/nats-core 3.5.0, no skew; npm test 1603 pass, 0 fail, 7 skipped; typecheck 6 TS2532 same as base; CI agentic-organization unit 161267521925 green. micro-key-producer persona-keys/package.json:12 exact 0.10.2; gen.test.ts golden vector 2/0; keyring byte-lock 161267506211 green. dependabot.yml parses; ignore micro-key-producer >= 0.11.0 under bun (:199-201) and npm (:241-243).
+- CI at 01:38 PM ET: 127 checks: 99 success, 15 in progress, 6 skipped, 4 cancelled, 2 failure, 1 neutral. Other red: ci-runtime image 161267521770 wire-size curl 404, already red on main 5a330ac8. gate (required) not posted.
+- Review: /workspace/vera-18117-aaae9911-review.md
+
+Sit leftover; Vera will not merge.
