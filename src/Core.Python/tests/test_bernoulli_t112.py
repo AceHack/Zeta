@@ -20,7 +20,7 @@ def test_euler_maclaurin_flat_spectrum_coefficients() -> None:
     a = sp.symbols("a", positive=True)
     x = sp.symbols("x", positive=True)
     s_flat = 1 / (1 - sp.exp(-a))
-    i_flat = sp.integrate(sp.exp(-a * x), (x, 0, sp.oo))
+    i_flat = sp.integrate(sp.exp(-a * x), (x, sp.Integer(0), sp.oo))
     series = sp.series(s_flat - i_flat, a, 0, 5).removeO()
     poly = sp.Poly(sp.expand(series), a)
     assert poly.coeff_monomial(1) == sp.Rational(1, 2)
@@ -34,7 +34,7 @@ def test_trapezoid_single_panel_error_is_c2_h3_over_12() -> None:
     c0, c1, c2, c3 = sp.symbols("c0 c1 c2 c3")
     f = c0 + c1 * x + c2 * x**2 / 2 + c3 * x**3 / 6
     trap = h * (f.subs(x, 0) + f.subs(x, h)) / 2
-    integral = sp.integrate(f, (x, 0, h))
+    integral = sp.integrate(f, (x, sp.Integer(0), h))
     err = sp.expand(trap - integral)
     assert sp.simplify(err.coeff(c2)) == h**3 / 12
     assert err.coeff(c0) == 0 and err.coeff(c1) == 0
@@ -45,7 +45,7 @@ def test_linear_spectrum_regulator_difference_is_minus_one_twelfth() -> None:
     a = sp.symbols("a", positive=True)
     x = sp.symbols("x", positive=True)
     s_lin = sp.exp(-a) / (1 - sp.exp(-a)) ** 2
-    i_lin = sp.integrate(x * sp.exp(-a * x), (x, 0, sp.oo))
+    i_lin = sp.integrate(x * sp.exp(-a * x), (x, sp.Integer(0), sp.oo))
     assert sp.limit(s_lin - i_lin, a, 0) == sp.Rational(-1, 12)
 
 
