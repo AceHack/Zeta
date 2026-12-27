@@ -31,7 +31,7 @@ let ``BlockIoFerry single write then read round-trips through FileSystemBlockIo`
         do! door.PumpToIdleAsync(CancellationToken.None).ConfigureAwait(false)
         let! got = read.AsTask().ConfigureAwait(false)
         Assert.Equal(4, got.Bytes)
-        Assert.Equal<byte>(payload, dst)
+        Assert.Equal<byte array>(payload, dst)
         Assert.Equal(2, door.Boats)
     }
 
@@ -122,8 +122,8 @@ let ``BlockIoFerry coalesces adjacent whole-block writes into one device write``
         do! door.PumpToIdleAsync(CancellationToken.None).ConfigureAwait(false)
         let! _ = readA.AsTask().ConfigureAwait(false)
         let! _ = readB.AsTask().ConfigureAwait(false)
-        Assert.Equal<byte>(a, gotA)
-        Assert.Equal<byte>(b, gotB)
+        Assert.Equal<byte array>(a, gotA)
+        Assert.Equal<byte array>(b, gotB)
     }
 
 [<Fact>]
@@ -187,6 +187,6 @@ let ``BlockIoFerry coalesces onto SimulatedBlockIo without a POSIX file`` () : T
         let gotB = Array.zeroCreate<byte> 4096
         Assert.Equal(4096, io.Read(0UL, memDst gotA))
         Assert.Equal(4096, io.Read(1UL, memDst gotB))
-        Assert.Equal<byte>(a, gotA)
-        Assert.Equal<byte>(b, gotB)
+        Assert.Equal<byte array>(a, gotA)
+        Assert.Equal<byte array>(b, gotB)
     }

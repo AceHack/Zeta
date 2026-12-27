@@ -1,4 +1,4 @@
-#r "../../../src/Bayesian/bin/Debug/net10.0/Zeta.Bayesian.dll"
+#r "../../../src/Bayesian/bin/Debug/net11.0/Zeta.Bayesian.dll"
 
 open Zeta.Bayesian
 

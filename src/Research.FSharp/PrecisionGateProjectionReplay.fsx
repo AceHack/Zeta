@@ -1,7 +1,7 @@
 #if INTERACTIVE
-#r "../Core/bin/Release/net10.0/Zeta.Core.dll"
-#r "../Core.Abstractions/bin/Release/net10.0/Zeta.Core.Abstractions.dll"
-#r "../Bayesian/bin/Release/net10.0/Zeta.Bayesian.dll"
+#r "../Core/bin/Release/net11.0/Zeta.Core.dll"
+#r "../Core.Abstractions/bin/Release/net11.0/Zeta.Core.Abstractions.dll"
+#r "../Bayesian/bin/Release/net11.0/Zeta.Bayesian.dll"
 #else
 namespace Zeta.Research
 #endif

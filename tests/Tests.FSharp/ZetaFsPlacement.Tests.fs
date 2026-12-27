@@ -77,7 +77,7 @@ let ``single+parity: a punched data region reconstructs; whole-device loss does 
     match ZetaFsPlacement.tryXorRepair None (Some d1) (Some parity) with
     | Some a, Some b ->
         let got = ZetaFsPlacement.join2 a b bytes.Length
-        Assert.Equal<byte>(bytes, got)
+        Assert.Equal<byte array>(bytes, got)
     | _ -> Assert.Fail("sector hole should reconstruct")
 
     match ZetaFsPlacement.tryXorRepair None None None with

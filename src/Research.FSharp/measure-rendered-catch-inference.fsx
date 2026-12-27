@@ -1,5 +1,5 @@
-#r "../Core.Abstractions/bin/Release/net10.0/Zeta.Core.Abstractions.dll"
-#r "../Core/bin/Release/net10.0/Zeta.Core.dll"
+#r "../Core.Abstractions/bin/Release/net11.0/Zeta.Core.Abstractions.dll"
+#r "../Core/bin/Release/net11.0/Zeta.Core.dll"
 #load "ResearchRandom.fs"
 #load "RenderedSignalCarrier.fs"
 #load "RenderedCatchReceipt.fs"

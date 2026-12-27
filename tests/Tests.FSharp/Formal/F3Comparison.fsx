@@ -1,5 +1,5 @@
 #r "nuget: System.Text.Json"
-#r "../../../src/Core/bin/Debug/net10.0/Zeta.Core.dll"
+#r "../../../src/Core/bin/Debug/net11.0/Zeta.Core.dll"
 
 open System
 open System.IO

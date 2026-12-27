@@ -274,7 +274,7 @@ let ``exclusive existing output refuses before any input or numeric call`` () =
         Assert.True(actual.Receipt.IsNone)
         Assert.Empty(actual.Inputs)
         Assert.Equal("output-create", actual.Failure.Value.Stage)
-        Assert.Equal<byte>(marker, System.IO.File.ReadAllBytes(args.[4])))
+        Assert.Equal<byte array>(marker, System.IO.File.ReadAllBytes(args.[4])))
 
 [<Fact>]
 let ``binding read failure preserves already observed input hash and empty owned output`` () =
@@ -335,7 +335,7 @@ let ``actual returned receipt survives flush and close refusals with first failu
         let complete = actual.Receipt.Value
         Assert.Equal(1, complete.Counters.ObjectiveEntries)
         Assert.True((candidate complete).OriginalObjective.ValueBits.Length = 16)
-        Assert.Equal<byte>(P.tryEncode complete |> accepted, System.IO.File.ReadAllBytes args.[4])
+        Assert.Equal<byte array>(P.tryEncode complete |> accepted, System.IO.File.ReadAllBytes args.[4])
         Assert.True(actual.Output.IsNone)
         use report = Replay.encodeCommand actual |> function Ok raw -> JsonDocument.Parse raw | Error e -> failwithf "%A" e
         Assert.False(report.RootElement.GetProperty("Complete").GetBoolean())
@@ -354,7 +354,7 @@ let ``actual numerical refusal publishes a complete registered receipt with sepa
         Assert.Equal("Domain", (refusal receipt |> fst).Code)
         Assert.Equal(1, receipt.Counters.Starts)
         Assert.Equal(0, receipt.Counters.ObjectiveEntries)
-        Assert.Equal<byte>(P.tryEncode receipt |> accepted, System.IO.File.ReadAllBytes args.[4])
+        Assert.Equal<byte array>(P.tryEncode receipt |> accepted, System.IO.File.ReadAllBytes args.[4])
         Assert.Equal(2, actual.Assemblies.Length))
 
 [<Fact>]

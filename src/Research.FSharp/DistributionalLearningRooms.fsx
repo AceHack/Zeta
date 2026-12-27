@@ -1,7 +1,7 @@
-#r "../Core/bin/Release/net10.0/Zeta.Core.dll"
-#r "../Core.Abstractions/bin/Release/net10.0/Zeta.Core.Abstractions.dll"
-#r "../Core.CSharp.DynamicValue/bin/Release/net10.0/Zeta.Core.CSharp.DynamicValue.dll"
-#r "../Bayesian/bin/Release/net10.0/Zeta.Bayesian.dll"
+#r "../Core/bin/Release/net11.0/Zeta.Core.dll"
+#r "../Core.Abstractions/bin/Release/net11.0/Zeta.Core.Abstractions.dll"
+#r "../Core.CSharp.DynamicValue/bin/Release/net11.0/Zeta.Core.CSharp.DynamicValue.dll"
+#r "../Bayesian/bin/Release/net11.0/Zeta.Bayesian.dll"
 
 // Fixed, known-answer engineering rooms. See the separately committed room protocol.
 // This script is not a generic rational API, learner, cost benchmark or runtime admission.

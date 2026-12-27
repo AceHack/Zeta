@@ -28,11 +28,11 @@ public sealed class MeshPongCrossVerifyTests
         var path = Path.Join(RepoRoot(), "src", "Core.TypeScript", "mesh-pong", "golden-vectors.lines");
         Assert.True(File.Exists(path), $"golden not found: {path}");
         return File.ReadAllLines(path)
-            .Where(l => !l.StartsWith('#') && l.Length > 0)
+            .Where(l => !l.StartsWith('#', StringComparison.Ordinal) && l.Length > 0)
             .Select(l =>
             {
                 var i1 = l.IndexOf('\t', StringComparison.Ordinal);
-                var i2 = l.IndexOf('\t', i1 + 1);
+                var i2 = l.IndexOf('\t', i1 + 1, StringComparison.Ordinal);
                 return (l[..i1], l[(i2 + 1)..]); // kind, rest (skip the tick; replay is order-driven)
             })
             .ToList();

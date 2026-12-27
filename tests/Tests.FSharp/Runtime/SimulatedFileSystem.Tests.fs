@@ -25,14 +25,14 @@ let ``InMemoryFileSystem read, write, move, exists, and delete work correctly`` 
     // 3. Exists is true, ReadAllBytes matches
     Assert.True(fs.Exists path)
     let readBytes = fs.ReadAllBytes path
-    Assert.Equal<byte>(bytes, readBytes)
+    Assert.Equal<byte array>(bytes, readBytes)
 
     // 4. Move file
     let newPath = "/test/data_new.bin"
     fs.Move(path, newPath, true)
     Assert.False(fs.Exists path)
     Assert.True(fs.Exists newPath)
-    Assert.Equal<byte>(bytes, fs.ReadAllBytes newPath)
+    Assert.Equal<byte array>(bytes, fs.ReadAllBytes newPath)
 
     // 5. Delete file
     fs.Delete newPath
@@ -169,11 +169,11 @@ let ``InMemoryFileSystem Flush publishes without firing crash-mid-write`` () =
     stream.Flush()
     Assert.True(ifs.Exists "/flushed")
     Assert.Equal(100, ifs.ReadAllBytes("/flushed").Length)
-    Assert.Equal<byte>(payload, ifs.ReadAllBytes("/flushed"))
+    Assert.Equal<byte array>(payload, ifs.ReadAllBytes("/flushed"))
     let ex = Assert.Throws<CrashMidWriteException>(fun () -> stream.Dispose())
     Assert.Equal(8, ex.CommittedBytes)
     Assert.Equal(8, ifs.ReadAllBytes("/flushed").Length)
-    Assert.Equal<byte>(Array.sub payload 0 8, ifs.ReadAllBytes("/flushed"))
+    Assert.Equal<byte array>(Array.sub payload 0 8, ifs.ReadAllBytes("/flushed"))
 
 [<Fact>]
 let ``InMemoryFileSystem crash-mid-write commits a prefix then throws`` () =
@@ -187,7 +187,7 @@ let ``InMemoryFileSystem crash-mid-write commits a prefix then throws`` () =
     Assert.Equal("/torn", ex.Path)
     Assert.Equal(8, ex.CommittedBytes)
     Assert.Equal(100, ex.AttemptedBytes)
-    Assert.Equal<byte>(Array.sub payload 0 8, ifs.ReadAllBytes("/torn"))
+    Assert.Equal<byte array>(Array.sub payload 0 8, ifs.ReadAllBytes("/torn"))
 
 [<Fact>]
 let ``InMemoryFileSystem crash-mid-write is one-shot and the same arm replays`` () =
@@ -208,9 +208,9 @@ let ``InMemoryFileSystem crash-mid-write is one-shot and the same arm replays`` 
     let tornA, fullA = run ()
     let tornB, fullB = run ()
     Assert.Equal(8, tornA.Length)
-    Assert.Equal<byte>(tornA, tornB)
+    Assert.Equal<byte array>(tornA, tornB)
     Assert.Equal(100, fullA.Length)
-    Assert.Equal<byte>(fullA, fullB)
+    Assert.Equal<byte array>(fullA, fullB)
 
 [<Fact>]
 let ``InMemoryFileSystem corrupt-last-write flips a suffix and still acks`` () =
@@ -246,8 +246,8 @@ let ``InMemoryFileSystem corrupt-last-write is one-shot and the same arm replays
 
     let a, fullA = run ()
     let b, fullB = run ()
-    Assert.Equal<byte>(a, b)
-    Assert.Equal<byte>(fullA, fullB)
+    Assert.Equal<byte array>(a, b)
+    Assert.Equal<byte array>(fullA, fullB)
     Assert.Equal(fullA.[99], byte (99 + 3))
     Assert.Equal(a.[99], byte (99 + 3) ^^^ 0xA5uy)
 
@@ -268,9 +268,9 @@ let ``InMemoryFileSystem reorder holds the first write until the second commits`
     streamB.Dispose()
     Assert.True(ifs.Exists "/pair/a")
     Assert.True(ifs.Exists "/pair/b")
-    Assert.Equal<byte>(aBytes, ifs.ReadAllBytes "/pair/a")
-    Assert.Equal<byte>(bBytes, ifs.ReadAllBytes "/pair/b")
-    Assert.Equal<string>([| "/pair/b"; "/pair/a" |], fs.CommitOrder)
+    Assert.Equal<byte array>(aBytes, ifs.ReadAllBytes "/pair/a")
+    Assert.Equal<byte array>(bBytes, ifs.ReadAllBytes "/pair/b")
+    Assert.Equal<string array>([| "/pair/b"; "/pair/a" |], fs.CommitOrder)
 
 [<Fact>]
 let ``InMemoryFileSystem reorder is one-shot and the same arm replays`` () =
@@ -290,8 +290,8 @@ let ``InMemoryFileSystem reorder is one-shot and the same arm replays`` () =
         fs.CommitOrder
 
     let expected = [| "/pair/b"; "/pair/a"; "/pair/c" |]
-    Assert.Equal<string>(expected, run ())
-    Assert.Equal<string>(expected, run ())
+    Assert.Equal<string array>(expected, run ())
+    Assert.Equal<string array>(expected, run ())
 
 [<Fact>]
 let ``FileSystemBlockIo reads back a block written through IFileSystem`` () =
@@ -303,7 +303,7 @@ let ``FileSystemBlockIo reads back a block written through IFileSystem`` () =
     io.Flush()
     let dst = Array.zeroCreate<byte> 4
     Assert.Equal(4, io.Read(0UL, System.Memory<byte>.op_Implicit dst))
-    Assert.Equal<byte>(payload, dst)
+    Assert.Equal<byte array>(payload, dst)
 
 [<Fact>]
 let ``FileSystemBlockIo constructor publishes a missing zero-length backing file`` () =
@@ -332,7 +332,7 @@ let ``FileSystemBlockIo constructor preserves an existing backing file`` () =
     let initial = [| 5uy; 8uy; 13uy |]
     ifs.WriteAt(path, 0L, System.ReadOnlyMemory<byte>.op_Implicit initial) |> ignore
     FileSystemBlockIo(ifs, path, 4096) |> ignore
-    Assert.Equal<byte>(initial, ifs.ReadAllBytes path)
+    Assert.Equal<byte array>(initial, ifs.ReadAllBytes path)
 
 [<Fact>]
 let ``FileSystemBlockIo LbaCount is empty then spans a hole after a high LBA write`` () =
@@ -356,7 +356,7 @@ let ``SimulatedBlockIo async door completes synchronously and round-trips`` () =
     let read = io.ReadAsync(0UL, System.Memory<byte>.op_Implicit dst, CancellationToken.None)
     Assert.True(read.IsCompletedSuccessfully)
     Assert.Equal(3, read.Result)
-    Assert.Equal<byte>(payload, dst)
+    Assert.Equal<byte array>(payload, dst)
     let flush = io.FlushAsync CancellationToken.None
     Assert.True(flush.IsCompletedSuccessfully)
 
@@ -369,7 +369,7 @@ let ``SimulatedBlockIo default write is durable without Flush`` () =
     let cloned = device.CloneMedia() :> IBlockIo
     let dst = Array.zeroCreate<byte> 3
     Assert.Equal(3, cloned.Read(0UL, System.Memory<byte>.op_Implicit dst))
-    Assert.Equal<byte>(payload, dst)
+    Assert.Equal<byte array>(payload, dst)
 
 [<Fact>]
 let ``SimulatedBlockIo power outage on Flush drops unflushed writes`` () =
@@ -382,11 +382,11 @@ let ``SimulatedBlockIo power outage on Flush drops unflushed writes`` () =
     let empty = [| 0uy; 0uy; 0uy |]
     let lost = Array.zeroCreate<byte> 3
     Assert.Equal(3, io.Read(0UL, System.Memory<byte>.op_Implicit lost))
-    Assert.Equal<byte>(empty, lost)
+    Assert.Equal<byte array>(empty, lost)
     let cloned = device.CloneMedia() :> IBlockIo
     let remain = Array.zeroCreate<byte> 3
     Assert.Equal(3, cloned.Read(0UL, System.Memory<byte>.op_Implicit remain))
-    Assert.Equal<byte>(empty, remain)
+    Assert.Equal<byte array>(empty, remain)
 
 [<Fact>]
 let ``SimulatedBlockIo bad memory XOR publishes garbage then dies`` () =
@@ -399,11 +399,11 @@ let ``SimulatedBlockIo bad memory XOR publishes garbage then dies`` () =
     let expected = [| payload.[0]; payload.[1]; payload.[2] ^^^ 0xA5uy |]
     let poisoned = Array.zeroCreate<byte> 3
     Assert.Equal(3, io.Read(0UL, System.Memory<byte>.op_Implicit poisoned))
-    Assert.Equal<byte>(expected, poisoned)
+    Assert.Equal<byte array>(expected, poisoned)
     let cloned = device.CloneMedia() :> IBlockIo
     let remain = Array.zeroCreate<byte> 3
     Assert.Equal(3, cloned.Read(0UL, System.Memory<byte>.op_Implicit remain))
-    Assert.Equal<byte>(expected, remain)
+    Assert.Equal<byte array>(expected, remain)
 
 [<Fact>]
 let ``SimulatedBlockIo volatileUntilFlush write is visible then lost on CloneMedia until Flush`` () =
@@ -413,7 +413,7 @@ let ``SimulatedBlockIo volatileUntilFlush write is visible then lost on CloneMed
     Assert.Equal(3, io.Write(0UL, System.ReadOnlyMemory<byte>.op_Implicit payload))
     let seen = Array.zeroCreate<byte> 3
     Assert.Equal(3, io.Read(0UL, System.Memory<byte>.op_Implicit seen))
-    Assert.Equal<byte>(payload, seen)
+    Assert.Equal<byte array>(payload, seen)
     let crashed = device.CloneMedia() :> IBlockIo
     let lost = Array.zeroCreate<byte> 3
     Assert.Equal(3, crashed.Read(0UL, System.Memory<byte>.op_Implicit lost))
@@ -424,7 +424,7 @@ let ``SimulatedBlockIo volatileUntilFlush write is visible then lost on CloneMed
     let durable = device.CloneMedia() :> IBlockIo
     let kept = Array.zeroCreate<byte> 3
     Assert.Equal(3, durable.Read(0UL, System.Memory<byte>.op_Implicit kept))
-    Assert.Equal<byte>(payload, kept)
+    Assert.Equal<byte array>(payload, kept)
 
 [<Fact>]
 let ``SimulatedBlockIo volatileUntilFlush FlushAsync persists for CloneMedia`` () =
@@ -440,7 +440,7 @@ let ``SimulatedBlockIo volatileUntilFlush FlushAsync persists for CloneMedia`` (
     let durable = device.CloneMedia() :> IBlockIo
     let kept = Array.zeroCreate<byte> 3
     Assert.Equal(3, durable.Read(0UL, System.Memory<byte>.op_Implicit kept))
-    Assert.Equal<byte>(payload, kept)
+    Assert.Equal<byte array>(payload, kept)
 
 [<Fact>]
 let ``SimulatedBlockIo records completed Write then Flush in call order`` () =
@@ -455,7 +455,7 @@ let ``SimulatedBlockIo records completed Write then Flush in call order`` () =
     match Array.get ops 0 with
     | BlockIoOp.Write(lba, data) ->
         Assert.Equal(0UL, lba)
-        Assert.Equal<byte>(payload, data)
+        Assert.Equal<byte array>(payload, data)
     | BlockIoOp.Flush -> Assert.Fail("first recorded op must be Write")
 
     match Array.get ops 1 with
@@ -474,7 +474,7 @@ let ``SimulatedBlockIo CloneMedia is remain: RecordedOps acts are not copied`` (
     Assert.Equal(0, cloned.RecordedOps.Length)
     let got = Array.zeroCreate<byte> 3
     Assert.Equal(3, (cloned :> IBlockIo).Read(0UL, System.Memory<byte>.op_Implicit got))
-    Assert.Equal<byte>(payload, got)
+    Assert.Equal<byte array>(payload, got)
 
 [<Fact>]
 let ``SimulatedBlockIo ReplayTo round-trips issued writes onto a fresh device`` () =
@@ -488,7 +488,7 @@ let ``SimulatedBlockIo ReplayTo round-trips issued writes onto a fresh device`` 
     source.ReplayTo target
     let got = Array.zeroCreate<byte> 3
     Assert.Equal(3, target.Read(1UL, System.Memory<byte>.op_Implicit got))
-    Assert.Equal<byte>(payload, got)
+    Assert.Equal<byte array>(payload, got)
 
 [<Fact>]
 let ``SimulatedBlockIo ReplayTo round-trips issued writes onto FileSystemBlockIo`` () =
@@ -503,7 +503,7 @@ let ``SimulatedBlockIo ReplayTo round-trips issued writes onto FileSystemBlockIo
     source.ReplayTo target
     let got = Array.zeroCreate<byte> 3
     Assert.Equal(3, target.Read(1UL, System.Memory<byte>.op_Implicit got))
-    Assert.Equal<byte>(payload, got)
+    Assert.Equal<byte array>(payload, got)
 
 [<Fact>]
 let ``SimulatedBlockIo crash-mid-write is not recorded as a completed op`` () =
@@ -583,7 +583,7 @@ let ``SimulatedBlockIo CloneMedia keeps RAM bound and drops unflushed volatile w
     Assert.Equal(4UL, durable.LbaCount)
     let kept = Array.zeroCreate<byte> 3
     Assert.Equal(3, durable.Read(0UL, System.Memory<byte>.op_Implicit kept))
-    Assert.Equal<byte>(payload, kept)
+    Assert.Equal<byte array>(payload, kept)
 
 [<Fact>]
 let ``FileSystemBlockIo rejects an invalid block size before creating the backing file`` () =
@@ -611,10 +611,10 @@ let ``FileSystemBlockIo crash-mid-write tears the LBA and keeps the previous one
     Assert.Equal(4096, ex.AttemptedBytes)
     let got0 = Array.zeroCreate<byte> 4096
     Assert.Equal(4096, io.Read(0UL, System.Memory<byte>.op_Implicit got0))
-    Assert.Equal<byte>(first, got0)
+    Assert.Equal<byte array>(first, got0)
     let got1 = Array.zeroCreate<byte> 4096
     Assert.Equal(8, io.Read(1UL, System.Memory<byte>.op_Implicit got1))
-    Assert.Equal<byte>(Array.sub second 0 8, Array.sub got1 0 8)
+    Assert.Equal<byte array>(Array.sub second 0 8, Array.sub got1 0 8)
 
 [<Fact>]
 let ``FileSystemBlockIo corrupt-last-write flips the new LBA and keeps the previous one`` () =
@@ -628,7 +628,7 @@ let ``FileSystemBlockIo corrupt-last-write flips the new LBA and keeps the previ
     Assert.Equal(4096, io.Write(1UL, System.ReadOnlyMemory<byte>.op_Implicit second))
     let got0 = Array.zeroCreate<byte> 4096
     Assert.Equal(4096, io.Read(0UL, System.Memory<byte>.op_Implicit got0))
-    Assert.Equal<byte>(first, got0)
+    Assert.Equal<byte array>(first, got0)
     let got1 = Array.zeroCreate<byte> 4096
     Assert.Equal(4096, io.Read(1UL, System.Memory<byte>.op_Implicit got1))
     Assert.Equal(second.[0], got1.[0])
@@ -648,8 +648,8 @@ let ``FileSystemBlockIo torn-sector keeps the old tail of the LBA and acks`` () 
     Assert.Equal(4096, io.Write(0UL, System.ReadOnlyMemory<byte>.op_Implicit second))
     let got = Array.zeroCreate<byte> 4096
     Assert.Equal(4096, io.Read(0UL, System.Memory<byte>.op_Implicit got))
-    Assert.Equal<byte>(Array.create 512 2uy, Array.sub got 0 512)
-    Assert.Equal<byte>(Array.create 3584 1uy, Array.sub got 512 3584)
+    Assert.Equal<byte array>(Array.create 512 2uy, Array.sub got 0 512)
+    Assert.Equal<byte array>(Array.create 3584 1uy, Array.sub got 512 3584)
 
 [<Fact>]
 let ``SimulatedBlockIo reads back a write without IFileSystem`` () =
@@ -660,7 +660,7 @@ let ``SimulatedBlockIo reads back a write without IFileSystem`` () =
     io.Flush()
     let dst = Array.zeroCreate<byte> 4
     Assert.Equal(4, io.Read(0UL, System.Memory<byte>.op_Implicit dst))
-    Assert.Equal<byte>(payload, dst)
+    Assert.Equal<byte array>(payload, dst)
 
 [<Fact>]
 let ``SimulatedBlockIo crash-mid-write commits a prefix then throws`` () =
@@ -678,13 +678,13 @@ let ``SimulatedBlockIo crash-mid-write commits a prefix then throws`` () =
     Assert.Equal(1, device.Writes)
     let dst = Array.zeroCreate<byte> 100
     Assert.Equal(100, io.Read(0UL, System.Memory<byte>.op_Implicit dst))
-    Assert.Equal<byte>(Array.sub payload 0 8, Array.sub dst 0 8)
+    Assert.Equal<byte array>(Array.sub payload 0 8, Array.sub dst 0 8)
     Assert.Equal(0uy, dst.[8])
     let whole = Array.init 16 (fun i -> byte (200 + i))
     Assert.Equal(16, io.Write(1UL, System.ReadOnlyMemory<byte>.op_Implicit whole))
     let got = Array.zeroCreate<byte> 16
     Assert.Equal(16, io.Read(1UL, System.Memory<byte>.op_Implicit got))
-    Assert.Equal<byte>(whole, got)
+    Assert.Equal<byte array>(whole, got)
 
 [<Fact>]
 let ``SimulatedBlockIo corrupt-last-write flips a suffix and still acks`` () =
@@ -717,9 +717,9 @@ let ``SimulatedBlockIo reorder holds the first write until the second commits`` 
     let gotB = Array.zeroCreate<byte> 2
     Assert.Equal(2, io.Read(0UL, System.Memory<byte>.op_Implicit gotA))
     Assert.Equal(2, io.Read(1UL, System.Memory<byte>.op_Implicit gotB))
-    Assert.Equal<byte>(a, gotA)
-    Assert.Equal<byte>(b, gotB)
-    Assert.Equal<uint64>([| 1UL; 0UL |], device.CommitOrder)
+    Assert.Equal<byte array>(a, gotA)
+    Assert.Equal<byte array>(b, gotB)
+    Assert.Equal<uint64 array>([| 1UL; 0UL |], device.CommitOrder)
 
 [<Fact>]
 let ``SimulatedBlockIo torn-sector keeps the old tail of the LBA and acks`` () =
@@ -732,8 +732,8 @@ let ``SimulatedBlockIo torn-sector keeps the old tail of the LBA and acks`` () =
     Assert.Equal(4096, io.Write(0UL, System.ReadOnlyMemory<byte>.op_Implicit second))
     let got = Array.zeroCreate<byte> 4096
     Assert.Equal(4096, io.Read(0UL, System.Memory<byte>.op_Implicit got))
-    Assert.Equal<byte>(Array.create 512 2uy, Array.sub got 0 512)
-    Assert.Equal<byte>(Array.create 3584 1uy, Array.sub got 512 3584)
+    Assert.Equal<byte array>(Array.create 512 2uy, Array.sub got 0 512)
+    Assert.Equal<byte array>(Array.create 3584 1uy, Array.sub got 512 3584)
 
 [<Fact>]
 let ``BlockCas Put of an existing key does not rewrite bits`` () =
@@ -798,7 +798,7 @@ let ``BlockCas XorLastPayloadByteAll flips the last published byte`` () =
     | None -> Assert.Fail("payload must still be published")
     | Some got ->
         let expected = [| payload.[0]; payload.[1]; payload.[2] ^^^ 0xA5uy |]
-        Assert.Equal<byte>(expected, got)
+        Assert.Equal<byte array>(expected, got)
 
 [<Fact>]
 let ``BlockCas XorLastPayloadByte flips one key and leaves the other`` () =
@@ -813,8 +813,8 @@ let ``BlockCas XorLastPayloadByte flips one key and leaves the other`` () =
     match cas.TryGet "aa", cas.TryGet "bb" with
     | Some gotA, Some gotB ->
         let expectedA = [| a.[0]; a.[1]; a.[2] ^^^ 0xA5uy |]
-        Assert.Equal<byte>(expectedA, gotA)
-        Assert.Equal<byte>(b, gotB)
+        Assert.Equal<byte array>(expectedA, gotA)
+        Assert.Equal<byte array>(b, gotB)
     | _ -> Assert.Fail("both keys must stay published")
 
 [<Fact>]

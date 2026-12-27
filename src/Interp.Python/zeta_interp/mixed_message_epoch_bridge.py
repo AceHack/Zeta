@@ -1246,9 +1246,9 @@ IDENTITY_CONVENTIONS = (
 )
 SERVICE_SCHEMA = "zeta.mixed-epoch.service.v1"
 DLL_PATHS = (
-    "src/Core/bin/Release/net10.0/Zeta.Core.dll",
-    "src/Core.Abstractions/bin/Release/net10.0/Zeta.Core.Abstractions.dll",
-    "src/Bayesian/bin/Release/net10.0/Zeta.Bayesian.dll",
+    "src/Core/bin/Release/net11.0/Zeta.Core.dll",
+    "src/Core.Abstractions/bin/Release/net11.0/Zeta.Core.Abstractions.dll",
+    "src/Bayesian/bin/Release/net11.0/Zeta.Bayesian.dll",
 )
 DIRECT_ROLES = ("@python", "@host", PEER_SCRIPT, native.SCRIPT, *DLL_PATHS)
 MODULE_STEMS = (

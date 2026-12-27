@@ -64,4 +64,4 @@ let ``ZSet.join caps capacity at Array.MaxLength`` () =
     let a = ZSet.ofKeys [ 1; 2 ]
     let b = ZSet.ofKeys [ "a"; "b" ]
     let r = ZSet.join (fun k -> k) (fun _ -> 1) (fun x y -> $"{x}-{y}") a b
-    r |> should not' (be null)
+    Assert.NotNull(r)

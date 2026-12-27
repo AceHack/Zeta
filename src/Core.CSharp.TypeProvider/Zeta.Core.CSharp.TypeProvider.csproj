@@ -7,7 +7,7 @@
        no codegen build step, no committed .cs output. -->
 
   <PropertyGroup>
-    <!-- MUST override the repo-global net10.0 (Directory.Build.props): analyzers/generators load
+    <!-- MUST override the repo-global net11.0 (Directory.Build.props): analyzers/generators load
          inside the compiler, which targets netstandard2.0. This is the one mandatory override. -->
     <TargetFramework>netstandard2.0</TargetFramework>
     <LangVersion>latest</LangVersion>

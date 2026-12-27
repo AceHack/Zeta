@@ -35,7 +35,7 @@ let ``policy self-report admission is structural and preserves its attributed ti
         | Error detail -> failwithf "canonical carriers unexpectedly mismatched: %s" detail
         let fsharpBytes = File.ReadAllBytes(canonicalFsharpReceipt ())
         let pythonBytes = File.ReadAllBytes(canonicalPythonReceipt ())
-        Assert.Equal<byte>(fsharpBytes, pythonBytes)
+        Assert.Equal<byte array>(fsharpBytes, pythonBytes)
         let rendered = PolicyAdmissibility.render receipt
         Assert.Equal(File.ReadAllText(canonicalFsharpReceipt ()), rendered)
         match PolicyAdmissibility.verifyRenderedReceipt receipt rendered with

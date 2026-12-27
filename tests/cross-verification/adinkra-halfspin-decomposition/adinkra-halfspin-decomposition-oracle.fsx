@@ -33,7 +33,7 @@ type Report =
 
 let args = fsi.CommandLineArgs |> Array.skip 1
 
-let intArgument prefix fallback =
+let intArgument (prefix: string) fallback =
     args
     |> Array.tryPick (fun argument ->
         if argument.StartsWith(prefix, StringComparison.Ordinal) then
@@ -43,7 +43,7 @@ let intArgument prefix fallback =
         else None)
     |> Option.defaultValue fallback
 
-let stringArgument prefix =
+let stringArgument (prefix: string) =
     args
     |> Array.tryPick (fun argument ->
         if argument.StartsWith(prefix, StringComparison.Ordinal) then Some(argument.Substring(prefix.Length))

@@ -28,7 +28,7 @@ public sealed class Chip9CrossVerifyTests
     {
         var path = Path.Join(RepoRoot(), "src", "Core.TypeScript", "chip9", "golden-vectors.lines");
         Assert.True(File.Exists(path), $"golden not found: {path}");
-        var lines = File.ReadAllLines(path).Where(l => !l.StartsWith('#') && l.Length > 0).ToList();
+        var lines = File.ReadAllLines(path).Where(l => !l.StartsWith('#', StringComparison.Ordinal) && l.Length > 0).ToList();
 
         var romHex = lines[0].Split('\t')[1];
         var rom = Enumerable.Range(0, romHex.Length / 2)
@@ -61,7 +61,7 @@ public sealed class Chip9CrossVerifyTests
     public void FaultTreatyRecordedNeverFatalRefusedCallFallsThroughTextPcDepthByteLocked(string which)
     {
         var path = Path.Join(RepoRoot(), "src", "Core.TypeScript", "chip9", "golden-vectors.lines");
-        var lines = File.ReadAllLines(path).Where(l => !l.StartsWith('#') && l.Length > 0).ToList();
+        var lines = File.ReadAllLines(path).Where(l => !l.StartsWith('#', StringComparison.Ordinal) && l.Length > 0).ToList();
         string Keyed(string key) => lines.First(l => l.StartsWith(key + "\t", StringComparison.Ordinal)).Split('\t')[1];
 
         var romHex = Keyed($"fault-rom-{which}");

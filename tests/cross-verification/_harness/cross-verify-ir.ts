@@ -171,7 +171,7 @@ function generateAndRunCSharp(ir: ZetaIrV2, inputs: [string, string][], tmpDir: 
   const projDir = join(tmpDir, "csharp");
   mkdirSync(projDir, { recursive: true });
   writeFileSync(join(projDir, "oracle.csproj"),
-    `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup></Project>`);
+    `<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net11.0</TargetFramework><ImplicitUsings>enable</ImplicitUsings></PropertyGroup></Project>`);
   writeFileSync(join(projDir, "Program.cs"),
     `static ulong Mix(ulong x) { unchecked { ulong z = x;
 ${bodyWithMask}

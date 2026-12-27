@@ -244,7 +244,7 @@ let ``spans started on the Zeta source ARRIVE at an exporter, with their tags`` 
     ZetaTelemetry.isTracingLive () |> should equal true
 
     let act = DbspTracing.StartTick 4242
-    act |> should not' (be null)
+    Assert.NotNull(act)
     act.Stop()
 
     providers.ForceFlush 5000 |> should equal true
@@ -303,7 +303,7 @@ let ``a configured endpoint actually attaches the OTLP providers`` () =
         use p = providers
         ZetaTelemetry.isTracingLive () |> should equal true
         let act = DbspTracing.StartTick 99
-        act |> should not' (be null)
+        Assert.NotNull(act)
         act.Stop()
     | Ok None -> failwith "a configured endpoint must attach providers"
     | Error e -> failwith ("tryStart refused a well-formed endpoint: " + e)

@@ -26,9 +26,9 @@ def prepare(tmp_path: Path) -> p.PreparedNative:
     script = source / p.SCRIPT
     script.parent.mkdir(parents=True)
     references = (
-        "src/Core/bin/Release/net10.0/Zeta.Core.dll",
-        "src/Core.Abstractions/bin/Release/net10.0/Zeta.Core.Abstractions.dll",
-        "src/Bayesian/bin/Release/net10.0/Zeta.Bayesian.dll",
+        "src/Core/bin/Release/net11.0/Zeta.Core.dll",
+        "src/Core.Abstractions/bin/Release/net11.0/Zeta.Core.Abstractions.dll",
+        "src/Bayesian/bin/Release/net11.0/Zeta.Bayesian.dll",
     )
     script.write_text("".join(f'#r "../{s[4:]}"\n' for s in references))
     host = Path(sys.executable).resolve()

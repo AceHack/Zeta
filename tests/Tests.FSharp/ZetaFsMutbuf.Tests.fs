@@ -52,7 +52,7 @@ let ``two writes to the same range: last store wins`` () =
         match ZetaFsMutbuf.pread catalog a 0L dst with
         | Ok n ->
             Assert.Equal(2, n)
-            Assert.Equal<byte>([| 20uy; 20uy |], dst)
+            Assert.Equal<byte array>([| 20uy; 20uy |], dst)
         | Error e -> Assert.Fail(sprintf "%A" e)
     finally
         FileSystem.Reset()
@@ -85,10 +85,10 @@ let ``snapshot G is unchanged by a later pwrite on G+1`` () =
         ZetaFsMutbuf.pwrite catalog h 0L [| 1uy; 2uy; 3uy; 4uy |] |> ignore
         let snap = ZetaFsMutbuf.snapshot catalog id
         ZetaFsMutbuf.pwrite catalog h 0L [| 9uy; 9uy; 9uy; 9uy |] |> ignore
-        Assert.Equal<byte>([| 1uy; 2uy; 3uy; 4uy |], snap.Bytes)
+        Assert.Equal<byte array>([| 1uy; 2uy; 3uy; 4uy |], snap.Bytes)
         let dst = Array.zeroCreate 4
         match ZetaFsMutbuf.pread catalog h 0L dst with
-        | Ok _ -> Assert.Equal<byte>([| 9uy; 9uy; 9uy; 9uy |], dst)
+        | Ok _ -> Assert.Equal<byte array>([| 9uy; 9uy; 9uy; 9uy |], dst)
         | Error e -> Assert.Fail(sprintf "%A" e)
         Assert.Equal(snap.Generation + 1UL, ZetaFsMutbuf.generation catalog id)
     finally
@@ -130,7 +130,7 @@ let ``persist and reload round-trips bytes via IFileSystem`` () =
         match ZetaFsMutbuf.pread catalog2 h2 0L dst with
         | Ok n ->
             Assert.Equal(3, n)
-            Assert.Equal<byte>([| 5uy; 6uy; 7uy |], dst)
+            Assert.Equal<byte array>([| 5uy; 6uy; 7uy |], dst)
         | Error e -> Assert.Fail(sprintf "%A" e)
     finally
         FileSystem.Reset()
@@ -187,7 +187,7 @@ let ``crash-mid-write during mutbuf persist keeps prior bytes after reopen`` () 
         | Error e -> Assert.Fail(sprintf "%A" e)
         | Ok n ->
             Assert.Equal(3, n)
-            Assert.Equal<byte>([| 1uy; 2uy; 3uy |], dst)
+            Assert.Equal<byte array>([| 1uy; 2uy; 3uy |], dst)
     finally
         FileSystem.Reset()
 
@@ -211,7 +211,7 @@ let ``legacy data and gen files still load after reopen`` () =
         | Error e -> Assert.Fail(sprintf "%A" e)
         | Ok n ->
             Assert.Equal(3, n)
-            Assert.Equal<byte>([| 4uy; 5uy; 6uy |], dst)
+            Assert.Equal<byte array>([| 4uy; 5uy; 6uy |], dst)
             Assert.Equal(7UL, ZetaFsMutbuf.generation loaded id)
     finally
         FileSystem.Reset()
@@ -242,7 +242,7 @@ let ``crash-mid-write during mutbuf persist keeps prior generation with prior by
         | Error e -> Assert.Fail(sprintf "%A" e)
         | Ok n ->
             Assert.Equal(3, n)
-            Assert.Equal<byte>([| 1uy; 2uy; 3uy |], dst)
+            Assert.Equal<byte array>([| 1uy; 2uy; 3uy |], dst)
             Assert.Equal(0UL, ZetaFsMutbuf.generation reopened id)
     finally
         FileSystem.Reset()

@@ -22,7 +22,7 @@ let ``RenderedSignal source-owned emulator and rendered extraction agree on a ha
     let renderer = RenderedSignalCarrier.renderer name |> require
     let tokens = [|0;0;1;0;1;1|]
     let decoded, diagnostics = render renderer tokens
-    Assert.Equal<int>(tokens, decoded)
+    Assert.Equal<int array>(tokens, decoded)
     Assert.Equal(tokens.Length - 1, diagnostics.Comparisons)
     Assert.Equal((if name = "nuisance" then 5 else 0), diagnostics.StructureChanges)
     Assert.Equal((if name = "nuisance" then 5 else 0), diagnostics.PaletteChanges)
@@ -35,7 +35,7 @@ let ``RenderedSignal maximum nuisance ROM stays inside memory and parks correctl
     let jumpIndex = 4 + 256 * 12 - 2
     let jump = (int rom.[jumpIndex] <<< 8) ||| int rom.[jumpIndex + 1]
     Assert.Equal(0x1000 ||| (0x200 + jumpIndex), jump)
-    Assert.Equal<int>(tokens, render RenderedSignalCarrier.Nuisance tokens |> fst)
+    Assert.Equal<int array>(tokens, render RenderedSignalCarrier.Nuisance tokens |> fst)
 
 [<Fact>]
 let ``RenderedSignal refuses ROM opcode sprite shape and budget mutations`` () =
@@ -77,22 +77,22 @@ let ``RenderedSignal future ROM frame cannot affect earlier rendered predictions
         probabilities.ToArray()
     let first = read [|0;1;0;0;1;0|]
     let changed = read [|0;1;0;0;1;1|]
-    Assert.Equal<float>(first.[..4], changed.[..4])
+    Assert.Equal<float array>(first.[..4], changed.[..4])
 
 [<Fact>]
 let ``RenderedSignal chronological lag-two witness cannot be replaced by a symbol bag`` () =
     let a = [|0;0;1|]
     let b = [|0;1;0|]
-    Assert.Equal<int>(Array.sort a, Array.sort b)
+    Assert.Equal<int array>(Array.sort a, Array.sort b)
     Assert.Equal(Ok 0.25, RenderedSignalPrediction.predict RenderedSignalPrediction.Known a)
     Assert.Equal(Ok 0.75, RenderedSignalPrediction.predict RenderedSignalPrediction.Known b)
 
 [<Fact>]
 let ``RenderedSignal count fitting uses targets once and declares order-two backoff`` () =
     let counts = RenderedSignalPrediction.fitCounts [|[|0;1;0;1|]|] |> require
-    Assert.Equal<float>([|2.0/5.0;3.0/5.0|], counts.Unigram)
-    Assert.Equal<float>([|1.0/4.0;3.0/4.0|], counts.Bigram.[0])
-    Assert.Equal<float>([|2.0/3.0;1.0/3.0|], counts.OrderTwo.[0].[1])
+    Assert.Equal<float array>([|2.0/5.0;3.0/5.0|], counts.Unigram)
+    Assert.Equal<float array>([|1.0/4.0;3.0/4.0|], counts.Bigram.[0])
+    Assert.Equal<float array>([|2.0/3.0;1.0/3.0|], counts.OrderTwo.[0].[1])
     Assert.Equal(Ok(3.0/5.0), RenderedSignalPrediction.predict (RenderedSignalPrediction.OrderTwo counts) [||])
     Assert.Equal(Ok(3.0/4.0), RenderedSignalPrediction.predict (RenderedSignalPrediction.OrderTwo counts) [|0|])
 

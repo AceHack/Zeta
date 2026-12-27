@@ -91,9 +91,9 @@ SOURCE_PATHS = (
 NATIVE_ROLES = (
     "@host",
     process.SCRIPT,
-    "src/Core/bin/Release/net10.0/Zeta.Core.dll",
-    "src/Core.Abstractions/bin/Release/net10.0/Zeta.Core.Abstractions.dll",
-    "src/Bayesian/bin/Release/net10.0/Zeta.Bayesian.dll",
+    "src/Core/bin/Release/net11.0/Zeta.Core.dll",
+    "src/Core.Abstractions/bin/Release/net11.0/Zeta.Core.Abstractions.dll",
+    "src/Bayesian/bin/Release/net11.0/Zeta.Bayesian.dll",
 )
 METADATA_ROLES = (
     "source-snapshot-1.json",

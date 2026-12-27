@@ -231,7 +231,7 @@ public static class YamlReader
         string[] rawLines = text.Split('\n');
         foreach (string rawLine in rawLines)
         {
-            string line = rawLine.EndsWith('\r') ? rawLine[..^1] : rawLine;
+            string line = rawLine.EndsWith('\r', StringComparison.Ordinal) ? rawLine[..^1] : rawLine;
 
             int indent = 0;
             bool sawTab = false;
@@ -295,7 +295,7 @@ public static class YamlReader
                 string key = text[..i].TrimEnd();
                 string rest = text[(i + 1)..];
                 string valueTrimmed = rest.TrimStart(' ', '\t');
-                if (valueTrimmed.Length == 0 || valueTrimmed.StartsWith('#'))
+                if (valueTrimmed.Length == 0 || valueTrimmed.StartsWith('#', StringComparison.Ordinal))
                     return new MappingEntry(key, null);
                 return new MappingEntry(key, valueTrimmed);
             }
@@ -419,7 +419,7 @@ public static class YamlReader
         string afterDash = string.Equals(body, "-", StringComparison.Ordinal) ? string.Empty : body[2..];
         string itemContent = afterDash.TrimStart(' ', '\t');
 
-        if (itemContent.Length == 0 || itemContent.StartsWith('#'))
+        if (itemContent.Length == 0 || itemContent.StartsWith('#', StringComparison.Ordinal))
         {
             int? childIndent = ChildIndentAt(lines, li);
             if (childIndent.HasValue && childIndent.Value > indent)

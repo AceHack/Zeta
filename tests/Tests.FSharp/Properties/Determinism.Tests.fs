@@ -62,5 +62,5 @@ let ``Circuit replays identically with the same input sequence`` () =
 [<Fact>]
 let ``SystemEnvironment is a non-null singleton`` () =
     let env = SystemEnvironment.Default
-    env |> should not' (be null)
+    Assert.NotNull(env)
     env.UtcNow().Year |> should be (greaterThanOrEqualTo 2025)

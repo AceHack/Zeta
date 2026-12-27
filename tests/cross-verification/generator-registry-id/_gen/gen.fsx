@@ -14,7 +14,7 @@
 // The TS oracle's independent recompute byte-locking against THIS real-registry
 // output is the evidence that the id is reproducible everywhere ("treaty over
 // generators").
-#r "../../../../src/Core/bin/Release/net10.0/Zeta.Core.dll"
+#r "../../../../src/Core/bin/Release/net11.0/Zeta.Core.dll"
 open System.IO
 open System.Text
 open Zeta.Core

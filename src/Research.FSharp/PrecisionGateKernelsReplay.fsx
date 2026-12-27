@@ -1,6 +1,6 @@
-#r "../Core/bin/Release/net10.0/Zeta.Core.dll"
-#r "../Core.Abstractions/bin/Release/net10.0/Zeta.Core.Abstractions.dll"
-#r "../Bayesian/bin/Release/net10.0/Zeta.Bayesian.dll"
+#r "../Core/bin/Release/net11.0/Zeta.Core.dll"
+#r "../Core.Abstractions/bin/Release/net11.0/Zeta.Core.Abstractions.dll"
+#r "../Bayesian/bin/Release/net11.0/Zeta.Bayesian.dll"
 
 // Fixed pinned-input engineering replay, not an arbitrary-input service.
 // Expected Outcome is never read by this producer.

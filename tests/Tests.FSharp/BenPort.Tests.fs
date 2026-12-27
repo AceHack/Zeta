@@ -62,7 +62,7 @@ let private bdnDryMeter: BenPort.IBenMeter =
         member _.Measure case n =
             let config =
                 ManualConfig.CreateEmpty()
-                    .AddJob(Job.Dry.WithToolchain(InProcessEmitToolchain.Instance))
+                    .AddJob(Job.Dry.WithToolchain(InProcessEmitToolchain.From(InProcessEmitSettings())))
                     .AddLogger(BenchmarkDotNet.Loggers.NullLogger.Instance)
             let summary = BenchmarkDotNet.Running.BenchmarkRunner.Run<BdnBody>(config)
             // Dry = 1 cold invocation; we only assert the pipe carries a positive duration.

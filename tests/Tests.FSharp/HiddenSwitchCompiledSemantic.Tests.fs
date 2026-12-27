@@ -50,11 +50,11 @@ module HiddenSwitchCompiledSemanticTests =
             let beforeScore, afterScore = episode score.Before, episode score.After
             Assert.Contains(beforeScore.Reward4, fun reward -> reward <> 0)
             Assert.All(afterScore.Reward4, fun reward -> Assert.Equal(0, reward))
-            Assert.Equal<string>(beforeScore.FrameSha256, afterScore.FrameSha256)
+            Assert.Equal<string array>(beforeScore.FrameSha256, afterScore.FrameSha256)
             Assert.Equal(beforeScore.Actions, afterScore.Actions)
             let band = find "private-band-noninterference"
             let beforeBand, afterBand = episode band.Before, episode band.After
-            Assert.Equal<string>(beforeBand.ProjectionSha256, afterBand.ProjectionSha256)
+            Assert.Equal<string array>(beforeBand.ProjectionSha256, afterBand.ProjectionSha256)
             for index in 0 .. 16 do Assert.NotEqual<string>(beforeBand.FrameSha256.[index], afterBand.FrameSha256.[index])
             let copy = find "caller-copy-isolation"
             use doc = JsonDocument.Parse(json copy.After)

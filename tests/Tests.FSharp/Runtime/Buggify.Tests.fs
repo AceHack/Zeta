@@ -55,6 +55,6 @@ let ``Buggify is deterministic and repeatable per seed`` () =
     let t3 = runTrace 200L
 
     // Repeated run with same seed must yield exact same outputs
-    Assert.Equal<bool>(t1, t2)
+    Assert.Equal<bool array>(t1, t2)
     // Distinct seed should yield different outputs (probabilistically)
     Assert.NotEqual<bool>(t1, t3)

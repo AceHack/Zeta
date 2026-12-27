@@ -62,7 +62,7 @@ public sealed record FourCornerOwnership(
     private static bool TryOptOfText(string s, out string? value)
     {
         if (string.Equals(s, "-", StringComparison.Ordinal)) { value = null; return true; }
-        if (s.StartsWith('+')) { value = Unesc(s[1..]); return true; }
+        if (s.StartsWith('+', StringComparison.Ordinal)) { value = Unesc(s[1..]); return true; }
         value = null;
         return false; // malformed
     }

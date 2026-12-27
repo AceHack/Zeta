@@ -38,7 +38,7 @@ type Report =
 let args = fsi.CommandLineArgs |> Array.skip 1
 let has flag = args |> Array.exists ((=) flag)
 
-let intArgument prefix fallback =
+let intArgument (prefix: string) fallback =
     args
     |> Array.tryPick (fun argument ->
         if argument.StartsWith(prefix, StringComparison.Ordinal) then

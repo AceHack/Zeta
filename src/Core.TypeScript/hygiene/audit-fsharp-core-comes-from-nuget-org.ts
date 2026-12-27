@@ -45,6 +45,9 @@ const NUGET_ORG_HASHES: ReadonlyMap<string, string> = new Map([
   // 10.1.401, verified 2026-09-12 the same way: restored with the SDK folder source disabled,
   // and the resulting `.nupkg.metadata` reads `source: https://api.nuget.org/v3/index.json`.
   ["10.1.401", "/lvOK51KD8IangBYkfDVna3/HrE/r4VUnX3dI01KDspctoYXmind3POeoYkqWKeXHwiKlf6Hc9TxwSnoSCWcjw=="],
+  // 11.0.102, verified 2026-12-27: `.nupkg.metadata` reads `source: https://api.nuget.org/v3/index.json`,
+  // `.signature.p7s` present (26,006 bytes).
+  ["11.0.102", "ID3y/Xrnu9h0Ru9DjpElKngDthlpkRFAosvZIC8nOT7ZSkHwx94PDveovT6ktOKD4VvEEoWnEnamrhRyLANJ2Q=="],
 ]);
 
 /** Hashes known to come from an SDK's library-packs, named so the failure can say WHICH. */

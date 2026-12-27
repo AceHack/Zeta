@@ -1,7 +1,7 @@
 #if INTERACTIVE
-#r "../Core/bin/Release/net10.0/Zeta.Core.dll"
-#r "../Core.Abstractions/bin/Release/net10.0/Zeta.Core.Abstractions.dll"
-#r "../Bayesian/bin/Release/net10.0/Zeta.Bayesian.dll"
+#r "../Core/bin/Release/net11.0/Zeta.Core.dll"
+#r "../Core.Abstractions/bin/Release/net11.0/Zeta.Core.Abstractions.dll"
+#r "../Bayesian/bin/Release/net11.0/Zeta.Bayesian.dll"
 #else
 namespace Zeta.Research
 #endif
@@ -621,11 +621,11 @@ module MixedMessageEpochReplay =
                 // discard identities already read for an earlier direct file.
                 let selected =
                     [ PeerRepositoryPath, 1024 * 1024, (fun () -> sourcePath, None)
-                      "src/Core/bin/Release/net10.0/Zeta.Core.dll", 32 * 1024 * 1024,
+                      "src/Core/bin/Release/net11.0/Zeta.Core.dll", 32 * 1024 * 1024,
                           (fun () -> let a = typeof<Zeta.Core.IntrCtx>.Assembly in a.Location, Some a.FullName)
-                      "src/Core.Abstractions/bin/Release/net10.0/Zeta.Core.Abstractions.dll", 32 * 1024 * 1024,
+                      "src/Core.Abstractions/bin/Release/net11.0/Zeta.Core.Abstractions.dll", 32 * 1024 * 1024,
                           (fun () -> let a = typeof<Zeta.Core.IPort<int>>.Assembly in a.Location, Some a.FullName)
-                      "src/Bayesian/bin/Release/net10.0/Zeta.Bayesian.dll", 32 * 1024 * 1024,
+                      "src/Bayesian/bin/Release/net11.0/Zeta.Bayesian.dll", 32 * 1024 * 1024,
                           (fun () -> let a = typeof<Zeta.Bayesian.Gaussian>.Assembly in a.Location, Some a.FullName) ]
                 for relative, maximum, actual in selected do
                     if primary.IsNone then

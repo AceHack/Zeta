@@ -1008,7 +1008,7 @@ let ``the spine inherits its truncation class from the injected backend and neve
 let ``every GiftOfErasure function returning an AnonymitySet is classified`` () =
     let asm = typeof<GiftOfErasureDeclaration>.Assembly
     let moduleType = asm.GetType "Zeta.Core.GiftOfErasure"
-    moduleType |> should not' (be null)
+    Assert.NotNull(moduleType)
 
     let mentionsSet (t: Type) =
         t = typeof<GiftOfErasure.AnonymitySet>

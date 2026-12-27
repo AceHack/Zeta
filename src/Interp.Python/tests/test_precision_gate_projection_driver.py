@@ -56,9 +56,9 @@ def owned(
             data = b"\n".join(
                 (
                     b"#if INTERACTIVE",
-                    b'#r "../Core/bin/Release/net10.0/Zeta.Core.dll"',
-                    b'#r "../Core.Abstractions/bin/Release/net10.0/Zeta.Core.Abstractions.dll"',
-                    b'#r "../Bayesian/bin/Release/net10.0/Zeta.Bayesian.dll"',
+                    b'#r "../Core/bin/Release/net11.0/Zeta.Core.dll"',
+                    b'#r "../Core.Abstractions/bin/Release/net11.0/Zeta.Core.Abstractions.dll"',
+                    b'#r "../Bayesian/bin/Release/net11.0/Zeta.Bayesian.dll"',
                     b"#endif",
                     b"// Never executed owned source fixture.",
                 )

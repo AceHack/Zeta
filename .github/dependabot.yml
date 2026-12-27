@@ -70,13 +70,11 @@ updates:
     # taking nine unrelated and perfectly good bumps down with it, because the
     # group lands as one PR.
     #
-    # RESOLVED 2026-08-25 -- and read this before concluding the entry is spent.
-    # The SDK moved 10.0.303 -> 10.0.400, a FEATURE-band roll, and its bundled
-    # Roslyn moved with it: 5.6.0-2.26377.103 -> 5.9.0-1.26379.115 (measured off
-    # `<sdk>/Roslyn/bincore/csc.dll`, not inferred). The pins are now 5.9.0 --
-    # the very version #13590 proposed. So the bot was proposing the RIGHT
-    # version at the WRONG time, which is exactly the failure this entry exists
-    # to catch: it could see the package feed and could not see the SDK.
+    # RESOLVED 2026-12-27 -- .NET 10.0.403 -> 11.0.101 moved the bundled
+    # Roslyn compiler 5.9.0-1.26379.115 -> 5.12.0-1.26569.104 (measured off
+    # `<sdk>/Roslyn/bincore/csc.dll`). The pins are now 5.12.0; keep this
+    # ignore so dependabot never bumps CodeAnalysis ahead of the SDK on its
+    # own schedule.
     #
     # THE ENTRY THEREFORE STAYS, and its rationale is now stronger rather than
     # spent. "LIFTS WHEN the SDK's Roslyn >= the pin you want" was never a

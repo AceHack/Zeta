@@ -52,7 +52,7 @@ public static class SchemaTsvParser
             return new DynamicValue.Null();
         }
 
-        string baseType = field.CsType.EndsWith('?') ? field.CsType[..^1] : field.CsType;
+        string baseType = field.CsType.EndsWith('?', StringComparison.Ordinal) ? field.CsType[..^1] : field.CsType;
         switch (baseType)
         {
             case "string":

@@ -232,7 +232,7 @@ let private compiledWSetModule () =
     // a list, so `typeof<WSet<_,_>>` would resolve to FSharp.Core instead.
     let asm = typeof<FourCornerTrace.Traced<int, int, int64>>.Assembly
     let wsetModule = asm.GetType "Zeta.Core.WSet"
-    wsetModule |> should not' (be null)
+    Assert.NotNull(wsetModule)
     wsetModule
 
 [<Fact>]

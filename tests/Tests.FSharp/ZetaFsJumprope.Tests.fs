@@ -70,7 +70,7 @@ let ``small file below min-chunk is one leaf`` () =
     Assert.Equal(uint64 bytes.Length, rope.Span)
     Assert.Equal(1, rope.Leaves.Length)
     let got = mustOk (ZetaFsJumprope.materialize rope)
-    Assert.Equal<byte>(bytes, got)
+    Assert.Equal<byte array>(bytes, got)
 
 [<Fact>]
 let ``1-byte chunk/1 encoding matches DynamicValue canonical CBOR`` () =
@@ -112,7 +112,7 @@ let ``multi-chunk file round-trips and seek hits the right byte`` () =
     Assert.True(rope.Leaves.Length > 1, sprintf "expected several FastCDC chunks, got %d" rope.Leaves.Length)
     Assert.Equal(uint64 bytes.Length, rope.Span)
     let got = mustOk (ZetaFsJumprope.materialize rope)
-    Assert.Equal<byte>(bytes, got)
+    Assert.Equal<byte array>(bytes, got)
 
     for off in [| 0; 1; 2047; 2048; 8192; 50_000; 199_999 |] do
         let hit = mustOk (ZetaFsJumprope.seek rope (uint64 off))
@@ -143,13 +143,13 @@ let ``identical files share every chunk ContentId`` () =
     let bytes = Array.init 90_000 (fun i -> byte (i % 199))
     let sameBytesDistinctArray = Array.copy bytes
     Assert.False(obj.ReferenceEquals(bytes, sameBytesDistinctArray), "the two inputs must be distinct objects, or this is one file twice")
-    Assert.Equal<byte>(bytes, sameBytesDistinctArray)
+    Assert.Equal<byte array>(bytes, sameBytesDistinctArray)
     let a = ZetaFsJumprope.buildV1 bytes
     let b = ZetaFsJumprope.buildV1 sameBytesDistinctArray
     Assert.Equal(a.Content.ToHex(), b.Content.ToHex())
     let idsA = a.Leaves |> Array.map (fun (id, _) -> id.ToHex())
     let idsB = b.Leaves |> Array.map (fun (id, _) -> id.ToHex())
-    Assert.Equal<string>(idsA, idsB)
+    Assert.Equal<string array>(idsA, idsB)
 
 [<Fact>]
 let ``two files with a shared prefix share prefix chunk ids`` () =
@@ -415,7 +415,7 @@ let ``pread copies into a caller buffer without a full materialize`` () =
     | Error e -> Assert.Fail(ZetaFsJumprope.errorName e)
     | Ok n ->
         Assert.Equal(100, n)
-        Assert.Equal<byte>(bytes.[10_000 .. 10_099], dst)
+        Assert.Equal<byte array>(bytes.[10_000 .. 10_099], dst)
 
 [<Fact>]
 let ``dump jumprope goldens when ZETA_DUMP_JUMPROPE=1`` () =

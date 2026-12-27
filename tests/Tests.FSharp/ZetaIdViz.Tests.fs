@@ -148,7 +148,7 @@ let ``the 32-bit bound is real — a collision EXISTS, and is found by search, n
     | None -> Assert.Fail "no collision within 400000 draws — the glyph space is wider than the declared 32 bits"
     | Some(a, b) ->
         Assert.NotEqual(a, b)
-        Assert.Equal<byte[]>(ZetaIdViz.glyphOf a, ZetaIdViz.glyphOf b)
+        Assert.Equal<byte seq>(ZetaIdViz.glyphOf a, ZetaIdViz.glyphOf b)
     Assert.Equal(32, ZetaIdViz.GlyphSpaceBits)
     // ...and it took a search: nothing collided in the first 65536 draws, so "birthday at 65,536"
     // is not what this bound says.

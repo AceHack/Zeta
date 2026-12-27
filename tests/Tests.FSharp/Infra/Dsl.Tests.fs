@@ -121,7 +121,7 @@ let ``DSL circuit CE builds a trivial circuit`` () =
         }
     let c = Circuit.create ()
     let handle = build.Invoke c
-    handle |> should not' (be null)
+    Assert.NotNull(handle)
     c.OperatorCount |> should be (greaterThan 0)
 
 

@@ -34,7 +34,7 @@ let ``RenderedCatch ROM has fixed bounds and refuses opcode operand sprite chang
     let shape = RenderedCatchCarrier.geometry geometry |> require
     let raw = RenderedCatchCarrier.compile shape fixture |> require
     Assert.Equal(2247, raw.Length)
-    Assert.Equal<byte>([|0x1Auy;0xC4uy; if shape = RenderedCatchCarrier.Bar then 0xE0uy else 0x80uy|], raw.[2244..])
+    Assert.Equal<byte array>([|0x1Auy;0xC4uy; if shape = RenderedCatchCarrier.Bar then 0xE0uy else 0x80uy|], raw.[2244..])
     for index in [0;2;4;8;11;34;40;54;100;2244;2246] do
         let changed = Array.copy raw
         changed.[index] <- changed.[index] ^^^ 1uy
@@ -81,7 +81,7 @@ let ``RenderedCatch lower band cannot influence admitted projection or any forke
         let expected = RenderedCatchPolicy.choose expectedFork |> require
         for variant in variants do
             let projection = RenderedCatchCarrier.project variant |> require
-            Assert.Equal<byte>(source.Cells, projection.Cells)
+            Assert.Equal<byte array>(source.Cells, projection.Cells)
             let fork = RenderedCatchPolicy.fork policy
             RenderedCatchPolicy.observe projection fork |> require |> ignore
             Assert.Equal(expected, RenderedCatchPolicy.choose fork |> require)

@@ -1,4 +1,4 @@
-#r "../Core/bin/Release/net10.0/Zeta.Core.dll"
+#r "../Core/bin/Release/net11.0/Zeta.Core.dll"
 #load "RelationalIdentity.fs"
 #load "RelationalIdentityExperiment.fs"
 

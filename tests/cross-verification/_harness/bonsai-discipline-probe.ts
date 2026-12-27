@@ -45,7 +45,7 @@ import {
 } from "./bonsai-discipline";
 
 const REPO = resolve(import.meta.dir, "../../..");
-const CORE_DLL = join(REPO, "src/Core/bin/Release/net10.0/Zeta.Core.dll");
+const CORE_DLL = join(REPO, "src/Core/bin/Release/net11.0/Zeta.Core.dll");
 
 /** Run the probe through the TypeScript saga interpreter, in-process. */
 function probeTypeScript(): ProbeOutcome {
@@ -72,7 +72,7 @@ function probeFSharp(): Map<string, ProbeOutcome> {
     const fsx = join(dir, "probe.fsx");
     writeFileSync(
       fsx,
-      `#I "${join(REPO, "src/Core/bin/Release/net10.0")}"
+      `#I "${join(REPO, "src/Core/bin/Release/net11.0")}"
 #r "Zeta.Core.Abstractions.dll"
 #r "Zeta.Core.dll"
 open Zeta.Core

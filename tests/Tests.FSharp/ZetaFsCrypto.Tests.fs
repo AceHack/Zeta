@@ -76,7 +76,7 @@ let ``ContentId is inside the AEAD, not in the ciphertext`` () =
         match ZetaFsCrypto.openObject s 4L sealedBytes with
         | Ok(id, body) ->
             Assert.Equal<byte[]>(contentId, id)
-            Assert.Equal<byte[]>(payload, body)
+            Assert.Equal<byte seq>(payload, body)
         | Error e -> Assert.Fail(ZetaFsCrypto.errorName e)
 
 [<Fact>]

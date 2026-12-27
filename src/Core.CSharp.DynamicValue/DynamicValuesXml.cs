@@ -800,7 +800,7 @@ public static class DynamicValuesXml
                 continue;
             }
 
-            int semi = s.IndexOf(';', i);
+            int semi = s.IndexOf(';', i, StringComparison.Ordinal);
             if (semi < 0)
             {
                 return DecodeError.MalformedXml;

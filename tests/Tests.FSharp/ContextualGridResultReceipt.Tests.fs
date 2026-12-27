@@ -36,7 +36,7 @@ let ``100-seed receipt replay retains external denominator canonical bytes and f
     let pythonPath = resultReceiptPath "2026-09-05-contextual-grid-v1-100-seed-python.json"
     let fsharpBytes = File.ReadAllBytes fsharpPath
     let pythonBytes = File.ReadAllBytes pythonPath
-    Assert.Equal<byte>(fsharpBytes, pythonBytes)
+    Assert.Equal<byte array>(fsharpBytes, pythonBytes)
     let fsharpText = File.ReadAllText fsharpPath
     match ContextualGridResultReceipt.runCanonical (resultRepoRoot ()) with
     | Error failure -> failwithf "canonical roster unexpectedly refused: %A" failure

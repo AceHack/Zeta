@@ -126,8 +126,8 @@ let ``FrozenClock advances only on explicit call`` () =
 [<Fact>]
 let ``DbspServices.Default provides system clock and default metrics`` () =
     let s = DbspServices.Default
-    s.Clock |> should not' (be null)
-    s.Metrics |> should not' (be null)
+    Assert.NotNull(s.Clock)
+    Assert.NotNull(s.Metrics)
 
 
 [<Fact>]

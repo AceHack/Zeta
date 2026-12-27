@@ -76,8 +76,8 @@ let ``training is deterministic and preserves the untrained model`` () =
         let stream = ResearchRandom.Stream 999UL
         SmallRnnTraining.train config (fun () -> Mess3.sample stream 9) ignore initial |> require
     let left, right = run (), run ()
-    Assert.Equal<float>(SmallRnn.parameters left.Model, SmallRnn.parameters right.Model)
-    Assert.Equal<float>(before, SmallRnn.parameters initial)
+    Assert.Equal<float array>(SmallRnn.parameters left.Model, SmallRnn.parameters right.Model)
+    Assert.Equal<float array>(before, SmallRnn.parameters initial)
     Assert.False(Array.forall2 (=) before (SmallRnn.parameters left.Model))
     Assert.Equal(2048L, left.TrainedTokens)
     let good = [| 0; 0; 0; 0; 0; 0 |]
@@ -98,7 +98,7 @@ let ``refused training does not mutate caller parameters`` () =
     Assert.Equal(2, calls)
     Assert.True((SmallRnnTraining.train config (fun () -> Ok [| 0; 1 |]) ignore initial).IsError)
     Assert.True((SmallRnnTraining.train { config with Steps = 10001 } (fun () -> failwith "must not request data") ignore initial).IsError)
-    Assert.Equal<float>(before, SmallRnn.parameters initial)
+    Assert.Equal<float array>(before, SmallRnn.parameters initial)
 
 [<Fact>]
 let ``affine probe generalizes heldout linear targets and rejects undefined R2`` () =

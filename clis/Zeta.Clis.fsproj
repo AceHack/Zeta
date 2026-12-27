@@ -15,7 +15,7 @@
        weight-free. A dependency here would be weight the surface has not earned. -->
 
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net11.0</TargetFramework>
     <RootNamespace>Zeta.Clis</RootNamespace>
     <AssemblyName>Zeta.Clis</AssemblyName>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>

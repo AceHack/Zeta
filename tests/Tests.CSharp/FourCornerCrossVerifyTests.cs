@@ -27,7 +27,7 @@ public sealed class FourCornerCrossVerifyTests
     {
         var path = Path.Join(RepoRoot(), "src", "Core.TypeScript", "four-corner", "golden-vectors.lines");
         Assert.True(File.Exists(path), $"golden not found: {path}");
-        return File.ReadAllLines(path).Where(l => !l.StartsWith('#') && l.Length > 0).ToList();
+        return File.ReadAllLines(path).Where(l => !l.StartsWith('#', StringComparison.Ordinal) && l.Length > 0).ToList();
     }
 
     private static IReadOnlyList<FourCornerOwnership> Vectors() =>

@@ -3,7 +3,7 @@
 # The build context is THIS directory only -- the repo root's Directory.Build.props
 # is deliberately not in scope, and full-ai-cluster/orleans-silo/Directory.Build.props
 # stops inheritance so the local build and the image build are the same build.
-FROM mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:4ea6fe75dd36706bb6d8c3c293d4c4315840f5d76ea28ac97def77e3ec487fa5 AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0-resolute@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831 AS build
 WORKDIR /src
 
 # Restore first so the layer caches on the project file alone.
@@ -17,7 +17,7 @@ RUN dotnet restore Zeta.Orleans.Silo.csproj --locked-mode
 COPY . .
 RUN dotnet publish Zeta.Orleans.Silo.csproj -c Release -o /app --no-restore
 
-FROM mcr.microsoft.com/dotnet/runtime:10.0-noble@sha256:399e54a8a7e35c3aba78398b2840455d45185cba20b831b8a2b46f849f4f5001 AS runtime
+FROM mcr.microsoft.com/dotnet/runtime:11.0-resolute@sha256:1799541dc189be2b0f17890bfa9900572769342657518de4d0fc2ceba36e76c1 AS runtime
 WORKDIR /app
 COPY --from=build /app .
 

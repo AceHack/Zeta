@@ -13,7 +13,7 @@ open Zeta.Core
 
 [<Fact>]
 let ``DbspTracing source is accessible`` () =
-    DbspTracing.Source |> should not' (be null)
+    Assert.NotNull(DbspTracing.Source)
     DbspTracing.Source.Name |> should equal "Zeta.Core"
 
 

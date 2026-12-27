@@ -1,5 +1,5 @@
-#r "../../../src/Core/bin/Debug/net10.0/Zeta.Core.dll"
-#r "../../../src/Bayesian/bin/Debug/net10.0/Zeta.Bayesian.dll"
+#r "../../../src/Core/bin/Debug/net11.0/Zeta.Core.dll"
+#r "../../../src/Bayesian/bin/Debug/net11.0/Zeta.Bayesian.dll"
 
 open System
 open System.Text.Json

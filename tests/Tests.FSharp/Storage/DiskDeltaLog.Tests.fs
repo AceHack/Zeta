@@ -195,7 +195,7 @@ let ``group-commit crash-mid-write through IFileSystem tears the tail and a fres
             let dlog2 = log2 :> IDeltaLog<int>
             Assert.Equal(1L, dlog2.HighWater)
             let! replayed = dlog2.ReplayAsync(0L, ct).AsTask().ConfigureAwait(false)
-            Assert.Equal<int64>([| 1L |], replayed |> Array.map (fun e -> e.Seq))
+            Assert.Equal<int64 array>([| 1L |], replayed |> Array.map (fun e -> e.Seq))
             let recovered =
                 FileSystem.Current.ReadAllBytes(Path.Combine(Path.GetFullPath dir, "delta-00000000000000000001.segment"))
             Assert.Equal(committedLen, recovered.Length)
@@ -528,7 +528,7 @@ let ``group-commit FileSystemBlockIo round-trip reopens the records`` () : Task 
             let dlog2 = log2 :> IDeltaLog<int>
             Assert.Equal(2L, dlog2.HighWater)
             let! replayed = dlog2.ReplayAsync(0L, ct).AsTask().ConfigureAwait(false)
-            Assert.Equal<int64>([| 1L; 2L |], replayed |> Array.map (fun e -> e.Seq))
+            Assert.Equal<int64 array>([| 1L; 2L |], replayed |> Array.map (fun e -> e.Seq))
             let segmentPath = Path.Combine(Path.GetFullPath dir, "delta-00000000000000000001.segment")
             let io = FileSystemBlockIo(FileSystem.Current, segmentPath, 4096)
             Assert.True((BlockSuper.tryReadGroup (io :> IBlockIo)).IsSome)
@@ -565,7 +565,7 @@ let ``group-commit FileSystemBlockIo crash-mid-write of the second append keeps 
             let dlog2 = log2 :> IDeltaLog<int>
             Assert.Equal(1L, dlog2.HighWater)
             let! replayed = dlog2.ReplayAsync(0L, ct).AsTask().ConfigureAwait(false)
-            Assert.Equal<int64>([| 1L |], replayed |> Array.map (fun e -> e.Seq))
+            Assert.Equal<int64 array>([| 1L |], replayed |> Array.map (fun e -> e.Seq))
         finally
             FileSystem.Reset()
     }
