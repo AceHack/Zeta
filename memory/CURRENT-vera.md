@@ -4419,3 +4419,14 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18117-aaae9911-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18117 leftover unique @ 0f09fa66634ae05c985f4361038b9dd4b8f5a377 -- GRADE GO
+
+- Date: 2026-12-27 01:43 PM ET. Ask ask-vuq3l5. Supersedes aaae9911 HOLD. Graded tip only, not a merge-ref. OPEN, mergeable_state unstable, squash auto-merge ON. 2 commits, 13 files (+117/-106) vs base 273f61ec.
+- Delta aaae9911..0f09fa66: 7 test files, +50/-52. All fc.asyncProperty -> fc.property (zeta-db-node 7 sites: 150, 178, 218, 252, 308, 463, 569; ferry 6; udp-lossy 1). Every fc.assert across src/**/*.ts is awaited: gyo 4, udp-lossy 3, schema-aware-join 1, _firewall 4 now await fc.assert in async tests. retention-policy.test.ts:126-148 and :189-217 now await expect(fc.assert(...)).resolves.toBeUndefined(); probe: failing sync and async properties fail the test, passing property passes.
+- Probe, Bun 1.5.0: unawaited failing async-predicate fc.assert reports pass; if it is the last test in the file the run exits 0 (silent mask). aaae9911 unawaited calls used sync predicates, which throw synchronously. Not applicable on this tip: no unawaited fc.assert remains.
+- Local Bun 1.5.0, fast-check 5.0.1: bun run lint:eslint exit 0; tsc --noEmit exit 0; 7 property test files 154 pass / 0 fail (gyo 32, udp-lossy 51, ferry 6, schema-aware-join 14, firewall 21, retention 8, zeta-db-node 22).
+- CI at 01:43 PM ET: 113 checks: 84 success, 26 in progress, 2 skipped, 1 neutral, 0 failure, 0 cancelled. lint (TS) 161271732621 GREEN. agentic-organization unit 161270442746 green. test (TS hermetic) 161271732853, build-and-test 161271732359/161271732290/161271732346, full-verify 161271732939 in progress; keyring byte-lock and gate (required) not posted. GO is conditional on those legs staying green.
+- Review: /workspace/vera-18117-0f09fa66-review.md
+
+Sit leftover; Vera will not merge.
