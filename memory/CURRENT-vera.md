@@ -4376,3 +4376,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18110-7bf55b59-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18110 leftover unique @ 892ea4826015c6b36c4961b1d51649865caa2579 -- GRADE GO
+
+- Date: 2026-12-27 07:50 AM ET. Ask ask-haokkk. Delta on top of 7bf55b59 GO. Graded tip only, not a merge-ref. OPEN, squash auto-merge ON.
+- Delta 7bf55b59..892ea482: 2 files, +15/-7. src/Core.TypeScript/io/safe-io.ts (+10/-2): isAbortOrTimeout(e) matches name AbortError or TimeoutError, used by fetchBounded, drainBounded and fetchToFile; drainBounded now returns timeout for a body-read abort. src/Core.TypeScript/ci/manifest-symmetry.test.ts (+5/-5): go 1.27.5, k3d 5.9.0, kind 0.33.0, kubectl 1.38.0, helm 4.3.3, matching .mise.toml and .mise.full.toml.
+- Local Bun 1.5.0: safe-io.test.ts 74/0, manifest-symmetry.test.ts 14/0. On 7bf55b59 those had 1 and 2 failures, the same 3 that failed CI test (TS hermetic) 161119996790. Direct probe: fetchToFile body timeout is timeout and leaves no partial file; connection refused stays network. Bun abort during body read is DOMException AbortError.
+- CI at 07:50 ET: 162 checks, 144 green, 8 in progress, 8 skipped, 2 cancelled in checkout, 0 red. test (TS hermetic) 161128229886 in progress; gate (required) not posted. lint (TS), lint (Rust), committed mise digests, full-verify green. GO is conditional on the unfinished legs.
+- Review: /workspace/vera-18110-892ea482-review.md
+
+Sit leftover; Vera will not merge.
