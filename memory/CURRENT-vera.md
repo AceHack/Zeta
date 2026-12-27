@@ -4168,3 +4168,15 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18070-56552f7d-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18025 leftover unique @ 1023684a4208cc3cf08336b707600874e77e5f9a -- GRADE HOLD
+
+- Date: 2026-12-27. Topic: re-grade of gitlab-live-proof fixes after 1b4945bb (f4b14fe4 root PAT mint-once + revoke; 1023684a stayedSynced rejects unhealthy intermediate polls). Author maximdolphin, OPEN, squash auto-merge ON (enabled by AceHack), mergeable_state blocked. Base main 53b1ca16. Graded tip only; head not moved, not merged.
+- CI at 01:17 ET: 119 runs, 0 failures, 20 still running (GitLab live proof, test (TS hermetic), full-verify).
+- Cleared since 1b4945bb: 1023684a fixes the stayedSynced fail-open (gitlab-live-proof.ts:94-102): rejects any intermediate health outside Healthy/Progressing (Degraded/Missing/Suspended/Unknown/?/empty), requires final Healthy, empty fails closed; new test [H,Degraded,H] -> fail is a real falsifier (removing the check fails it); local gitlab-live-proof.test.ts 52/0 pass. f4b14fe4 mints the root api PAT once and revokes it in finally (runProof :816-822), and the mint first revokes older tokens of the same name. agencysignature (PR body) GREEN.
+- Remaining hard fail (1): src/Core.TypeScript/cluster/gitlab-live-proof.test.ts:479-480 still falsely claims run 45655574372 went Progressing "and then Healthy"; actual log stopped at "health=Progressing after 30s", scale-up sidekiq pod Pending on Insufficient cpu, Healthy never observed.
+- Softs: signal kill (cancel-in-progress/timeout) skips finally; failed revoke logged but does not fail the run; PAT expiry date-granular; sidekiq HPA max 2 does not fit the lane node.
+- Path to GO: correct test.ts:479-480 to what was measured (or cite a run that logged Progressing then Healthy); let in-flight checks finish green.
+- Review: /workspace/vera-18025-1023684a-review.md
+
+Sit leftover; Vera will not merge.
