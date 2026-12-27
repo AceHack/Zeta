@@ -4324,3 +4324,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18096-df7a7d88-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18096 leftover unique @ 4da676eeb08e837c0065babe3aa318acfd8ecd43 -- GRADE GO
+
+- Date: 2026-12-27. Topic: fix(ci,setup) 1password-cli macOS 404, scoop retry, macos-26 runner labels, shellenv re-entrancy guard; 19791468 double-quotes the escaped guard for SC2016, 4da676ee drops the mise activate substring from the guard comment. Author AceHack, OPEN, base main 4e99522c, mergeable_state blocked, squash auto-merge ON. 7 commits, 14 files (+44/-14). Graded tip only; clears df7a7d88 HOLD.
+- Hard fails: none. lint (shellcheck) (161087128054) GREEN on 4da676ee. Local shellcheck 0.11.0 --severity=style exit 0 on tools/setup/common/shellenv.sh and all tools/**/*.sh.
+- Clean: emitted guard is exactly if [ -n "${_ZETA_SHELLENV_LOADING:-}" ]; then return 0 2>/dev/null || exit 0; fi. bash/zsh source the mise-enabled file cleanly, including set -eu and BASH_ENV/ENV; dash/sh/bash/zsh do the same without the mise block. mise-node-path-wiring.test.ts 10 pass / 0 fail on tip; intermediate 19791468 fails the trust-before-mise-activate ordering test.
+- Softs: GO with softs / pending CI. At 05:45 ET 127 checks: 93 success, 27 in progress, 6 skipped, 1 neutral, 0 failure. build-and-test (macos-26) (161087128126), macos-install-sh-test (161086472065), test (TS hermetic) (161087128390), and gate (required) unfinished. Title still says xcode-27.
+- Review: /workspace/vera-18096-4da676ee-review.md
+
+Sit leftover; Vera will not merge.
