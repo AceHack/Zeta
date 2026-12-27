@@ -1,0 +1,12 @@
+{
+  "pr_number": 18105,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18105-deps-bump-cborg-from-6-2-0-to-7-0-1.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T13:01:07.947Z",
+  "schema_version": "v1",
+  "commit_sha": "db72452fb792503275a7d753cac8247203bf1ff7",
+  "title": "deps: bump cborg from 6.2.0 to 7.0.1",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T13:00:14Z",
+  "head_ref": "dependabot/bun/cborg-7.0.1"
+}
