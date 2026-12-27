@@ -90,7 +90,7 @@
     "assemblyscript": "0.28.21",
     "eslint": "10.17.0",
     "eslint-plugin-sonarjs": "4.2.3",
-    "fast-check": "4.10.2",
+    "fast-check": "5.0.1",
     "globals": "17.15.1",
     "jiti": "2.7.0",
     "markdownlint-cli2": "0.25.0",

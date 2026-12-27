@@ -16,7 +16,7 @@
  */
 
 import { describe, expect, test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   createInMemoryZetaDbImagePort,
   encodeZetaDbImage,
@@ -147,7 +147,7 @@ describe("CP-1 · save is durable and byte-exact", () => {
   for (const entry of ROSTER) {
     test(entry.name, async () => {
       await fc.assert(
-        fc.asyncProperty(
+        fc.property(
           fc.integer({ min: 1, max: 6 }),
           fc.string({ minLength: 0, maxLength: 40 }),
           async (n, seed) => {
@@ -175,7 +175,7 @@ describe("CP-2 · identical re-save is idempotent (§12)", () => {
   for (const entry of ROSTER) {
     test(entry.name, async () => {
       await fc.assert(
-        fc.asyncProperty(fc.integer({ min: 1, max: 5 }), fc.string({ maxLength: 30 }), async (n, seed) => {
+        fc.property(fc.integer({ min: 1, max: 5 }), fc.string({ maxLength: 30 }), async (n, seed) => {
           const port = entry.create();
           await seedTo(port, n - 1);
           const candidate = record(n, seed);
@@ -215,7 +215,7 @@ describe("CP-3a · obligations every revision discipline owes (no per-port exemp
   for (const entry of ROSTER) {
     test(entry.name, async () => {
       await fc.assert(
-        fc.asyncProperty(fc.integer({ min: 1, max: 4 }), fc.string({ maxLength: 24 }), async (stored, seed) => {
+        fc.property(fc.integer({ min: 1, max: 4 }), fc.string({ maxLength: 24 }), async (stored, seed) => {
           const port = entry.create();
           await seedTo(port, stored);
           const before = await loadedRecord(port);
@@ -249,7 +249,7 @@ describe("CP-3b · a port executes its revision policy", () => {
   for (const entry of ROSTER) {
     test(`${entry.name} — executes "${entry.create().revisionPolicy.id}"`, async () => {
       await fc.assert(
-        fc.asyncProperty(
+        fc.property(
           fc.integer({ min: 1, max: 4 }),
           fc.integer({ min: 2, max: 9 }),
           fc.string({ maxLength: 24 }),
@@ -305,7 +305,7 @@ describe("CP-4 · a refused save leaves the durable image byte-identical", () =>
   for (const entry of ROSTER) {
     test(entry.name, async () => {
       await fc.assert(
-        fc.asyncProperty(
+        fc.property(
           fc.integer({ min: 1, max: 4 }),
           fc.integer({ min: 0, max: 9 }),
           fc.string({ maxLength: 24 }),
@@ -460,7 +460,7 @@ describe("PERM-A · one tick is a pure function of its delta SET (falsifier for 
     // orders and would never expose the defect. Discovered by reverting `rowPairKey` and
     // watching a 2-delta generator stay green.
     await fc.assert(
-      fc.asyncProperty(PERM_A_PARTS, PERM_A_MAX_ENTRIES, PERM_A_MAX_BYTES, async (parts, maxEntries, maxBytes) => {
+      fc.property(PERM_A_PARTS, PERM_A_MAX_ENTRIES, PERM_A_MAX_BYTES, async (parts, maxEntries, maxBytes) => {
         const c = await classifyPermACase(parts, maxEntries, maxBytes);
         if (c.kind === "binding") {
           bindingCases += 1;
@@ -484,7 +484,7 @@ describe("PERM-A generator coverage (seeded — a fact about the generator, not 
     const SEED = 20260828;
     const NUM_RUNS = 120;
     const counts = { binding: 0, slack: 0 };
-    const samples = fc.sample(fc.tuple(PERM_A_PARTS, PERM_A_MAX_ENTRIES, PERM_A_MAX_BYTES), {
+    const samples = await fc.sample(fc.tuple(PERM_A_PARTS, PERM_A_MAX_ENTRIES, PERM_A_MAX_BYTES), {
       numRuns: NUM_RUNS,
       seed: SEED,
     });
@@ -566,7 +566,7 @@ describe("PERM-B · batch order does not change the durable image (falsifier for
     let multiPayloadCases = 0;
 
     await fc.assert(
-      fc.asyncProperty(PERM_B_SHAPE, PERM_B_MAX_ENTRIES, PERM_B_MAX_BYTES, async (shape, maxEntries, maxBytes) => {
+      fc.property(PERM_B_SHAPE, PERM_B_MAX_ENTRIES, PERM_B_MAX_BYTES, async (shape, maxEntries, maxBytes) => {
         const c = await classifyPermBCase(shape, maxEntries, maxBytes);
         if (c.kind === "multi-payload") {
           multiPayloadCases += 1;
@@ -630,7 +630,7 @@ describe("PERM-B generator coverage (seeded — a fact about the generator, not 
     const SEED = 20260828;
     const NUM_RUNS = 200;
     const counts = { "multi-payload": 0, binding: 0, slack: 0 };
-    const samples = fc.sample(fc.tuple(PERM_B_SHAPE, PERM_B_MAX_ENTRIES, PERM_B_MAX_BYTES), {
+    const samples = await fc.sample(fc.tuple(PERM_B_SHAPE, PERM_B_MAX_ENTRIES, PERM_B_MAX_BYTES), {
       numRuns: NUM_RUNS,
       seed: SEED,
     });

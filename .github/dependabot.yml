@@ -192,6 +192,13 @@ updates:
       - dependency-name: "typescript"
         update-types:
           - "version-update:semver-major"
+      # micro-key-producer 0.11.0 changes Curve25519 PGP encryption subkey bytes
+      # in tools/setup/persona-keys/gen.test.ts (keyring byte-lock golden vector;
+      # btc/eth/nostr/ssh and PGP primary signing key are unchanged). Hold at 0.10.2
+      # until a deliberate keyring-version migration updates the treaty golden vectors.
+      - dependency-name: "micro-key-producer"
+        versions:
+          - ">= 0.11.0"
 
   # npm — the package.json directories whose lockfile is npm's or pnpm's, plus
   # the ones that carry no lockfile at all (the `npm` ecosystem reads a bare
@@ -226,6 +233,14 @@ updates:
         update-types:
           - "patch"
           - "minor"
+    ignore:
+      # micro-key-producer 0.11.0 changes Curve25519 PGP encryption subkey bytes
+      # in tools/setup/persona-keys/gen.test.ts (keyring byte-lock golden vector;
+      # btc/eth/nostr/ssh and PGP primary signing key are unchanged). Hold at 0.10.2
+      # until a deliberate keyring-version migration updates the treaty golden vectors.
+      - dependency-name: "micro-key-producer"
+        versions:
+          - ">= 0.11.0"
 
   # cargo — 36 independent crates under src/Core.Rust.*, each with its own
   # Cargo.toml and Cargo.lock. One glob rather than 36 blocks.

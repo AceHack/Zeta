@@ -19,7 +19,7 @@
 // ASCII only (BP-09).
 
 import { describe, expect, test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   peerFirewallCheck,
   DEFAULT_SUBSTANTIVE_TRIGGERS,
@@ -127,8 +127,8 @@ describe("peerFirewallCheck -- trigger list is parameterized", () => {
 // ─── Properties (fast-check, BP-16 cross-check) ─────────────────────────────
 
 describe("peerFirewallCheck -- properties", () => {
-  test("P-total: returns null or a MISSING_PAYLOAD string for ANY input (never throws)", () => {
-    fc.assert(
+  test("P-total: returns null or a MISSING_PAYLOAD string for ANY input (never throws)", async () => {
+    await fc.assert(
       fc.property(fc.string(), (s) => {
         const r = peerFirewallCheck(s);
         return r === null || r.startsWith("MISSING_PAYLOAD:");
@@ -136,16 +136,16 @@ describe("peerFirewallCheck -- properties", () => {
     );
   });
 
-  test("P-deterministic: pure -- same input yields identical output", () => {
-    fc.assert(
+  test("P-deterministic: pure -- same input yields identical output", async () => {
+    await fc.assert(
       fc.property(fc.string(), (s) => {
         return peerFirewallCheck(s) === peerFirewallCheck(s);
       }),
     );
   });
 
-  test("P-long-accept: any prompt of length >= 400 is accepted (unconditional law)", () => {
-    fc.assert(
+  test("P-long-accept: any prompt of length >= 400 is accepted (unconditional law)", async () => {
+    await fc.assert(
       // heartbeat/signoff branch only runs for len < 100, so >= 400 always
       // reaches the `if (len >= 400) return null` gate.
       fc.property(fc.string({ minLength: 400, maxLength: 2000 }), (s) => {
@@ -154,8 +154,8 @@ describe("peerFirewallCheck -- properties", () => {
     );
   });
 
-  test("P-question-accept: a prompt containing '?' and len >= 100 is accepted", () => {
-    fc.assert(
+  test("P-question-accept: a prompt containing '?' and len >= 100 is accepted", async () => {
+    await fc.assert(
       fc.property(fc.string({ minLength: 99, maxLength: 300 }), (s) => {
         // len >= 100 so the heartbeat branch is skipped; '?' is step 2.
         const withQ = s + "?";

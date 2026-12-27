@@ -21,7 +21,7 @@
  */
 
 import { describe, test, expect } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   canonicalizeCover,
   gyoReduce,
@@ -295,8 +295,8 @@ const arbCover = fc
   .map((edges) => edges.map((attributes, i) => ({ name: `e${i}`, attributes })) as Cover);
 
 describe("GYO - properties", () => {
-  test("CONFLUENCE: the verdict is invariant under the order the elements are given in", () => {
-    fc.assert(
+  test("CONFLUENCE: the verdict is invariant under the order the elements are given in", async () => {
+    await fc.assert(
       fc.property(arbCover, fc.array(fc.integer(), { minLength: 5, maxLength: 5 }), (cover, keys) => {
         const permuted = cover
           .map((e, i) => ({ e, k: keys[i % keys.length]! }))
@@ -308,8 +308,8 @@ describe("GYO - properties", () => {
     );
   });
 
-  test("the verdict is invariant under bijective renaming of attributes", () => {
-    fc.assert(
+  test("the verdict is invariant under bijective renaming of attributes", async () => {
+    await fc.assert(
       fc.property(arbCover, (cover) => {
         const rename = new Map(attributeAlphabet.map((a, i) => [a, `z${attributeAlphabet.length - i}`]));
         const renamed: Cover = cover.map((e) => ({
@@ -322,11 +322,11 @@ describe("GYO - properties", () => {
     );
   });
 
-  test("adding the union of all attributes as one element always makes a cover acyclic", () => {
+  test("adding the union of all attributes as one element always makes a cover acyclic", async () => {
     // Every element is then contained in that one, so GYO clears it. This is the general form of
     // the CYCLE_PLUS_FULL_EDGE case - and the reason "just materialise the universal relation"
     // is a real, and expensive, escape hatch.
-    fc.assert(
+    await fc.assert(
       fc.property(arbCover, (cover) => {
         const all = [...new Set(cover.flatMap((e) => e.attributes))];
         const withUniversal: Cover = [...cover, { name: "universal", attributes: all }];
@@ -336,8 +336,8 @@ describe("GYO - properties", () => {
     );
   });
 
-  test("whenever GYO says acyclic, the join tree it emits validates", () => {
-    fc.assert(
+  test("whenever GYO says acyclic, the join tree it emits validates", async () => {
+    await fc.assert(
       fc.property(arbCover, (cover) => {
         const v = gyoReduce(cover);
         if (v.acyclic) expect(validateJoinTree(cover, v.joinTree)).toEqual([]);

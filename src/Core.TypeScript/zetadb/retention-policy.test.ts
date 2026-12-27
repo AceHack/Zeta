@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 
 import {
   canonicalCheckpointByteRetentionPolicy,
@@ -120,11 +120,10 @@ describe("ZetaDB retention policy port", () => {
     expect(noForgetReverse?.retained).toEqual(["e1", "e3", "e4"]);
   });
 
-  test("canonical retained IDs are invariant under candidate permutation", () => {
-    // `fc.assert` IS the assertion: it throws with a shrunk counterexample when the
-    // property fails over 300 runs. Wrapped in `expect` only because
-    // eslint-plugin-sonarjs 4.2.1 no longer recognises it and S2699 takes no options.
-    expect(() => {
+  test("canonical retained IDs are invariant under candidate permutation", async () => {
+    // `fc.assert` returns a Promise in fast-check 5 and rejects with a shrunk
+    // counterexample when the property fails over 300 runs.
+    await expect(
       fc.assert(
         fc.property(
           fc.uniqueArray(fc.string({ minLength: 1, maxLength: 12 }), { minLength: 1, maxLength: 24 }),
@@ -145,8 +144,8 @@ describe("ZetaDB retention policy port", () => {
           },
         ),
         { numRuns: 300 },
-      );
-    }).not.toThrow();
+      ),
+    ).resolves.toBeUndefined();
   });
 
   test("canonical byte retention skips oversized IDs using the kernel measurement capability", () => {
@@ -184,11 +183,10 @@ describe("ZetaDB retention policy port", () => {
     });
   });
 
-  test("canonical byte retention is invariant under candidate permutation", () => {
-    // `fc.assert` IS the assertion: it throws with a shrunk counterexample when the
-    // property fails over 300 runs. Wrapped in `expect` only because
-    // eslint-plugin-sonarjs 4.2.1 no longer recognises it and S2699 takes no options.
-    expect(() => {
+  test("canonical byte retention is invariant under candidate permutation", async () => {
+    // `fc.assert` returns a Promise in fast-check 5 and rejects with a shrunk
+    // counterexample when the property fails over 300 runs.
+    await expect(
       fc.assert(
         fc.property(
           fc.uniqueArray(fc.string({ minLength: 1, maxLength: 12 }), { minLength: 1, maxLength: 24 }),
@@ -215,8 +213,8 @@ describe("ZetaDB retention policy port", () => {
           },
         ),
         { numRuns: 300 },
-      );
-    }).not.toThrow();
+      ),
+    ).resolves.toBeUndefined();
   });
 
   test("returns typed feedback for invalid proposals and hostile policies", () => {

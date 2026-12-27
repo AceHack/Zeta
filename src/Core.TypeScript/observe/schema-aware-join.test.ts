@@ -14,7 +14,7 @@
 // ASCII only (BP-09).
 
 import { describe, expect, test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   schemaZSet,
   applyDelta,
@@ -228,8 +228,8 @@ const disjointScenarioArb = fc
   );
 
 describe("braided-free-monoid -- disjoint schema deltas commute (up to Z-set equality)", () => {
-  test("property: applyDelta(applyDelta(s,d1),d2) =Z= applyDelta(applyDelta(s,d2),d1)", () => {
-    fc.assert(
+  test("property: applyDelta(applyDelta(s,d1),d2) =Z= applyDelta(applyDelta(s,d2),d1)", async () => {
+    await fc.assert(
       fc.property(disjointScenarioArb, ({ base, d1, d2 }) => {
         const s = schemaZSet(base);
         const left = applyDelta(applyDelta(s, d1), d2);

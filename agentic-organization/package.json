@@ -12,8 +12,8 @@
     "agentic-org-observe": "./apps/agent-cli/src/main.ts"
   },
   "dependencies": {
-    "@nats-io/jetstream": "^3.4.0",
-    "@nats-io/transport-node": "^3.4.0",
+    "@nats-io/jetstream": "^3.5.0",
+    "@nats-io/transport-node": "^3.5.0",
     "pg": "^8.23.1"
   },
   "engines": {

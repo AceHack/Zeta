@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from "bun:test";
 import { yieldTurns } from "../testing/deterministic-async";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import {
   MAX_NACK_GAP,
   RECV_BLOCK_WINDOW,
@@ -591,7 +591,7 @@ describe("udp-lossy-transport", () => {
     // Seeded so a failure replays exactly (DST, manifesto §7).
     let sawANack = false;
     await fc.assert(
-      fc.asyncProperty(
+      fc.property(
         fc.integer({ min: 0, max: 0xffffffff }),
         fc.integer({ min: 0, max: 0xffffffff }),
         fc.integer({ min: 0, max: 0xff }),
@@ -762,12 +762,12 @@ describe("udp-lossy-transport", () => {
     ]);
   });
 
-  it("ULT-23 (property): any 3 losses, in any arrival order, still deliver the exact data", () => {
+  it("ULT-23 (property): any 3 losses, in any arrival order, still deliver the exact data", async () => {
     // Through the RECEIVER STATE MACHINE, not the decoder alone — the defect lived at the seam
     // (`addToBlock` only attempted recovery at 7-of-8, so a decodable block was thrown away).
     // Arrival order is shuffled because a decoder that quietly depended on it would be a
     // `local-time-never-enters-the-shared-fold` violation. Seeded, so a failure replays (§7).
-    fc.assert(
+    await fc.assert(
       fc.property(
         fc.uint8Array({ minLength: 32, maxLength: 32 }),
         fc.shuffledSubarray([0, 1, 2, 3, 4, 5, 6, 7], { minLength: 3, maxLength: 3 }),
@@ -1479,13 +1479,13 @@ describe("udp-lossy-transport: bounded receiver block memory", () => {
     };
   }
 
-  it("ULT-32 (property): no stream of peer-chosen seq takes retention past the window", () => {
+  it("ULT-32 (property): no stream of peer-chosen seq takes retention past the window", async () => {
     // Stated over the whole u32 domain rather than at one value, because the defect was "any
     // sufficiently long stream of distinct keys", not one key. Seeded, so a failure replays (§7).
     // Address is derived from seq (ULT-36), so the generator is seqs, aligned to position 0
     // of each derived block — otherwise consecutive seqs complete blocks and the window
     // empties, which is a different measurement (and is what #10778 left these tests doing).
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(fc.integer({ min: 0, max: 0xffffffff }), { minLength: 64, maxLength: 256 }), (seqs) => {
         const r = makeReceiver();
         seqs.forEach((seq) => r.raw(seq - (seq % 8), 0, 0, new Uint8Array([7, 7, 7, 7])));
@@ -1743,11 +1743,11 @@ describe("udp-lossy-transport: the delivered-once guard outlives the block", () 
     expect(r.delivered.slice(4).map((p) => Array.from(p))).toEqual(r.expectedPayloads(1).map((p) => Array.from(p)));
   });
 
-  it("ULT-39 (property): no stream of peer-chosen deliveries takes the guard past its cap", () => {
+  it("ULT-39 (property): no stream of peer-chosen deliveries takes the guard past its cap", async () => {
     // Over the whole u32 domain, seeded (§7). The guard is keyed on a peer-controlled field, so
     // "bounded" has to be a property over that domain and not a check at one value — the same
     // shape as ULT-32 for the block window, for the same reason.
-    fc.assert(
+    await fc.assert(
       fc.property(fc.array(fc.integer({ min: 0, max: 0x0fffffff }), { minLength: 40, maxLength: 120 }), (blockSeqs) => {
         const r = makeReceiver();
         for (const b of blockSeqs) r.emit({ blockSeq: b });
