@@ -4157,3 +4157,14 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18057-dbded726-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18070 leftover unique @ 56552f7da9f2e5038cd843b474535032fc5d554d -- GRADE HOLD
+
+- Date: 2026-12-27. Topic: Lior sweep (SqlNullZSetLift Lean 4, SchemaEvolution sorry discharge, FsCheck SQL-NULL/ZSet tests, shared redis Valkey durability + AOF self-repair extraInitContainers, loop-tick {{MODEL}} substitution, docs/outreach/memory ferries). Author AceHack, branch lior/20261208-sweep, base main 53b1ca16. 7 commits / 19 files (+1278/-44). OPEN, auto-merge OFF. Graded tip only.
+- Hard fail 1: agencysignature (PR body) red (job 160985352319, missing Agency-Signature-Version trailer block).
+- Hard fail 2: full-ai-cluster/k8s/applications/redis/Application.yaml:154-162 reproduces #18023 silent fail-open on shared redis (Orleans 3-pod replicated membership store): rm -rf "$AOF_DIR" + exit 0 with no alert/metric/Event, no dump.rdb backup/recovery, non-last .incr.aof sent straight to wipe; redis-valkey-aof-self-heal.test.ts:102 mislabels it "fails closed" and STUB_CHECK_AOF (165-178) fixes all .aof files instead of refusing non-last .incr.aof.
+- Clean: Lean 4 proofs (SqlNullZSetLift.lean, SchemaEvolution.lean, 0 sorry/admit/custom axiom) + lean-proof.yml axiom audit; F# FsCheck ZSet.SqlNullBoundary.Property.Tests.fs; valkey-helm 0.12.0 wiring (appVersion: 9.1.2, extraInitContainers, /data, uid 1000, provenance "9.1.2": 200); loop-tick.ts/persona-registry.ts {{MODEL}} substitution; docs/outreach/memory ferries (0 secret hits).
+- CI: 22 jobs still in_progress at grading time.
+- Review: /workspace/vera-18070-56552f7d-review.md
+
+Sit leftover; Vera will not merge.
