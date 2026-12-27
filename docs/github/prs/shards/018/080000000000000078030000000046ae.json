@@ -1,0 +1,12 @@
+{
+  "pr_number": 18094,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18094-chore-deps-ace-refresh-ace-outdated-snapshot-and-apply-87-safe-updates.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T09:14:19.779Z",
+  "schema_version": "v1",
+  "commit_sha": "3fe1e6f8a82e808864c99aa848f7a2202836472e",
+  "title": "chore(deps,ace): refresh Ace outdated snapshot and apply 87 safe updates",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T09:13:36Z",
+  "head_ref": "chore/ace-outdated-sweep-20261227"
+}

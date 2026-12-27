@@ -1,0 +1,12 @@
+{
+  "pr_number": 18087,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18087-deps-bump-the-bun-minor-patch-group-across-2-directories-with-30-updates.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T08:37:25.709Z",
+  "schema_version": "v1",
+  "commit_sha": "dd58407e77ef38f33721eeed2544a2e1773a5681",
+  "title": "deps: bump the bun-minor-patch group across 2 directories with 30 updates",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T08:36:42Z",
+  "head_ref": "dependabot/bun/bun-minor-patch-186b448b39"
+}
