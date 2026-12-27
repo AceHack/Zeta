@@ -222,8 +222,9 @@ type FsPicklerSerializer<'K when 'K : comparison>() =
 [<Sealed>]
 type MessagePackSerializer<'K when 'K : comparison>() =
     static let options =
-        MessagePack.MessagePackSerializerOptions.Standard
-            .WithResolver(MessagePack.Resolvers.ContractlessStandardResolver.Instance)
+        MessagePack.MessagePackSerializerOptions(
+            MessagePack.MessagePackFormatterFactory.Default.WithContractless()
+        )
 
     interface ISerializer<'K> with
         member _.Name = "msgpack"
