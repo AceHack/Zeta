@@ -702,6 +702,7 @@ const MISE_GITHUB_REPOS: Readonly<Record<string, string>> = {
   "golangci-lint": "golangci/golangci-lint",
   actionlint: "rhysd/actionlint",
   shellcheck: "koalaman/shellcheck",
+  powershell: "PowerShell/PowerShell",
   k3d: "k3d-io/k3d",
   kind: "kubernetes-sigs/kind",
   helm: "helm/helm",

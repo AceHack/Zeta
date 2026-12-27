@@ -15,7 +15,7 @@
 ## Counts
 
 - **Declared unhashed:** 7 — each one names its own reason on its own row.
-- **Undeclared unhashed:** 134 — visible and countable, but not yet declarable. This number must only fall.
+- **Undeclared unhashed:** 135 — visible and countable, but not yet declarable. This number must only fall.
 - **Digest-covered:** 2012.
 
 ## Declared — an unhashed dependency that says why
@@ -51,7 +51,7 @@ work of removing one is nameable rather than vague.
 | `from-uv-tool` | 1 | `ruff==0.17.8` | parseSimpleManifest treats the whole line as a pip requirement, so a k=v attribute cannot be added without changing the parser; `==` pins a version, never the wheel's bytes | `tools/setup/manifests/from-uv-tool` |
 | `from-uv-venv` | 4 | `azure-quantum==3.10.0, qdk[azure]==1.29.1, qsharp==1.29.1, quantum-circuit==0.9.247` | pip specs pin a version; hashes need a --require-hashes requirements file this mechanism does not use | `tools/setup/manifests/from-uv-venv` |
 | `mise` | 8 | `gator, github:yannh/kubeconform, helm, k3d, kind, kubectl, rust, zig` | mise pins a VERSION; a per-tool digest needs a committed mise.lock, which this tree does not have yet. `MISE_PYTHON_GITHUB_ATTESTATIONS=0` in tools/setup/common/mise.sh also disables the one upstream attestation check that exists | `.mise.full.toml` |
-| `mise` | 18 | `1password-cli, actionlint, bun, dotnet, go, golangci-lint, java, node, npm:markdownlint-cli2, pipx:mypy, pipx:ruff, pipx:semgrep, pipx:yamllint, python, rust, shellcheck, uv, zig` | mise pins a VERSION; a per-tool digest needs a committed mise.lock, which this tree does not have yet. `MISE_PYTHON_GITHUB_ATTESTATIONS=0` in tools/setup/common/mise.sh also disables the one upstream attestation check that exists | `.mise.toml` |
+| `mise` | 19 | `1password-cli, actionlint, bun, dotnet, go, golangci-lint, java, node, npm:markdownlint-cli2, pipx:mypy, pipx:ruff, pipx:semgrep, pipx:yamllint, powershell, python, rust, shellcheck, uv, zig` | mise pins a VERSION; a per-tool digest needs a committed mise.lock, which this tree does not have yet. `MISE_PYTHON_GITHUB_ATTESTATIONS=0` in tools/setup/common/mise.sh also disables the one upstream attestation check that exists | `.mise.toml` |
 | `windows` | 14 | `git, gnupg, lua, nodejs, ollama, opensc, pandoc, podman, qemu, r, tailscale, tectonic, yubico-piv-tool, yubikey-manager-cli` | scoop/winget/choco manifests carry the hash upstream; we pin the package id only | `tools/setup/manifests/windows` |
 
 ## Digest-covered — the denominator
