@@ -1,0 +1,12 @@
+{
+  "pr_number": 18104,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18104-deps-bump-the-cargo-minor-patch-group-across-13-directories-with-2-updates.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T12:04:05.938Z",
+  "schema_version": "v1",
+  "commit_sha": "fcfc597e3be9f7cfb6f9649452a05049ae735259",
+  "title": "deps: bump the cargo-minor-patch group across 13 directories with 2 updates",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T12:03:32Z",
+  "head_ref": "dependabot/cargo/src/Core.Rust.Bonsai/cargo-minor-patch-f45faa5978"
+}
