@@ -1,0 +1,12 @@
+{
+  "pr_number": 18068,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18068-deps-bump-microsoft-extensions-dependencyinjection-abstractions-from-10-0-14-to-.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T06:45:20.758Z",
+  "schema_version": "v1",
+  "commit_sha": "34c50d671ec8379a4f2201176abc93f0967f7d06",
+  "title": "deps: Bump Microsoft.Extensions.DependencyInjection.Abstractions from 10.0.14 to 11.0.1",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T06:44:45Z",
+  "head_ref": "dependabot/nuget/Microsoft.Extensions.DependencyInjection.Abstractions-11.0.1"
+}

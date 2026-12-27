@@ -1,0 +1,12 @@
+{
+  "pr_number": 18067,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18067-deps-bump-messagepack-from-3-1-12-to-4-1-2.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T06:56:09.940Z",
+  "schema_version": "v1",
+  "commit_sha": "a9bbb63c0e9b20c2bdc6cdd60029459e9eb3c423",
+  "title": "deps: Bump MessagePack from 3.1.12 to 4.1.2",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T06:55:25Z",
+  "head_ref": "dependabot/nuget/MessagePack-4.1.2"
+}
