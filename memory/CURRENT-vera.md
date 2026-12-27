@@ -4314,3 +4314,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18097-74111269-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18096 leftover unique @ df7a7d88de3ef57d0491234d1987320054c9b85c -- GRADE HOLD
+
+- Date: 2026-12-27. Topic: fix(ci,setup) 1password-cli macOS 404, scoop retry, runner labels kept on macos-26 after xcode-27 revert, plus df7a7d88 shellenv BASH_ENV/ENV re-entrancy guard. Author AceHack, OPEN, base main 4e99522c, mergeable_state blocked, squash auto-merge ON. 5 commits, 14 files (+45/-14). Graded tip only; supersedes 6ca3de31 and 1d70c82a.
+- Hard fails: lint (shellcheck) (161084204165) failed on df7a7d88. Only finding: tools/setup/common/shellenv.sh:29 SC2016 on the intentional single-quoted _ZETA_SHELLENV_LOADING guard. Local shellcheck 0.11.0 exit 1 on tip, exit 0 on base.
+- Clean: guard is POSIX-safe on bash/dash/sh/zsh including set -eu; flag is unset after a normal source; child bash/sh see the flag only while loading. c746ebde mise test accepts inline-table pin. No xcode-27 runner label remains; macos-install-sh-test runs-on macos-26. build-and-test (macos-26) (161084204102) passed the post-install Guard step in 1s, still in Build.
+- Softs: at 05:38 ET 122 checks: 93 success, 24 in progress, 3 skipped, 1 neutral, 1 failure. macos-install-sh-test (161084037858), test (TS hermetic) (161084204662), and gate (required) unfinished. Title still says xcode-27. Early return before unset would leak the flag; emitted file does not.
+- Review: /workspace/vera-18096-df7a7d88-review.md
+
+Sit leftover; Vera will not merge.
