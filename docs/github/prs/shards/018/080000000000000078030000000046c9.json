@@ -1,0 +1,12 @@
+{
+  "pr_number": 18121,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18121-fix-setup-guard-mise-activate-zsh-against-ksharrays-in-shellenv-sh.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T19:52:52.001Z",
+  "schema_version": "v1",
+  "commit_sha": "9f536d319e89c792470c880a8f2d2dd5efc37a01",
+  "title": "fix(setup): guard mise activate zsh against ksharrays in shellenv.sh",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T19:52:07Z",
+  "head_ref": "fix/shellenv-zsh-ksharrays"
+}
