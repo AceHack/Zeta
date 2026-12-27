@@ -4235,3 +4235,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18081-71cccebe-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #17992 leftover unique @ f956e373c7376d2beb44edcc9f779649800f81a4 -- GRADE GO
+
+- Date: 2026-12-27. Topic: Dependabot prettier-plugin-toml 3.0.2 -> 4.1.0, plus AceHack/Lior merge commit f956e373 (merge main #18077 and regenerate bun.lock and package-lock.json). Author dependabot[bot] + AceHack/Lior, OPEN, base main 14ed583d, squash auto-merge ON (enabled by AceHack). 5 commits, 3 files (+536/-30: package.json, bun.lock, package-lock.json). Graded tip only.
+- Hard fails: none.
+- Clean: prettier-plugin-toml@4.1.0 (tombit@0.1.7 native binding, Node >=20) produces byte-identical formatted output to 3.0.2 across all 49 tracked *.toml files. Both lockfiles synced on prettier-plugin-toml@4.1.0 with no downgrades; smol-toml 1.9.1 override intact. Churn ceilings OK (bun.lock 40/50, package-lock.json 9/12). agencysignature (PR body) and agencysignature (human-review evidence) GREEN; lint (structural hygiene) (161020452498) GREEN; lint (TS) (161020452565) GREEN.
+- Softs: build-and-test (macos-26) job 161020452155 red on pre-existing base 14ed583d mise 1password-cli windows-arm64 404 (job 161018188243; blocks gate (required) repo-wide until macOS mise fix lands on main). 6 jobs still running at review time. Pre-existing format drift on 4 TOML files, and format:check does not pass --plugin prettier-plugin-toml.
+- Review: /workspace/vera-17992-f956e373-review.md
+
+Sit leftover; Vera will not merge.
