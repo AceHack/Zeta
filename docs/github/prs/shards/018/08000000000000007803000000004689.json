@@ -1,0 +1,16 @@
+{
+  "pr_number": 18057,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18057-fix-storage-expire-loki-mimir-data-document-the-blob-store-full-diskpressure-cha.md",
+  "source_ids": [
+    "comment:PRRC_kwDOSF9kNM8AAAABKXCTMA",
+    "comment:PRRC_kwDOSF9kNM8AAAABLeWnPg",
+    "thread:PRRT_kwDOSF9kNM7Gkyv0"
+  ],
+  "fetched_at": "2026-12-27T07:11:59.871Z",
+  "schema_version": "v1",
+  "commit_sha": "4531cf49015000cca2b128f1cbfb214a36841ba3",
+  "title": "fix(storage): expire Loki/Mimir data; document the blob-store-full -> DiskPressure chain and upgraded-node relocation",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T07:11:15Z",
+  "head_ref": "fix/blob-store-retention-and-local-path-relocation"
+}
