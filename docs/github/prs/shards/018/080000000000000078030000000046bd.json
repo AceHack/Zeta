@@ -1,0 +1,12 @@
+{
+  "pr_number": 18109,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18109-deps-bump-framer-motion-from-14-9-1-to-15-0-3-in-src-renderers-website.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T12:04:35.043Z",
+  "schema_version": "v1",
+  "commit_sha": "2681386eb9f252b2ba19d3858fd5dc0b6de28f9a",
+  "title": "deps: bump framer-motion from 14.9.1 to 15.0.3 in /src/Renderers/website",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T12:03:41Z",
+  "head_ref": "dependabot/npm_and_yarn/src/Renderers/website/framer-motion-15.0.3"
+}

@@ -1,0 +1,12 @@
+{
+  "pr_number": 18108,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18108-deps-bump-framer-motion-from-14-9-1-to-15-0-3-in-demo-identity-dla-site.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T12:04:25.085Z",
+  "schema_version": "v1",
+  "commit_sha": "9d7ead09163c12f05353584214577edb72768715",
+  "title": "deps: bump framer-motion from 14.9.1 to 15.0.3 in /demo/identity-dla-site",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T12:03:38Z",
+  "head_ref": "dependabot/npm_and_yarn/demo/identity-dla-site/framer-motion-15.0.3"
+}
