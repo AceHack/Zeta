@@ -1,0 +1,12 @@
+{
+  "pr_number": 18114,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18114-chore-ci-upgrade-github-actions-runners-to-ubuntu-26-04-ubuntu-26-04-arm-and-xco.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T13:26:25.371Z",
+  "schema_version": "v1",
+  "commit_sha": "5a330ac88385af4ba9175eba7df8e03b7bb29d6a",
+  "title": "chore(ci): upgrade GitHub Actions runners to ubuntu-26.04, ubuntu-26.04-arm, and xcode-27",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T13:25:42Z",
+  "head_ref": "chore/upgrade-github-runners-os"
+}
