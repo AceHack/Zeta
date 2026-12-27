@@ -141,8 +141,7 @@ impl MerkleTree {
         let mut steps = Vec::with_capacity(self.levels.len().saturating_sub(1));
         let mut idx = index;
         // Walk levels[0 .. n-2]; the last level is the root (no sibling).
-        for lvl in 0..self.levels.len().saturating_sub(1) {
-            let cur = &self.levels[lvl];
+        for cur in self.levels.iter().take(self.levels.len().saturating_sub(1)) {
             let self_is_left = idx.is_multiple_of(2);
             let sibling_idx = if self_is_left {
                 if idx + 1 < cur.len() {

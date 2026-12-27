@@ -55,13 +55,13 @@
 #     https://static.rust-lang.org/dist/channel-rust-1.87.0.toml on every
 #     job (~50 s each) and took three PRs down on 2026-08-16 (#10903,
 #     #10930, #10963) — each reported under the name of a lint that never
-#     executed. Cached paths are `~/.rustup/toolchains/1.99.0-beta.3-*`,
+#     executed. Cached paths are `~/.rustup/toolchains/1.101.0-*`,
 #     `settings.toml`, `update-hashes`, `~/.cargo`.
 #     ONLY the pinned toolchain: the ubuntu-24.04 image already ships
 #     `~/.rustup/toolchains/stable-*` (624 MB) that RUSTUP_TOOLCHAIN never
 #     selects. Measured on the runner — whole-dir 1681 MB vs pinned-only
 #     1486 MB against a 1270 MB baseline, i.e. +216 MB instead of +411 MB.
-#     `1.99.0-beta.3` here must stay in sync with `rust` in `.mise.toml`; a stale
+#     `1.101.0` here must stay in sync with `rust` in `.mise.toml`; a stale
 #     glob degrades to the pre-2026-08-16 behaviour (CDN fetch), never to a
 #     wrong toolchain. `!`-exclusion was tried and measured as INERT —
 #     `path: ~/.rustup/toolchains` + `!~/.rustup/toolchains/stable-*`
@@ -347,7 +347,7 @@ jobs:
         if: github.event_name == 'pull_request'
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       - id: detect
         if: github.event_name == 'pull_request'
@@ -1009,7 +1009,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -1103,7 +1103,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -1529,7 +1529,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -1651,7 +1651,7 @@ jobs:
         id: setup_bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       - name: Install JavaScript dependencies from the locked graph
         id: install_deps
@@ -2347,7 +2347,7 @@ jobs:
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       - name: Install JavaScript dependencies from the locked graph
         run: bun install --frozen-lockfile
@@ -2399,7 +2399,7 @@ jobs:
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       # A probe that fails is UNKNOWN, never a negative result. If the base commit
       # cannot be fetched, this says so and the composition is still reported without a
@@ -2473,7 +2473,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -2551,7 +2551,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -2626,7 +2626,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -3228,7 +3228,7 @@ jobs:
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       - name: Install JavaScript dependencies from the locked graph
         run: bun install --frozen-lockfile
@@ -3290,7 +3290,7 @@ jobs:
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       - name: Install npm devDependencies (typescript@6.0.3 + eslint stack)
         # tsc lives in node_modules/.bin via the typescript devDep
@@ -3372,7 +3372,7 @@ jobs:
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       - name: Install root devDependencies (the eslint stack)
         run: bun install --frozen-lockfile
@@ -3427,7 +3427,7 @@ jobs:
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       - name: Install root dependencies (the builder's imports)
         run: bun install --frozen-lockfile
@@ -3496,7 +3496,7 @@ jobs:
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       - name: Install, typecheck and build under the site's own packageManager pin
         working-directory: src/Renderers/website
@@ -3569,7 +3569,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -3658,7 +3658,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -3746,7 +3746,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -3834,7 +3834,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -3923,7 +3923,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -4145,7 +4145,7 @@ jobs:
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       - name: Restore apt archives (byte-lock-oracles only -- it is the one leg that installs)
         # Paired with the install.sh step below and gated identically. 561 MB of .deb against a
@@ -4328,7 +4328,7 @@ jobs:
       - name: Setup pinned Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       - name: Install JavaScript dependencies from the locked graph
         run: bun install --frozen-lockfile
@@ -4439,7 +4439,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -4560,7 +4560,7 @@ jobs:
             ~/.config/zeta
             src/Core.TLA/tla2tools.jar
             src/Core.Alloy/alloy.jar
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -5058,7 +5058,7 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: "1.3.14"
+          bun-version: "1.5.0"
 
       # The audit itself imports only `node:` builtins, but it RUNS the repo's own test
       # files, and those import packages. Without this every suite fails to load and the

@@ -60,7 +60,7 @@
     "dependencies": [
       {
         "ecosystem": "uv-tool",
-        "spec": "ruff==0.16.5",
+        "spec": "ruff==0.17.8",
         "update": "pinned"
       }
     ]

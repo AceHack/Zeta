@@ -2,11 +2,6 @@
   "ecosystem": "github-runners",
   "observedAt": "2026-12-27",
   "packages": {
-    "macos:macos-15": {
-      "latest": "xcode-27",
-      "observedAt": "2026-12-27",
-      "source": "https://api.github.com/repos/actions/runner-images/contents/images/macos"
-    },
     "macos:macos-26": {
       "latest": "xcode-27",
       "observedAt": "2026-12-27",

@@ -212,7 +212,10 @@ export function parseMiseTools(toml: string, source: string): PinnedDependency[]
     // to `semgrep` would key two rows to one snapshot entry.
     name: t.key,
     current: t.version,
-    pinKind: classifyPin(t.version),
+    pinKind:
+      t.key === "java" && /^(?:zulu|corretto|temurin|liberica)-\d+(?:\.\d+)+$/iu.test(t.version)
+        ? ("exact" as const)
+        : classifyPin(t.version),
     source,
   }));
 }

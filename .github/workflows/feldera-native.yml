@@ -7,7 +7,7 @@
 #   * pull_request / push-to-main path-filtered to THIS file
 #
 # Jobs:
-#   native -- factory pin (mise 1.99.0-beta.3) x ubuntu + macos:
+#   native -- factory pin (mise 1.101.0) x ubuntu + macos:
 #             compile dbsp, then dbsp_nexmark Q1/Q2 100k / 1 core.
 #   probe  -- 1.97.0 / 1.98.0 / beta x ubuntu + macos. workflow_dispatch
 #             only (ICE already reproduced on GHA 33561885627).
@@ -46,7 +46,7 @@ env:
   CARGO_PROFILE_BENCH_DEBUG: "0"
   CARGO_TERM_COLOR: always
   RUSTFLAGS: "-C debuginfo=0"
-  RUSTUP_TOOLCHAIN: "1.99.0-beta.3"
+  RUSTUP_TOOLCHAIN: "1.101.0"
   FELDERA_SHA: 48312b69bde1af8ab8c6bc3551c9545897664b26
 
 jobs:
@@ -66,7 +66,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
-            ~/.rustup/toolchains/1.99.0-beta.3-*
+            ~/.rustup/toolchains/1.101.0-*
             ~/.rustup/settings.toml
             ~/.rustup/update-hashes
             ~/.cargo
@@ -88,7 +88,7 @@ jobs:
           path: .feldera-native
           persist-credentials: false
 
-      - name: rustc is factory 1.99.0-beta.3
+      - name: rustc is factory 1.101.0
         run: rustc -V
 
       - name: Compile dbsp Release (debuginfo=0)
@@ -106,7 +106,7 @@ jobs:
             --query q1 --query q2 --max-events 100000 --cpu-cores 1 --no-progress \
             --csv "$out/feldera-nexmark.csv"
           {
-            echo "### Feldera native Nexmark (factory 1.99.0-beta.3, 100k events, 1 core)"
+            echo "### Feldera native Nexmark (factory 1.101.0, 100k events, 1 core)"
             echo ""
             echo "- runner: \`${{ matrix.os }}\`"
             echo "- rustc: \`$(rustc -V)\`"

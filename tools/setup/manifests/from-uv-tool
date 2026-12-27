@@ -16,7 +16,7 @@
 #
 #     pipx:ruff 0.15.17        <- mise installs the pin
 #     uv tool install ruff...
-#      + ruff==0.16.5          <- overwritten, unpinned
+#      + ruff==0.17.8          <- overwritten, unpinned
 #
 # That is why `lint (Python)` failed 6 of 60 runs: the realizer's already-installed
 # check matches on NAME alone, so a warm cache skipped the overwrite and a cold one
@@ -24,4 +24,4 @@
 #
 # Keep in sync with `"pipx:ruff"` in .mise.toml. audit-tool-pin-agreement.test.ts
 # refuses a disagreement or a bare entry.
-ruff==0.16.5
+ruff==0.17.8

@@ -155,7 +155,7 @@ RUN --mount=type=secret,id=github_token \
 # was `^1\.` which would let `bun = "1.5"` drift past unnoticed).
 # Future bumps of .mise.toml bun pin require updating this regex too;
 # composes with .claude/rules/dep-pin-search-first-authority.md.
-RUN bash -lc 'eval "$(mise activate bash)" && bun --version | grep -q "^1\.3\." || (echo "ERROR: bun version mismatch (expected 1.3.x per .mise.toml)" && bun --version && exit 1)'
+RUN bash -lc 'eval "$(mise activate bash)" && bun --version | grep -q "^1\.5\." || (echo "ERROR: bun version mismatch (expected 1.5.x per .mise.toml)" && bun --version && exit 1)'
 
 # Validation step 2: every manifests/from-bun-global package is installable
 # via bun (validates the iter-5.5.0 substrate's bun install --global

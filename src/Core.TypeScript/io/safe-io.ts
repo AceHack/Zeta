@@ -978,13 +978,18 @@ export async function fetchBounded(url: string, options: FetchOptions = {}): Pro
       headers,
     });
   } catch (e) {
-    if ((e as Error | undefined)?.name === "AbortError") {
+    if (isAbortOrTimeout(e)) {
       return fail(ioError("timeout", `${url} exceeded its time budget`, e));
     }
     return fail(ioError("network", `fetch ${url}: ${messageOf(e)}`, e));
   } finally {
     clearTimeout(timer);
   }
+}
+
+function isAbortOrTimeout(e: unknown): boolean {
+  const name = (e as Error | undefined)?.name;
+  return name === "AbortError" || name === "TimeoutError";
 }
 
 interface Drained {
@@ -1017,6 +1022,9 @@ async function drainBounded(
     }
     return ok({ chunks, bytes, truncated: false });
   } catch (e) {
+    if (isAbortOrTimeout(e)) {
+      return fail(ioError("timeout", `reading response body exceeded its time budget: ${messageOf(e)}`, e));
+    }
     return fail(ioError("network", `reading response body: ${messageOf(e)}`, e));
   } finally {
     await cancelQuietly(reader);
@@ -1169,7 +1177,7 @@ export async function fetchToFile(
     return ok({ status: res.status, bytes: streamed.written, path: destPath });
   } catch (e) {
     abandon();
-    if ((e as Error | undefined)?.name === "AbortError") {
+    if (isAbortOrTimeout(e)) {
       return fail(ioError("timeout", `${url} exceeded its time budget`, e));
     }
     const kind = kindOfErrno(e);

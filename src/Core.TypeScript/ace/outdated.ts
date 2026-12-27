@@ -322,6 +322,28 @@ export function compareOne(dep: PinnedDependency, knowledge: Knowledge): Distanc
     }
     return { t: "Behind", bump: "minor", majorsBehind: 0 };
   }
+  if (dep.ecosystem === "mise" && dep.name === "java") {
+    const stripVendor = (v: string) => v.replace(/^(zulu|corretto|temurin|liberica)-/iu, "");
+    const curNorm = stripVendor(dep.current);
+    const latNorm = stripVendor(knowledge.latest);
+    if (/^\d+$/u.test(latNorm)) {
+      const curMajor = parseVersion(curNorm)?.major ?? Number.parseInt(curNorm.split(".")[0] ?? "", 10);
+      const latMajor = Number.parseInt(latNorm, 10);
+      if (Number.isFinite(curMajor) && Number.isFinite(latMajor)) {
+        if (curMajor === latMajor) return { t: "UpToDate" };
+        if (curMajor > latMajor) return { t: "Ahead" };
+        return { t: "Behind", bump: "major", majorsBehind: latMajor - curMajor };
+      }
+    }
+    const jf = parseVersion(curNorm.replace(/^v/u, ""));
+    const jt = parseVersion(latNorm.replace(/^v/u, ""));
+    if (jf !== null && jt !== null) {
+      const ord = compareVersions(jf, jt);
+      if (ord === 0) return { t: "UpToDate" };
+      if (ord > 0) return { t: "Ahead" };
+      return { t: "Behind", bump: bumpBetween(jf, jt), majorsBehind: jt.major - jf.major };
+    }
+  }
   const from = parseVersion(dep.current.replace(/^v/u, ""));
   const to = parseVersion(knowledge.latest.replace(/^v/u, ""));
   if (from === null) return { t: "Unknown", why: `cannot parse pinned version '${dep.current}' as a semantic version` };

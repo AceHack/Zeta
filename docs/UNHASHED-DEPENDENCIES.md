@@ -16,7 +16,7 @@
 
 - **Declared unhashed:** 7 — each one names its own reason on its own row.
 - **Undeclared unhashed:** 134 — visible and countable, but not yet declarable. This number must only fall.
-- **Digest-covered:** 2007.
+- **Digest-covered:** 2012.
 
 ## Declared — an unhashed dependency that says why
 
@@ -48,7 +48,7 @@ work of removing one is nameable rather than vague.
 | `from-bun-global` | 2 | `@anthropic-ai/claude-code, @openai/codex` | parseSimpleManifest treats the whole line as a package id, so a k=v attribute cannot be added without changing the parser; rows also carry no VERSION, so `bun install --global` resolves latest on every run | `tools/setup/manifests/from-bun-global` |
 | `from-dotnet-global` | 7 | `dotnet-counters, dotnet-dump, dotnet-gcdump, dotnet-stack, dotnet-stryker, dotnet-trace, fsharp-analyzers` | `dotnet tool install` takes a version, never a digest; several rows pin no version either | `tools/setup/manifests/from-dotnet-global` |
 | `from-ollama` | 3 | `3 row(s)` | key/value file, not a row-per-dependency format; the model is named by a mutable ollama tag | `tools/setup/manifests/from-ollama` |
-| `from-uv-tool` | 1 | `ruff==0.16.5` | parseSimpleManifest treats the whole line as a pip requirement, so a k=v attribute cannot be added without changing the parser; `==` pins a version, never the wheel's bytes | `tools/setup/manifests/from-uv-tool` |
+| `from-uv-tool` | 1 | `ruff==0.17.8` | parseSimpleManifest treats the whole line as a pip requirement, so a k=v attribute cannot be added without changing the parser; `==` pins a version, never the wheel's bytes | `tools/setup/manifests/from-uv-tool` |
 | `from-uv-venv` | 4 | `azure-quantum==3.10.0, qdk[azure]==1.29.1, qsharp==1.29.1, quantum-circuit==0.9.247` | pip specs pin a version; hashes need a --require-hashes requirements file this mechanism does not use | `tools/setup/manifests/from-uv-venv` |
 | `mise` | 8 | `gator, github:yannh/kubeconform, helm, k3d, kind, kubectl, rust, zig` | mise pins a VERSION; a per-tool digest needs a committed mise.lock, which this tree does not have yet. `MISE_PYTHON_GITHUB_ATTESTATIONS=0` in tools/setup/common/mise.sh also disables the one upstream attestation check that exists | `.mise.full.toml` |
 | `mise` | 18 | `1password-cli, actionlint, bun, dotnet, go, golangci-lint, java, node, npm:markdownlint-cli2, pipx:mypy, pipx:ruff, pipx:semgrep, pipx:yamllint, python, rust, shellcheck, uv, zig` | mise pins a VERSION; a per-tool digest needs a committed mise.lock, which this tree does not have yet. `MISE_PYTHON_GITHUB_ATTESTATIONS=0` in tools/setup/common/mise.sh also disables the one upstream attestation check that exists | `.mise.toml` |
@@ -61,13 +61,13 @@ Listed so the numbers above are a ratio rather than a scare.
 | Mechanism | Covered | Where |
 |---|---|---|
 | `docker` | `node:24-slim@sha256:2fe369e969550cde8e867afc3fe370b260140cab4a23d467074295b42163d553` | `agentic-organization/Dockerfile` |
-| `docker` | `oven/bun:1.3.14-alpine@sha256:5acc90a93e91ff07bf72aa90a7c9f0fa189765aec90b47bdbf2152d2196383c0` | `full-ai-cluster/openbao-unseal/Dockerfile` |
-| `docker` | `mcr.microsoft.com/dotnet/runtime:10.0-noble@sha256:399e54a8a7e35c3aba78398b2840455d45185cba20b831b8a2b46f849f4f5001` | `full-ai-cluster/orleans-silo/Dockerfile` |
-| `docker` | `mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:4ea6fe75dd36706bb6d8c3c293d4c4315840f5d76ea28ac97def77e3ec487fa5` | `full-ai-cluster/orleans-silo/Dockerfile` |
-| `docker` | `oven/bun:1.3.14-alpine@sha256:5acc90a93e91ff07bf72aa90a7c9f0fa189765aec90b47bdbf2152d2196383c0` | `full-ai-cluster/platform-controller/Dockerfile` |
-| `docker` | `oven/bun:1.3.14-alpine@sha256:5acc90a93e91ff07bf72aa90a7c9f0fa189765aec90b47bdbf2152d2196383c0` | `full-ai-cluster/portal/Dockerfile` |
-| `docker` | `mcr.microsoft.com/dotnet/aspnet:10.0-noble@sha256:1fe86375600b62e6566b465da9553eef0621f13c67f40fe764cd8dbb1dee1497` | `genesis/_src/auth-backend/Dockerfile` |
-| `docker` | `mcr.microsoft.com/dotnet/sdk:10.0-noble@sha256:4ea6fe75dd36706bb6d8c3c293d4c4315840f5d76ea28ac97def77e3ec487fa5` | `genesis/_src/auth-backend/Dockerfile` |
+| `docker` | `oven/bun:1.5.0-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645` | `full-ai-cluster/openbao-unseal/Dockerfile` |
+| `docker` | `mcr.microsoft.com/dotnet/runtime:11.0-resolute@sha256:1799541dc189be2b0f17890bfa9900572769342657518de4d0fc2ceba36e76c1` | `full-ai-cluster/orleans-silo/Dockerfile` |
+| `docker` | `mcr.microsoft.com/dotnet/sdk:11.0-resolute@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831` | `full-ai-cluster/orleans-silo/Dockerfile` |
+| `docker` | `oven/bun:1.5.0-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645` | `full-ai-cluster/platform-controller/Dockerfile` |
+| `docker` | `oven/bun:1.5.0-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645` | `full-ai-cluster/portal/Dockerfile` |
+| `docker` | `mcr.microsoft.com/dotnet/aspnet:11.0-resolute@sha256:7307feb1b08419ff3d001b9f0280fbc090f5ec31f8de3caddac5b460e9e284a9` | `genesis/_src/auth-backend/Dockerfile` |
+| `docker` | `mcr.microsoft.com/dotnet/sdk:11.0-resolute@sha256:d50f6bd1a60bcc7a16eb0ea542e5663a7ddba5308a35f106c53e5c4465873831` | `genesis/_src/auth-backend/Dockerfile` |
 | `docker` | `ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b` | `src/Core.TypeScript/ci/dockerfiles/ci-runtime/Dockerfile` |
 | `docker` | `nixos/nix:2.31.2@sha256:29fc5fe207f159ceb0143c25c19c774062fee02ce5eda118f3067547b3054894` | `src/Core.TypeScript/ci/dockerfiles/nixos-install-sh-test/Dockerfile` |
 | `docker` | `ubuntu:24.04@sha256:c4a8d5503dfb2a3eb8ab5f807da5bc69a85730fb49b5cfca2330194ebcc41c7b` | `src/Core.TypeScript/ci/dockerfiles/ubuntu-install-sh-test/Dockerfile` |
@@ -80,15 +80,15 @@ Listed so the numbers above are a ratio rather than a scare.
 | `from-url` | `src/Core.Alloy/alloy.jar` | `tools/setup/manifests/from-url` |
 | `from-zip` | `~/.zeta/codeql-cli` | `tools/setup/manifests/from-zip` |
 | `from-zip` | `~/.zeta/fricas` | `tools/setup/manifests/from-zip` |
-| `github-actions` | `352 SHA-pinned reference(s)` | `.github/workflows` |
+| `github-actions` | `370 SHA-pinned reference(s)` | `.github/workflows` |
 | `npm` | `40 integrity-covered package(s)` | `agentic-organization/package-lock.json` |
-| `npm` | `428 integrity-covered package(s)` | `bun.lock` |
+| `npm` | `433 integrity-covered package(s)` | `bun.lock` |
 | `npm` | `5 integrity-covered package(s)` | `full-ai-cluster/platform-controller/bun.lock` |
 | `npm` | `5 integrity-covered package(s)` | `full-ai-cluster/portal/bun.lock` |
-| `npm` | `100 integrity-covered package(s)` | `full-ai-cluster/portal/web/bun.lock` |
-| `npm` | `870 integrity-covered package(s)` | `package-lock.json` |
+| `npm` | `90 integrity-covered package(s)` | `full-ai-cluster/portal/web/bun.lock` |
+| `npm` | `838 integrity-covered package(s)` | `package-lock.json` |
 | `npm` | `43 integrity-covered package(s)` | `src/apps/twitch-ai/bun.lock` |
-| `npm` | `94 integrity-covered package(s)` | `src/apps/twitch-ai/package-lock.json` |
+| `npm` | `118 integrity-covered package(s)` | `src/apps/twitch-ai/package-lock.json` |
 | `nuget` | `38 centrally-versioned package(s)` | `Directory.Packages.props` |
 | `yamllint-requirements.txt` | `PyYAML` | `tools/setup/manifests/yamllint-requirements.txt` |
 | `yamllint-requirements.txt` | `pathspec` | `tools/setup/manifests/yamllint-requirements.txt` |

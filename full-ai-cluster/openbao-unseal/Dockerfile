@@ -13,7 +13,7 @@
 # extraContainers in openbao/Application.yaml pin this image by digest
 # once GHCR answers 200 anonymously (081M23HCFYK087G0R003M8HJDF).
 
-FROM oven/bun:1.3.14-alpine@sha256:5acc90a93e91ff07bf72aa90a7c9f0fa189765aec90b47bdbf2152d2196383c0 AS build
+FROM oven/bun:1.5.0-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645 AS build
 WORKDIR /src
 COPY src/Core.TypeScript/cluster/openbao-unseal-sidecar.ts \
      src/Core.TypeScript/cluster/vault-unsealer.ts \
@@ -21,7 +21,7 @@ COPY src/Core.TypeScript/cluster/openbao-unseal-sidecar.ts \
      ./
 RUN bun build ./openbao-unseal-sidecar.ts --target bun --outfile /out/openbao-unseal-sidecar.js
 
-FROM oven/bun:1.3.14-alpine@sha256:5acc90a93e91ff07bf72aa90a7c9f0fa189765aec90b47bdbf2152d2196383c0
+FROM oven/bun:1.5.0-alpine@sha256:7e147893b5d516a55e86dddb9e2613c9ff255533f43d88ae870f5fc86e897645
 WORKDIR /app
 COPY --from=build /out/openbao-unseal-sidecar.js .
 USER bun

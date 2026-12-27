@@ -177,7 +177,7 @@ test("git is present in manifests/windows (loop clone + repo-ops prerequisite)",
 });
 
 test("byte-lock script runtimes are declared once per platform", () => {
-  expectMiseTool("go", "1.26.4");
+  expectMiseTool("go", "1.27.5");
 
   expect(parseManifest("apt")).toContain("lua5.4");
   expect(parseManifest("brew")).toContain("lua");
@@ -197,10 +197,10 @@ test("USB/QEMU and cluster integration tools are declared in install substrate",
   for (const tool of ["qemu", "mtools"]) expect(brew).toContain(tool);
   expect(windows).toContain("qemu");
 
-  expectMiseTool("k3d", "5.8.3");
-  expectMiseTool("kind", "0.31.0");
-  expectMiseTool("kubectl", "1.36.1");
-  expectMiseTool("helm", "4.2.0");
+  expectMiseTool("k3d", "5.9.0");
+  expectMiseTool("kind", "0.33.0");
+  expectMiseTool("kubectl", "1.38.0");
+  expectMiseTool("helm", "4.3.3");
 });
 
 test("mise tool matcher treats names and versions as literals", () => {

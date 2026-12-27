@@ -31,6 +31,7 @@ import {
   snapshotPathFor,
   summaryLine,
   type EcosystemSnapshot,
+  type Knowledge,
   type LoadedSnapshots,
 } from "./outdated.ts";
 import type { PinnedDependency, PinnedInventory } from "./outdated-inventory.ts";
@@ -299,5 +300,28 @@ describe("proposalsFrom -- the producer dep-update was missing", () => {
   test("an Unknown row produces NO proposal -- we do not propose an update we cannot name", () => {
     const none: LoadedSnapshots = { byEcosystem: new Map(), gaps: [{ ecosystem: "npm", path: "p", reason: "r" }] };
     expect(proposalsFrom(buildReport(inventory([dep("a", "1.0.0")]), none, NOW))).toEqual([]);
+  });
+});
+
+describe("compareOne -- mise java vendor prefixes", () => {
+  test("normalizes zulu/corretto/temurin/liberica prefixes against bare major latest", () => {
+    const javaDep = (current: string): PinnedDependency => ({
+      ecosystem: "mise",
+      name: "java",
+      current,
+      pinKind: "exact",
+      source: ".mise.toml",
+    });
+    const knowledge27: Knowledge = {
+      t: "Known",
+      latest: "27",
+      observedAt: "2026-12-27",
+      source: "https://api.adoptium.net/v3/info/available_releases",
+      ageDays: 0,
+      freshness: "fresh",
+    };
+    expect(compareOne(javaDep("zulu-27.30.201.0"), knowledge27)).toEqual({ t: "UpToDate" });
+    expect(compareOne(javaDep("corretto-26.0.2"), knowledge27)).toEqual({ t: "Behind", bump: "major", majorsBehind: 1 });
+    expect(compareOne(javaDep("temurin-28.0.0"), knowledge27)).toEqual({ t: "Ahead" });
   });
 });
