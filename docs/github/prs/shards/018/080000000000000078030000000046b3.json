@@ -1,0 +1,12 @@
+{
+  "pr_number": 18099,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18099-chore-dotnet-upgrade-net-sdk-to-11-0-101-net11-0-and-coupled-packages.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T11:42:56.285Z",
+  "schema_version": "v1",
+  "commit_sha": "74693fb9e0c17590b1860f111da4821b104228cc",
+  "title": "chore(dotnet): upgrade .NET SDK to 11.0.101 (net11.0) and coupled packages",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T11:42:15Z",
+  "head_ref": "chore/upgrade-dotnet-11"
+}
