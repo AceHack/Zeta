@@ -1,0 +1,12 @@
+{
+  "pr_number": 18035,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18035-deps-bump-the-gomod-minor-patch-group-across-1-directory-with-5-updates.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T06:12:11.624Z",
+  "schema_version": "v1",
+  "commit_sha": "78845cddcc677ed02c24a409c8dabd82cc17f5fb",
+  "title": "deps: Bump the gomod-minor-patch group across 1 directory with 5 updates",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T06:11:27Z",
+  "head_ref": "dependabot/go_modules/full-ai-cluster/k8s/applications/hat-system/operator/gomod-minor-patch-45b38a06c4"
+}

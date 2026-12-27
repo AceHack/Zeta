@@ -1,0 +1,12 @@
+{
+  "pr_number": 18058,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18058-deps-bump-vite-from-8-3-5-to-8-3-7-in-src-renderers-website.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T06:04:28.150Z",
+  "schema_version": "v1",
+  "commit_sha": "bf1c791f1450d5295520001b40e396cd09f01679",
+  "title": "deps: Bump vite from 8.3.5 to 8.3.7 in /src/Renderers/website",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T06:03:44Z",
+  "head_ref": "dependabot/npm_and_yarn/src/Renderers/website/vite-8.3.7"
+}
