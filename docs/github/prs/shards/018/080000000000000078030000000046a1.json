@@ -1,0 +1,12 @@
+{
+  "pr_number": 18081,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18081-deps-bump-the-npm-minor-patch-group-across-2-directories-with-50-updates.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T07:49:07.723Z",
+  "schema_version": "v1",
+  "commit_sha": "7478a8fc048c28feafba88947d4710221d38b88d",
+  "title": "deps: bump the npm-minor-patch group across 2 directories with 50 updates",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T07:48:10Z",
+  "head_ref": "dependabot/npm_and_yarn/demo/identity-dla-site/npm-minor-patch-150d681f0f"
+}
