@@ -204,7 +204,7 @@ function runRepair(s: Sandbox): { code: number; out: string } {
     stdout: "pipe",
     stderr: "pipe",
   });
-  return { code: r.exitCode, out: r.stdout.toString() + r.stderr.toString() };
+  return { code: r.exitCode ?? 1, out: r.stdout.toString() + r.stderr.toString() };
 }
 
 const read = (...p: string[]): string => readFileSync(join(...p), "utf8");

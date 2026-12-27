@@ -210,8 +210,8 @@ describe("scheduled ZetaDB node", () => {
     const B = decode(ba.checkpointPath);
 
     // ✅ SEMANTIC convergence holds: same delta SET ⇒ same folded state.
-    expect(canonical(A.entries as never, "eventId")).toBe(canonical(B.entries as never, "eventId"));
-    expect(canonical((A.rows ?? []) as never, "rowKey")).toBe(canonical((B.rows ?? []) as never, "rowKey"));
+    expect(canonical(A.entries, "eventId")).toBe(canonical(B.entries, "eventId"));
+    expect(canonical(A.rows ?? [], "rowKey")).toBe(canonical(B.rows ?? [], "rowKey"));
 
     // ✅ BYTE convergence — the gap this test used to PIN. `entries` persisted in
     // ARRIVAL ORDER, so two substrates in identical state emitted different checkpoint

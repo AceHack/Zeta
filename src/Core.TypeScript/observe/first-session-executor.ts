@@ -38,7 +38,7 @@ export function defaultShellRunner(): ShellRunner {
   return {
     run(cmd, args) {
       const proc = Bun.spawnSync([cmd, ...args], { stdout: "pipe", stderr: "pipe" });
-      return { exitCode: proc.exitCode };
+      return { exitCode: proc.exitCode ?? 1 };
     },
     spawnInteractive(cmd, args) {
       const proc = Bun.spawnSync([cmd, ...args], {
@@ -46,7 +46,7 @@ export function defaultShellRunner(): ShellRunner {
         stdout: "inherit",
         stderr: "inherit",
       });
-      return { exitCode: proc.exitCode };
+      return { exitCode: proc.exitCode ?? 1 };
     },
     which(cmd) {
       const proc = Bun.spawnSync(["which", cmd], { stdout: "pipe", stderr: "pipe" });

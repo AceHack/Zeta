@@ -53,7 +53,7 @@ function runWithMutation(mutate: (exampleDir: string) => void): RunResult {
       cwd: repoRoot,
     });
     return {
-      exitCode: proc.exitCode,
+      exitCode: proc.exitCode ?? 1,
       output: `${proc.stdout.toString()}${proc.stderr.toString()}`,
     };
   } finally {

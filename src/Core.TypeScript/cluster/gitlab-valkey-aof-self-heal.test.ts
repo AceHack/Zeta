@@ -270,7 +270,7 @@ function runRepair(s: Sandbox, script: string = repairScript()): { code: number;
     stdout: "pipe",
     stderr: "pipe",
   });
-  return { code: r.exitCode, out: r.stdout.toString() + r.stderr.toString() };
+  return { code: r.exitCode ?? 1, out: r.stdout.toString() + r.stderr.toString() };
 }
 
 const read = (...p: string[]): string => readFileSync(join(...p), "utf8");
@@ -535,7 +535,7 @@ const AUTH_ENV = `REDISCLI_AUTH=${LIFECYCLE_PASSWORD}`;
 
 function docker(...args: string[]): { code: number; out: string } {
   const r = Bun.spawnSync(["docker", ...args], { stdout: "pipe", stderr: "pipe" });
-  return { code: r.exitCode, out: r.stdout.toString() + r.stderr.toString() };
+  return { code: r.exitCode ?? 1, out: r.stdout.toString() + r.stderr.toString() };
 }
 
 /** True once `done` holds; false if the container never gets there within the patience bound (control cases expect that). */

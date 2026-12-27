@@ -84,7 +84,7 @@ function runWithMutation(mutate: (appsDir: string, rootApp: string) => void): Ru
       },
     );
     return {
-      exitCode: proc.exitCode,
+      exitCode: proc.exitCode ?? 1,
       output: `${proc.stdout.toString()}${proc.stderr.toString()}`,
     };
   } finally {

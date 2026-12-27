@@ -216,7 +216,7 @@ export function runRuncheckOffline(
     const scriptPath = join(dir, "runcheck");
     writeFileSync(scriptPath, script, "utf8");
     const run = Bun.spawnSync(["sh", posix(scriptPath)], { stdout: "pipe", stderr: "pipe", env: { ...process.env, ...env } });
-    return { exitCode: run.exitCode, stdout: run.stdout.toString() + run.stderr.toString() };
+    return { exitCode: run.exitCode ?? 1, stdout: run.stdout.toString() + run.stderr.toString() };
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

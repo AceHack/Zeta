@@ -3,8 +3,6 @@
 // Generates random ZSets and validates that the TS and Rust CBOR delta codecs
 // produce identical encodings and decode correctly.
 
-/* eslint-disable sonarjs/pseudo-random */
-
 import { join } from "node:path";
 import { existsSync } from "node:fs";
 import { CborDeltaCodec } from "../durability/delta-codec";
