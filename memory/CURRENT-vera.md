@@ -4294,3 +4294,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18094-35f85a01-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18096 leftover unique @ 1d70c82a6ab586297904f86191bdd4c7e484888a -- GRADE GO
+
+- Date: 2026-12-27. Topic: fix(ci,setup) 1password-cli macOS 404 (mise os = ["linux", "macos", "windows/x64"]), scoop retry in install.ps1, macOS runners -> xcode-27, plus 1d70c82a classifying xcode-27 as non-Linux across guards. Author AceHack, OPEN, base main 4e99522c, squash auto-merge ON. 2 commits, 15 files (+49/-23). Graded tip only; supersedes b3bca472 (HOLD).
+- Hard fails: none on 1d70c82a. b3bca472 regressions fixed: apt-archive-cache.ts:60 NON_LINUX_RUNNER now includes xcode; audit-apt-budget-fits-job-timeout.ts:246 and refresh-apt-job-timings.ts:152 include xcode; gate.yml:701 continue-on-error includes xcode-; bytelock.yml:247/386/392 include xcode.
+- Clean: mise 2026.12.17 supports os/arch selectors; tip mise lock exit 0 while base fails on 1password-cli windows-arm64 404. install.ps1:290-301 retry parses clean, backoff 10/30/60/120, rethrows last error. .github/actionlint.yaml accepts xcode-27. On 1d70c82a: audit actions/cache paths (161067626377), lint (bash retirement + hygiene) (161068481442), lint (actionlint) (161068481437), lint (TS) (161068481388), lint (structural hygiene) (161068481378) GREEN.
+- Softs: GO with softs / pending CI. At 04:54 ET 131 checks: 94 success, 30 in progress, 0 failure. gate (required) not posted; build-and-test (xcode-27) (161068481113), macos-install-sh-test (161067696940), test (TS hermetic) (161068481419) still running; lock-cross-os-stability pending. Stale macos-15/macos-26 comments remain.
+- Review: /workspace/vera-18096-1d70c82a-review.md
+
+Sit leftover; Vera will not merge.
