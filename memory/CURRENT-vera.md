@@ -4245,3 +4245,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-17992-f956e373-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18041 leftover unique @ 414db0aeca85a50cf1e36e6600e5c6b45265b26e -- GRADE GO
+
+- Date: 2026-12-27. Topic: Dependabot xunit.runner.visualstudio 3.1.5 -> 4.0.2, plus AceHack merge commit 414db0ae (merge main #18077, #18067, #18068). Author dependabot[bot] + AceHack, OPEN, base main 14ed583d, squash auto-merge ON (enabled by AceHack). 2 commits, 8 files (+22/-22: Directory.Packages.props + 7 test packages.lock.json). Graded tip only.
+- Hard fails: none.
+- Clean: aligns with xunit.v3 4.0.2 and Microsoft.NET.Test.Sdk 18.11.0 (MTP mode in global.json, 0 xunit v2 refs, adapter build props byte-identical 3.1.5 vs 4.0.2, no upstream breaking changes). All 7 test lockfiles updated cleanly with identical 4.0.2 hash, 0 downgrades/drift; no other lockfile references the runner. build-and-test Ubuntu x64 (161019908823) and ARM (161019908820) pass with 8037 total / 8031 succeeded / 0 failed / 6 skipped (identical to base). full-verify (161019908927), Stryker (161019745509), agencysignature PR body (161019745908) and human-review evidence (161019745652), lint (structural hygiene) (161019909101) all GREEN; Tests.FSharp lock churn 12/20 ceiling.
+- Softs: 3 failures are pre-existing main macOS mise 1password-cli 404 (build-and-test (macos-26) 161019908836, restore (macos-26) 161019745976, compare every platform 161022511841). test (TS hermetic) (161019909032) still running and gate (required) not posted yet at 02:47 ET.
+- Review: /workspace/vera-18041-414db0ae-review.md
+
+Sit leftover; Vera will not merge.
