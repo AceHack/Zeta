@@ -91,7 +91,8 @@ export function packageLockResolutions(packageLockText: string, name: string): s
   };
   const out = new Set<string>();
   for (const [key, value] of Object.entries(parsed.packages ?? {})) {
-    if (key.split("/").pop() !== name) continue;
+    const pkgName = key.includes("node_modules/") ? key.split("node_modules/").pop() : key;
+    if (pkgName !== name) continue;
     if (typeof value.version === "string") out.add(value.version);
   }
   return [...out].sort();

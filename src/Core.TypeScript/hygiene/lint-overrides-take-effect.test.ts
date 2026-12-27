@@ -178,7 +178,18 @@ test("the repo actually declares overrides and ships both lockfiles", () => {
 // second). markdownlint-cli2 0.23.2 declares an EXACT 1.7.0, so this override is
 // the only thing carrying the tree past the advisory. Lowering or deleting it
 // fails here rather than waiting for the next Dependabot scan.
-test("the smol-toml override stays at the CVE-2026-85730 patched version", () => {
+test("the smol-toml override stays at or above the CVE-2026-85730 patched version", () => {
   const overrides = readOverrides(readFileSync(join(REPO_ROOT, "package.json"), "utf8"));
-  expect(overrides["smol-toml"]).toBe("1.7.1");
+  expect(overrides["smol-toml"]).toBe("1.9.1");
+});
+
+test("packageLockResolutions does not conflate @types/katex with katex", () => {
+  const lock = JSON.stringify({
+    packages: {
+      "node_modules/@types/katex": { version: "0.16.8" },
+      "node_modules/katex": { version: "0.19.3" },
+    },
+  });
+  expect(packageLockResolutions(lock, "katex")).toEqual(["0.19.3"]);
+  expect(packageLockResolutions(lock, "@types/katex")).toEqual(["0.16.8"]);
 });
