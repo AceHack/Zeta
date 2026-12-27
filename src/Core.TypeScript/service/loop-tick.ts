@@ -17,7 +17,7 @@ import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileS
 import { delimiter, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import { homedir } from "node:os";
-import { getPersona, listPersonas } from "./persona-registry";
+import { getPersona, listPersonas, resolvePersonaModel } from "./persona-registry";
 import { resolveEnv } from "./env-schema";
 
 // --- Parse --persona arg ---
@@ -246,7 +246,10 @@ async function tick(): Promise<void> {
       } else {
         // v0: CLI shelling — spawn the persona's harness with a prompt
         const prompt = buildWorkPrompt(personaName, prCount, claimCount, dirtyCount);
-        const args = harness.args.map(a => a.replace("{{PROMPT}}", prompt));
+        const resolvedModel = resolvePersonaModel(personaConfig!);
+        const args = harness.args.map((a) =>
+          a.replaceAll("{{PROMPT}}", prompt).replaceAll("{{MODEL}}", resolvedModel),
+        );
         const gate = exec(harness.command, args, gateTimeout * 1000);
         agentStatus = gate.status === 0 ? "ok" : `exit-${gate.status}`;
         log(`agent-gate end persona=${personaName} status=${gate.status}`);

@@ -1,8 +1,8 @@
 # USB installer — first-boot reliability on real hardware
 
 Status: active trajectory
-Last refreshed: 2026-09-25
-Current blocker: none. One end-to-end verification in flight (see §Open).
+Last refreshed: 2026-12-08 (re-checked against `main` @ `53b1ca167d`)
+Current blocker: none. Four §4 rows below landed between 2026-09-25 and 2026-10-01; remaining open rows are real-hardware / CI-lane measurements.
 Next concrete action: read §Open, pick the highest row, and re-run the lane that owns it.
 
 The maintainer's question, verbatim, is the thing this trajectory exists to answer:
@@ -123,13 +123,13 @@ evaluated and **not** taken: see the work item.
 | Floor fixed (coredns, metrics-server vendored, liveness 1s/3 → 5s/5) and cockroachdb widened; **re-measure the constrained lane**, then re-derive the rest | 26 of the 28 may be downstream symptoms; nothing re-measured yet | `081M3HPXKAJ087G0R001SQEXWY` (remaining census); `liveness-kill-budget.ts` now reports stall tolerance |
 | Scenario 3/4 end-to-end — **reflashing over an existing install** | the last ordinary operator path with no evidence | dispatch 36140151239 was in flight at handoff; PR #17683 merged the fix, the run had not reported |
 | `weaviate` stuck `Synced`/`Progressing` | last unexplained app; conditions array is **empty** | cilium's `ExcludedResourceWarning` cause was ruled out |
-| Bootstrap-or-join **discovery has never run** | `probe.ts:83` passes `--no-db-lookup`, which this avahi-browse rejects | `081M39K8ND1087G0R000G4EN4N` |
-| `k8s/bootstrap/` has **no inert-key coverage** | the manifests that run first, before ArgoCD exists to correct anything | `081M3BTKNNB087G0R000EPCNJ1` |
+| ~~Bootstrap-or-join discovery has never run~~ (**LANDED `#17689`** `b8394556eb`, 2026-09-27) | `--no-db-lookup` dropped from `probe.ts`; guarded by `AVAHI_BROWSE_UNCONDITIONAL_LONG_OPTIONS` falsifier | `081M39K8ND1087G0R000G4EN4N` |
+| ~~`k8s/bootstrap/` has no inert-key coverage~~ (**LANDED `#17696`** `1467da7cad`) | `inert-valuesobject-keys.test.ts` now scans all bootstrap `HelmChart` manifests and embedded `valuesContent` | `081M3BTKNNB087G0R000EPCNJ1` |
 | A full `workflow_dispatch` intermittently loses **every** ESP injection | root cause found; the ambiguity itself is not deleted | `081M39CJP96087G0R001T4J2R3` |
-| `openbao` / `hindsight` have no machine-readable "needs an operator action" declaration | they are neither manual-sync nor broken; the convention lacks a word | `081M3BKQFNC087G0R003MDGSAX` |
+| ~~`openbao` / `hindsight` have no machine-readable "needs an operator action" declaration~~ (**LANDED `#17699`** `8874cdcab2`) | `converges-only-after-an-operator-action` sync-policy value added | `081M3BKQFNC087G0R003MDGSAX` |
 | Which half of the capacity fix produced the reachability result | #17666 bundled pod requests *and* node reservations; one pair cannot separate them | needs a run with one applied |
 | The **constrained replica's node container died on its own** during stage 6 (dispatch 36333824468; API refused from 17:12:33, stage 8 found it `not running`). Cause **not recorded** — the harness never read Docker's exit state; the soak and stage 7 then passed vacuously over the dead API | if OOMKilled, it is whole-node memory exhaustion at 12 GiB, i.e. the metal memory-pressure question | the harness now records ExitCode/OOMKilled/log tail and fails stage 6 / marks stage 7 inconclusive on a dead node (`081M3HYPQCR087G0R003C2VPRS`); **re-run the constrained lane to read it** |
-| Three first-boot external dependencies still **hang** (post-wipe clone, bootstrap chart repos, k3s built-in images) | full map, 21 rows, in `docs/ops/FIRST-BOOT-EXTERNAL-DEPENDENCIES.md` | `081M3HPNST9087G0R001X410AE` · `081M3HPNSW7087G0R001W2Z6YX` · `081M3HPNSY5087G0R002QAVCEJ` |
+| ~~Three first-boot external dependencies still hang~~ (**BOUNDED `#17693`** `4c93e4737c`) | full map, 21 rows, in `docs/ops/FIRST-BOOT-EXTERNAL-DEPENDENCIES.md`; three hanging dependencies bounded | `081M3HPNST9087G0R001X410AE` · `081M3HPNSW7087G0R001W2Z6YX` · `081M3HPNSY5087G0R002QAVCEJ` |
 
 ---
 

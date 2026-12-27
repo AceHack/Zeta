@@ -414,7 +414,8 @@
     {
       "repository": "registry-1.docker.io/valkey/valkey",
       "tags": {
-        "7.2.14-alpine3.24": 200
+        "7.2.14-alpine3.24": 200,
+        "9.1.2": 200
       },
       "artifact": "public",
       "sourceRepo": "valkey-io/valkey",

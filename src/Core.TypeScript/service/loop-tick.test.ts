@@ -88,4 +88,51 @@ describe("loop-tick", () => {
       rmSync(root, { recursive: true, force: true });
     }
   });
+
+  test("substitutes {{MODEL}} and {{PROMPT}} when invoking the agent gate (never passes literal {{MODEL}})", () => {
+    const root = mkdtempSync(join(tmpdir(), "zeta-loop-tick-model-"));
+    try {
+      const home = join(root, "home");
+      const bin = join(home, ".local", "bin");
+      const worktree = join(root, "worktree");
+      const stateDir = join(root, "state");
+      const logDir = join(root, "logs");
+      const capturedArgs = join(root, "captured-args.txt");
+
+      mkdirSync(bin, { recursive: true });
+      mkdirSync(worktree, { recursive: true });
+
+      writeExecutable(
+        join(bin, "git"),
+        ["#!/usr/bin/env bash", "exit 0", ""].join("\n"),
+      );
+      writeExecutable(
+        join(bin, "gh"),
+        ["#!/usr/bin/env bash", 'if [ "$1" = "pr" ] && [ "$2" = "list" ]; then echo 0; fi', "exit 0", ""].join("\n"),
+      );
+      writeExecutable(
+        join(bin, "agy"),
+        ["#!/usr/bin/env bash", `printf '%s\\n' "$@" > "${capturedArgs}"`, "exit 0", ""].join("\n"),
+      );
+
+      const r = runTick(["--persona", "lior"], {
+        HOME: home,
+        ZETA_LOOP_WORKTREE: worktree,
+        ZETA_LOOP_STATE_DIR: stateDir,
+        ZETA_LOOP_LOG_DIR: logDir,
+        ZETA_LOOP_TOOL_PATH_PREFIX: bin,
+        ZETA_LOOP_FETCH_TIMEOUT_SECONDS: "1",
+        ZETA_LOOP_LOCK_TTL_SECONDS: "1",
+      });
+
+      expect(r.status).toBe(0);
+      const argvText = readFileSync(capturedArgs, "utf8");
+      expect(argvText).not.toContain("{{MODEL}}");
+      expect(argvText).not.toContain("{{PROMPT}}");
+      expect(argvText).toContain("gemini-3.5-flash");
+      expect(readFileSync(join(logDir, "runner.log"), "utf8")).toContain("agent=ok");
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
 });

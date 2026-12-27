@@ -274,9 +274,12 @@ jobs:
           # instead of per-file.
           printf '#print axioms degreeLT_mem_rsCode\n#print axioms phase_clock_recoverable_under_erasure\n' \
             | cat ImaginaryStack/PhaseClockErasure.lean - > /tmp/pce_axiom_audit.lean
-          # `disjoint_deltas_commute` is a DECLARED research-target sorry and is excluded.
-          printf '#print axioms empty_delta_identity\n#print axioms consolidate_idempotent\n' \
+          # Discharged sorry-free 2026-12-08: all five theorems in SchemaEvolution.lean are audited.
+          printf '#print axioms empty_delta_identity\n#print axioms consolidate_idempotent\n#print axioms disjoint_deltas_unsorted_list_neq\n#print axioms deltas_commute_weights\n#print axioms disjoint_deltas_commute\n' \
             | cat Lean4/SchemaEvolution.lean - > /tmp/schema_axiom_audit.lean
+          # Pure Lean 4 core (no Mathlib): Bool³ ⇄ Option Bool → Mod_ℤ lift & monad collapse break.
+          printf 'open Zeta.SqlNullZSetLift\n#print axioms toOptionBool_ofOptionBool\n#print axioms ofOptionBool_toOptionBool\n#print axioms liftZ_collapses_false_and_unknown\n#print axioms sqlWhere_breaks_negation_functoriality\n#print axioms sqlWhere_breaks_monad_left_identity\n#print axioms zWeight_cancel_ghost_tick\n' \
+            | cat Lean4/SqlNullZSetLift.lean - > /tmp/sqlnull_axiom_audit.lean
           # The 13 the file itself certifies sorry-free. Excluded by the file's own
           # accounting: logRatio_eq_mutualInfo_diff (the open obligation) and
           # dataProcessing (derived from it).
@@ -398,8 +401,12 @@ jobs:
             -- lake env lean /tmp/pce_axiom_audit.lean
           bun ../Core.TypeScript/hygiene/run-checked.ts \
             --label "schema axiom audit" --deny 'sorryAx' \
-            --message "SchemaEvolution's CLOSED theorems depend on sorryAx — a proof regressed (the declared research-target sorry is excluded from this audit)" \
+            --message "SchemaEvolution depends on sorryAx — a proof regressed to sorry/admit" \
             -- lake env lean /tmp/schema_axiom_audit.lean
+          bun ../Core.TypeScript/hygiene/run-checked.ts \
+            --label "sqlnull axiom audit" --deny 'sorryAx' \
+            --message "SqlNullZSetLift depends on sorryAx — a proof regressed to sorry/admit" \
+            -- lake env lean /tmp/sqlnull_axiom_audit.lean
           bun ../Core.TypeScript/hygiene/run-checked.ts \
             --label "findata axiom audit" --deny 'sorryAx' \
             --message "FinDataProcessing's 13 sorry-free declarations depend on sorryAx — the open obligation has leaked into the closed tower" \

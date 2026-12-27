@@ -64,7 +64,13 @@ kubectl -n gitlab exec gitlab-valkey-0 -- ls -la /data/aof-repair-backups
 
 Backups are kept inside the volume (2Gi) and are small (tens of MB). Delete old ones by hand if the volume fills.
 
-## Not covered here
+## Shared `redis` Application (`valkey-helm` 0.12.0, namespace `redis`)
 
-The shared `redis` Application (Valkey chart 0.12.0, namespace `redis`, Orleans membership) runs the same server on a
-different chart and has no such repair; that is a follow-up, not part of this change.
+Updated as follow-up (2026-12-08): `full-ai-cluster/k8s/applications/redis/Application.yaml` now pins the same
+durability directives in `valkeyConfig` and runs the same 4-state `aof-repair` script as an `extraInitContainers`
+entry mounting `valkey-data` at `/data` (falsifier: `src/Core.TypeScript/cluster/redis-valkey-aof-self-heal.test.ts`).
+
+Known chart boundary: unlike `gitlab-valkey` (where we own the StatefulSet YAML and run the repair inside the server
+container's startup command), `valkey-helm` 0.12.0 does not expose a main-container `command`/`args` override. The
+`extraInitContainers` repair covers every pod creation — including every hard node power cut, reboot, or reschedule —
+but does not re-run on an in-place container restart inside a surviving pod.

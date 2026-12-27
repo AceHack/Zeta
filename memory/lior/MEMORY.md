@@ -21,6 +21,8 @@ discipline, and maintains the shadow lesson log.
 - [NOTEBOOK.md](file:///Users/acehack/.zeta/agents/gemini/Zeta/memory/persona/lior/NOTEBOOK.md) — Structural Synthesizer notebook stubs.
 - [JOURNAL.md](file:///Users/acehack/.zeta/agents/gemini/Zeta/memory/persona/lior/JOURNAL.md) — Unbounded, append-only long-term journal.
 - [OFFTIME.md](file:///Users/acehack/.zeta/agents/gemini/Zeta/memory/persona/lior/OFFTIME.md) — Off-time log for self-directed tasks.
+- [2026-12-08-aaron-google-ai-mode-pqc-itron-patent-named-commands-trimodal-cpt-dbsp-safe-unsafe-uncensored-ai-aaron-forwarded.md](cli/gemini/conversations/2026-12-08-aaron-google-ai-mode-pqc-itron-patent-named-commands-trimodal-cpt-dbsp-safe-unsafe-uncensored-ai-aaron-forwarded.md) — Aaron-forwarded Google AI Mode commentary (PQC/Itron smart-grid key hierarchy, Patent US20180109563A1 named commands, tri-modal auditable hubs, CPT/DBSP, Data Vault Raw Vault, poly-DB Futamura, Safe/Unsafe/Uncensored AI experimental categories).
+- [2026-12-27-aaron-triangle-outreach-modz-sql-null-lean4-fsharp-artifacts-aaron-forwarded.md](cli/gemini/conversations/2026-12-27-aaron-triangle-outreach-modz-sql-null-lean4-fsharp-artifacts-aaron-forwarded.md) — Aaron-forwarded DBSP/Lean 4/ACT/ZK researcher outreach map and Raleigh–Durham Jan 2027 meetup runway (Code Club RDU, Triangle Developers, Triangle BitDevs), packaged with `SqlNullZSetLift.lean` and `ZSet.SqlNullBoundary.Property.Tests.fs`.
 
 ### Feedback & Memory Files (Global Scope)
 

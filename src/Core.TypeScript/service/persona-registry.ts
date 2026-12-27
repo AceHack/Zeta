@@ -151,6 +151,25 @@ export function listPersonaNames(): readonly string[] {
 }
 
 /**
+ * Resolve the model string to pass for a persona's `{{MODEL}}` template slot.
+ * Respects `harness.compatibleModels` when declared, falling through `preferredModel`,
+ * `fallbackModels`, and `harness.defaultModel`.
+ */
+export function resolvePersonaModel(persona: PersonaConfig): string {
+  const compatible = persona.harness.compatibleModels;
+  if (!compatible || compatible.length === 0) {
+    return persona.preferredModel || persona.harness.defaultModel || "";
+  }
+  if (compatible.includes(persona.preferredModel)) {
+    return persona.preferredModel;
+  }
+  for (const fb of persona.fallbackModels ?? []) {
+    if (compatible.includes(fb)) return fb;
+  }
+  return persona.harness.defaultModel ?? persona.preferredModel;
+}
+
+/**
  * Register a persona at runtime (ephemeral — not persisted to disk).
  * Use for test personas, local-LLM personas, or personas that don't
  * need a permanent entry in the static array.
