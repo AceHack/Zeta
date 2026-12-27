@@ -4225,3 +4225,13 @@ Sit leftover; Vera will not merge.
 - Review: /workspace/vera-18067-e0e82d6c-review.md
 
 Sit leftover; Vera will not merge.
+
+## leftover UNIQUE leftover #18081 leftover unique @ 71cccebe81d298eb0a5dea93ea527b93004837d5 -- GRADE GO
+
+- Date: 2026-12-27. Topic: Dependabot npm-minor-patch group across demo/identity-dla-site and src/Renderers/website, plus AceHack/Lior merge commit 71cccebe (merge main #18077 and sync pnpm-lock.yaml overrides). Author dependabot[bot] + AceHack/Lior, OPEN, base main 14ed583d, squash auto-merge ON (enabled by AceHack). 2 commits, 4 files (+2768/-2678). Graded tip only.
+- Hard fails: none.
+- Clean: all 5 security overrides (axios 1.23.0, es-toolkit 1.54.0, parse5 8.1.1, postcss-selector-parser 7.2.1, qs 6.17.2) and vite ^8.4.6 intact and uniquely resolved in both pnpm lockfiles. Dependabot commit 6d145dc6 had dropped them (only qs 6.16.0 left; locks resolved qs 6.16.0 and postcss-selector-parser 6.0.10); 71cccebe restored them. No downgrades, no domutils/cross-spawn; only major is transitive victory-vendor 37 -> 38 via recharts. Both sites pass frozen install + tsc + vite build (CI lint (Renderers/website) 161020348699 and lint (identity-dla site) 161020348713, and local with identical output hashes) and pnpm audit (0 vulns, local). lint (structural hygiene) GREEN. gate (required) job 161022927910 GREEN.
+- Softs: drift (loud) job 161022989819 red only on pre-existing base commit 53b1ca167 SAST miss (same failure on other open PRs; non-blocking, not in gate needs). lint-overrides-take-effect.ts only checks root lockfiles, not these pnpm sites. 1 Analyze (csharp) job (161020398134) still running at 02:45 ET. gate (required) green was reduced scope (build-and-test, lint (TS), TS hermetic skipped by path filter).
+- Review: /workspace/vera-18081-71cccebe-review.md
+
+Sit leftover; Vera will not merge.
