@@ -1,0 +1,12 @@
+{
+  "pr_number": 18125,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18125-feat-setup-declare-powershell-7-7-1-cross-os-via-mise.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T21:42:39.953Z",
+  "schema_version": "v1",
+  "commit_sha": "8079345ed53b474b824be829adabf36a8389b05c",
+  "title": "feat(setup): declare PowerShell 7.7.1 cross-OS via mise",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T21:42:01Z",
+  "head_ref": "feat/mise-powershell-7-7-1"
+}
