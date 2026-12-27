@@ -1,0 +1,23 @@
+{
+  "pr_number": 18097,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18097-feat-ace-add-live-mise-docker-runner-resolvers-and-coupled-toolchain-upgrade-eng.md",
+  "source_ids": [
+    "comment:PRRC_kwDOSF9kNM8AAAABLe_LNw",
+    "comment:PRRC_kwDOSF9kNM8AAAABLe_LPg",
+    "comment:PRRC_kwDOSF9kNM8AAAABLe_LRA",
+    "comment:PRRC_kwDOSF9kNM8AAAABLe_LRw",
+    "comment:PRRC_kwDOSF9kNM8AAAABLe_LTw",
+    "thread:PRRT_kwDOSF9kNM7JSLSe",
+    "thread:PRRT_kwDOSF9kNM7JSLSi",
+    "thread:PRRT_kwDOSF9kNM7JSLSl",
+    "thread:PRRT_kwDOSF9kNM7JSLSn",
+    "thread:PRRT_kwDOSF9kNM7JSLSo"
+  ],
+  "fetched_at": "2026-12-27T10:30:18.639Z",
+  "schema_version": "v1",
+  "commit_sha": "16b4f95dad1f1f8a9b8830eb406415c742d0c0dd",
+  "title": "feat(ace): add live mise/docker/runner resolvers and coupled toolchain upgrade engine",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T10:29:34Z",
+  "head_ref": "feat/ace-toolchain-upgrade-and-resolvers"
+}
