@@ -46,17 +46,20 @@ function temporalStores(): { readonly default: SqlStore; readonly visibility: Sq
   const app = docs.map((d) => d.toJS() as any).find((v) => v?.kind === "Application");
   const persistence = app.spec.source.helm.valuesObject.server.config.persistence;
   const read = (store: "default" | "visibility"): SqlStore => {
-    const s = persistence[store];
-    expect(s.driver, `${store}.driver`).toBe("sql");
+    const s = persistence.datastores[store];
+    expect(s?.sql, `datastores.${store}.sql`).toBeDefined();
+    const connectAddr = String(s.sql.connectAddr ?? "");
+    const colon = connectAddr.lastIndexOf(":");
+    expect(colon, `${store}.sql.connectAddr must be host:port`).toBeGreaterThan(0);
     return {
-      driver: s.sql.driver,
-      host: s.sql.host,
-      port: s.sql.port,
-      database: s.sql.database,
+      driver: s.sql.pluginName,
+      host: connectAddr.slice(0, colon),
+      port: Number(connectAddr.slice(colon + 1)),
+      database: s.sql.databaseName,
       user: s.sql.user,
       existingSecret: s.sql.existingSecret,
-      // The chart (0.59.0 _helpers.tpl `temporal.persistence.sql.secretKey`) reads
-      // `password` whenever `existingSecret` is set and no `secretKey` overrides it.
+      // Chart 1.10.0 `_helpers.tpl` reads `secretKey` (default `password`)
+      // whenever `existingSecret` is set.
       secretKey: s.sql.secretKey ?? "password",
     };
   };

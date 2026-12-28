@@ -5,7 +5,7 @@
 # `Cluster` `temporal-postgres` in this namespace, declared by the sibling
 # Application `temporal/postgres/Application.yaml` (wave 5, before this one).
 # Temporal's docs list PostgreSQL as a TESTED store for BOTH, and the chart at
-# 0.59.0 branches on `postgres12` for the schema tool (`templates/server-job.yaml`:
+# 1.10.0 branches on `postgres12` for the schema tool (`templates/server-job.yaml`:
 # `update-schema --schema-dir /etc/temporal/schema/postgresql/v12/<store>/versioned`).
 #
 # HISTORY, kept because the reasoning is load-bearing. Until 2026-09-27 both stores
@@ -29,9 +29,8 @@
 # `existingSecret: temporal-postgres-app` for BOTH stores. CNPG generates that
 # Secret from the Cluster's `bootstrap.initdb` (owner `temporal`) and sets the
 # SAME password on the role, so the value the pods read and the value the database
-# checks cannot diverge. The chart reads key `password` (0.59.0 `_helpers.tpl`
-# `temporal.persistence.sql.secretKey`: `password` whenever `existingSecret` is
-# set). The former first-boot seeding Job for `temporal-{default,visibility}-store`
+# checks cannot diverge. The chart reads key `password` (1.10.0
+# `_password-env.yaml`: `key: {{ default "password" $store.config.secretKey }}`). The former first-boot seeding Job for `temporal-{default,visibility}-store`
 # is removed — it minted a password no database role ever carried. Checked by
 # `src/Core.TypeScript/cluster/temporal-datastore.test.ts`.
 #
@@ -48,10 +47,11 @@
 # `caFile` is set below and `enableHostVerification` flips to true.
 #
 # ── SCHEMA: THE CHART'S JOB, AGAINST DATABASES CNPG ALREADY CREATED ──────────
-# `schema.createDatabase.enabled: false` — CNPG creates both databases (initdb for
+# Per-store `createDatabase: false` — CNPG creates both databases (initdb for
 # `temporal`, a `Database` CR for `temporal_visibility`), and role `temporal` has
 # no CREATEDB, so `temporal-sql-tool create-database` could only fail. The
-# `setup-*` and `update-*` init containers still run, per store, every revision.
+# `manage-schema-*-store` init containers (`manageSchema: true`) still run, per
+# store, every revision.
 #
 # ── WHAT HAPPENS WHEN THE DATABASE IS UNAVAILABLE ────────────────────────────
 # Temporal keeps NO local durable state — no PVC, no StatefulSet here. Every
@@ -60,13 +60,13 @@
 #     the frontend returns UNAVAILABLE and the server retries on a backoff. In-flight
 #     workflows STALL and resume once the store returns.
 #   * on a COLD start with the instance not yet accepting connections, the
-#     `temporal-schema-N` Job's `setup-default-store` init container fails and the
+#     `temporal-schema` Job's `manage-schema-default-store` init container fails and the
 #     Job retries (restartPolicy OnFailure, `schema.setup.backoffLimit` 100). That
 #     covers the gap between the Cluster CR existing (wave 5) and its pod being
 #     Ready — a sync wave orders creation, not readiness.
 #
 # ── STORAGE: ZERO PVCs IN THIS RENDER ────────────────────────────────────────
-# `helm template` at 0.59.0 with these values renders Deployments, Services,
+# `helm template` at 1.10.0 with these values renders Deployments, Services,
 # ConfigMaps and one Job — no PersistentVolumeClaim, no StatefulSet. The disk
 # temporal's data lives on is claimed by the CNPG operator on behalf of
 # `temporal/postgres/cluster.yaml` (10Gi, node-local `zeta-block-local`, per CNPG's
@@ -88,7 +88,7 @@ spec:
   source:
     repoURL: https://go.temporal.io/helm-charts
     chart: temporal
-    targetRevision: 0.59.0
+    targetRevision: 1.10.0
     helm:
       releaseName: temporal
       valuesObject:
@@ -105,44 +105,51 @@ spec:
           config:
             persistence:
               defaultStore: default
-              default:
-                driver: sql
-                sql:
-                  driver: postgres12
-                  # The CNPG primary (`temporal/postgres/cluster.yaml`).
-                  host: temporal-postgres-rw.temporal.svc
-                  port: 5432
-                  database: temporal
-                  user: temporal
-                  # No password in git, and none minted here: CNPG generates this
-                  # Secret for role `temporal` from the Cluster's initdb (see the
-                  # CREDENTIALS note in the header). The chart creates no Secret
-                  # when `existingSecret` is set (server-secret.yaml guards on it).
-                  existingSecret: temporal-postgres-app
-                  # sslmode=require — see the TLS note in the header.
-                  tls:
-                    enabled: true
-                    enableHostVerification: false
-                  maxConns: 20
-                  maxIdleConns: 20
-                  maxConnLifetime: 1h
-              visibility:
-                driver: sql
-                sql:
-                  driver: postgres12
-                  host: temporal-postgres-rw.temporal.svc
-                  port: 5432
-                  # A SEPARATE database on the SAME cluster, owned by the same
-                  # role: `temporal/postgres/database.yaml`.
-                  database: temporal_visibility
-                  user: temporal
-                  existingSecret: temporal-postgres-app
-                  tls:
-                    enabled: true
-                    enableHostVerification: false
-                  maxConns: 10
-                  maxIdleConns: 10
-                  maxConnLifetime: 1h
+              visibilityStore: visibility
+              datastores:
+                default:
+                  sql:
+                    # CNPG creates both databases; role `temporal` has no CREATEDB.
+                    createDatabase: false
+                    manageSchema: true
+                    pluginName: postgres12
+                    driverName: postgres12
+                    databaseName: temporal
+                    # The CNPG primary (`temporal/postgres/cluster.yaml`).
+                    connectAddr: temporal-postgres-rw.temporal.svc:5432
+                    connectProtocol: tcp
+                    user: temporal
+                    # No password in git, and none minted here: CNPG generates this
+                    # Secret for role `temporal` from the Cluster's initdb (see the
+                    # CREDENTIALS note in the header). The chart creates no Secret
+                    # when `existingSecret` is set (server-secret.yaml guards on it).
+                    existingSecret: temporal-postgres-app
+                    # sslmode=require — see the TLS note in the header.
+                    tls:
+                      enabled: true
+                      enableHostVerification: false
+                    maxConns: 20
+                    maxIdleConns: 20
+                    maxConnLifetime: 1h
+                visibility:
+                  sql:
+                    createDatabase: false
+                    manageSchema: true
+                    pluginName: postgres12
+                    driverName: postgres12
+                    # A SEPARATE database on the SAME cluster, owned by the same
+                    # role: `temporal/postgres/database.yaml`.
+                    databaseName: temporal_visibility
+                    connectAddr: temporal-postgres-rw.temporal.svc:5432
+                    connectProtocol: tcp
+                    user: temporal
+                    existingSecret: temporal-postgres-app
+                    tls:
+                      enabled: true
+                      enableHostVerification: false
+                    maxConns: 10
+                    maxIdleConns: 10
+                    maxConnLifetime: 1h
         web:
           resources:
             requests:
@@ -154,35 +161,16 @@ spec:
               cpu: 50m
               memory: 64Mi
         schema:
-          # CNPG creates both databases; role `temporal` has no CREATEDB, so the
-          # chart's `create-*-store` init containers could only fail. See header.
-          createDatabase:
-            enabled: false
-          # The schema Job's FOUR init containers (setup + update, per store) run
-          # sequentially, so the pod's effective request is max(init) = this one
-          # value, not four of them.
+          # The schema Job's init containers (manage-schema-{default,visibility}-store)
+          # run sequentially, so the pod's effective request is max(init) = this one
+          # value, not the sum. Per-store createDatabase/manageSchema live under
+          # server.config.persistence.datastores.<name>.sql in chart 1.x.
           resources:
             requests:
               cpu: 100m
               memory: 128Mi
-        # Every bundled subchart OFF. `cassandra` and `elasticsearch` are the
-        # two that matter: leaving either on adds a stateful service (and, for
-        # elasticsearch, 3 x 1000m/2048Mi — which is the whole of the 3000m /
-        # 6144Mi this app used to be charged in storage-profiles.json's
-        # ungovernedRequests, measured from chart defaults nobody had rendered
-        # against THIS Application's values).
-        cassandra:
-          enabled: false
-        mysql:
-          enabled: false
-        postgresql:
-          enabled: false
-        elasticsearch:
-          enabled: false
-        prometheus:
-          enabled: false
-        grafana:
-          enabled: false
+        # Bundled subcharts (cassandra, mysql, postgresql, elasticsearch,
+        # prometheus, grafana) were removed upstream in temporal chart 1.0.0-rc.2.
   destination:
     server: https://kubernetes.default.svc
     namespace: temporal

@@ -129,10 +129,10 @@ describe("the historical cases this checker exists for", () => {
 
   test("temporal's chart-pin clause is still TRUE, and stays green -- the check discriminates", () => {
     // The whole risk in a checker like this is that it reddens everything old.
-    // The same reconstructed reason carries a claim that has NOT expired (the
-    // chart is still pinned at 0.59.0) and that citation holds.
+    // The chart pin moved to 1.10.0 (from 0.59.0 in the historical snapshot above);
+    // asserting the current pin keeps the discriminating check green.
     const verdict = checkCitation(
-      only("[cite: chart-pin full-ai-cluster/temporal temporal 0.59.0]"),
+      only("[cite: chart-pin full-ai-cluster/temporal temporal 1.10.0]"),
       EVIDENCE,
       subject("temporal", ""),
     );

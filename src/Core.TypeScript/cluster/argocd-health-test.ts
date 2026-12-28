@@ -754,7 +754,7 @@ export const DEV_EXCLUDED_REASONS: ReadonlyMap<string, string> = new Map([
       "[cite: no-unrenderable full-ai-cluster/temporal] " +
       "[cite: renders full-ai-cluster/temporal] " +
       "[cite: no-pvc full-ai-cluster/temporal] " +
-      "[cite: chart-pin full-ai-cluster/temporal temporal 0.59.0] " +
+      "[cite: chart-pin full-ai-cluster/temporal temporal 1.10.0] " +
       "[cite: glob-defers temporal] " +
       "UPDATE 2026-09-23: independently of both blockers, it requests 1184Mi at `dev` against a lane that is now " +
       "OVER its budget by 4172Mi [cite: lane-memory dev 13388 over] -- it had 116Mi left until 2026-09-25. The " +

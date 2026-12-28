@@ -13196,12 +13196,13 @@
       "dynamic": [],
       "charts": ["<root>=ziti-controller@3.4.2"]
     },
-    "https://go.temporal.io/helm-charts|temporal|0.59.0": {
+    "https://go.temporal.io/helm-charts|temporal|1.10.0": {
       "literal": {
         "additionalAnnotations": {},
         "additionalLabels": {},
         "admintools": {
           "additionalEnv": {},
+          "additionalEnvConfigMapName": {},
           "additionalEnvSecretName": {},
           "additionalInitContainers": {},
           "additionalVolumeMounts": {},
@@ -13210,675 +13211,41 @@
           "containerSecurityContext": {},
           "deploymentAnnotations": {},
           "deploymentLabels": {},
+          "deploymentStrategy": {},
           "enabled": {},
           "image": {
             "pullPolicy": {},
             "repository": {},
             "tag": {}
           },
+          "minReadySeconds": {},
           "nodeSelector": {},
           "podAnnotations": {},
           "podDisruptionBudget": {},
           "podLabels": {},
+          "priorityClassName": {},
           "resources": {},
+          "runtimeClassName": {},
+          "schedulerName": {},
           "securityContext": {},
           "service": {
             "annotations": {},
             "port": {},
             "type": {}
           },
-          "tolerations": {}
-        },
-        "cassandra": {
-          "affinity": {},
-          "argsOverrides": {},
-          "backup": {
-            "annotations": {
-              "iam": {
-                "amazonaws": {
-                  "com/role": {}
-                }
-              }
-            },
-            "destination": {},
-            "enabled": {},
-            "env": {},
-            "extraArgs": {},
-            "image": {
-              "repository": {},
-              "tag": {}
-            },
-            "resources": {
-              "limits": {
-                "cpu": {},
-                "memory": {}
-              },
-              "requests": {
-                "cpu": {},
-                "memory": {}
-              }
-            },
-            "schedule": {}
-          },
-          "commandOverrides": {},
-          "config": {
-            "cluster_domain": {},
-            "cluster_name": {},
-            "cluster_size": {},
-            "dc_name": {},
-            "endpoint_snitch": {},
-            "heap_new_size": {},
-            "max_heap_size": {},
-            "num_tokens": {},
-            "ports": {
-              "agent": {},
-              "cql": {},
-              "thrift": {}
-            },
-            "rack_name": {},
-            "seed_size": {},
-            "seeds": {},
-            "start_rpc": {}
-          },
-          "configOverrides": {},
-          "enabled": {},
-          "env": {},
-          "exporter": {
-            "additionalLabels": {},
-            "enabled": {},
-            "image": {
-              "repo": {},
-              "tag": {}
-            },
-            "jvmOpts": {},
-            "port": {},
-            "resources": {},
-            "servicemonitor": {}
-          },
-          "fullnameOverride": {},
-          "hostNetwork": {},
-          "image": {
-            "pullPolicy": {},
-            "pullSecrets": {},
-            "repo": {},
-            "tag": {}
-          },
-          "livenessProbe": {
-            "failureThreshold": {},
-            "initialDelaySeconds": {},
-            "periodSeconds": {},
-            "successThreshold": {},
-            "timeoutSeconds": {}
-          },
-          "metrics": {
-            "serviceMonitor": {
-              "additionalLabels": {}
-            }
-          },
-          "nameOverride": {},
-          "persistence": {
-            "accessMode": {},
-            "enabled": {},
-            "size": {},
-            "storageClass": {}
-          },
-          "podAnnotations": {},
-          "podDisruptionBudget": {},
-          "podLabels": {},
-          "podManagementPolicy": {},
-          "podSettings": {
-            "terminationGracePeriodSeconds": {}
-          },
-          "rbac": {
-            "create": {}
-          },
-          "readinessProbe": {
-            "address": {},
-            "failureThreshold": {},
-            "initialDelaySeconds": {},
-            "periodSeconds": {},
-            "successThreshold": {},
-            "timeoutSeconds": {}
-          },
-          "resources": {},
-          "schedulerName": {},
-          "securityContext": {
-            "enabled": {},
-            "fsGroup": {},
-            "runAsUser": {}
-          },
-          "selector": {},
-          "service": {
-            "annotations": {},
-            "type": {}
-          },
-          "serviceAccount": {
-            "create": {},
-            "name": {}
-          },
+          "serviceAccount": {},
+          "temporalAddress": {},
           "tolerations": {},
-          "updateStrategy": {
-            "type": {}
-          }
+          "useExternalFrontend": {}
         },
+        "cassandra": {},
         "debug": {},
         "elasticsearch": {},
+        "extraObjects": {},
         "fullnameOverride": {},
-        "grafana": {
-          "admin": {
-            "existingSecret": {},
-            "passwordKey": {},
-            "userKey": {}
-          },
-          "adminPassword": {},
-          "adminUser": {},
-          "affinity": {},
-          "alerting": {},
-          "annotations": {},
-          "args": {},
-          "assertNoLeakedSecrets": {},
-          "automountServiceAccountToken": {},
-          "autoscaling": {
-            "behavior": {},
-            "enabled": {},
-            "maxReplicas": {},
-            "minReplicas": {},
-            "targetCPU": {},
-            "targetMemory": {}
-          },
-          "command": {},
-          "configMapAnnotations": {},
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "seccompProfile": {
-              "type": {}
-            }
-          },
-          "createConfigmap": {},
-          "dashboardProviders": {},
-          "dashboards": {},
-          "dashboardsConfigMaps": {},
-          "datasources": {},
-          "deploymentStrategy": {
-            "type": {}
-          },
-          "dnsConfig": {},
-          "dnsPolicy": {},
-          "downloadDashboards": {
-            "env": {},
-            "envFromSecret": {},
-            "envValueFrom": {},
-            "resources": {},
-            "securityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "seccompProfile": {
-                "type": {}
-              }
-            }
-          },
-          "downloadDashboardsImage": {
-            "pullPolicy": {},
-            "registry": {},
-            "repository": {},
-            "sha": {},
-            "tag": {}
-          },
-          "enableKubeBackwardCompatibility": {},
-          "enableServiceLinks": {},
-          "enabled": {},
-          "env": {},
-          "envFromConfigMaps": {},
-          "envFromSecret": {},
-          "envFromSecrets": {},
-          "envRenderSecret": {},
-          "envValueFrom": {},
-          "extraConfigmapMounts": {},
-          "extraContainerVolumes": {},
-          "extraContainers": {},
-          "extraEmptyDirMounts": {},
-          "extraExposePorts": {},
-          "extraInitContainers": {},
-          "extraLabels": {},
-          "extraObjects": {},
-          "extraSecretMounts": {},
-          "extraVolumeMounts": {},
-          "extraVolumes": {},
-          "fullnameOverride": {},
-          "global": {
-            "imagePullSecrets": {},
-            "imageRegistry": {}
-          },
-          "gossipPortName": {},
-          "grafana": {
-            "ini": {
-              "analytics": {
-                "check_for_updates": {}
-              },
-              "grafana_net": {
-                "url": {}
-              },
-              "log": {
-                "mode": {}
-              },
-              "paths": {
-                "data": {},
-                "logs": {},
-                "plugins": {},
-                "provisioning": {}
-              },
-              "server": {
-                "domain": {}
-              }
-            }
-          },
-          "headlessService": {},
-          "hostAliases": {},
-          "image": {
-            "pullPolicy": {},
-            "pullSecrets": {},
-            "registry": {},
-            "repository": {},
-            "sha": {},
-            "tag": {}
-          },
-          "imageRenderer": {
-            "affinity": {},
-            "annotations": {},
-            "appProtocol": {},
-            "autoscaling": {
-              "behavior": {},
-              "enabled": {},
-              "maxReplicas": {},
-              "minReplicas": {},
-              "targetCPU": {},
-              "targetMemory": {}
-            },
-            "command": {},
-            "containerSecurityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
-            "deploymentStrategy": {},
-            "enabled": {},
-            "env": {},
-            "envValueFrom": {},
-            "grafanaProtocol": {},
-            "grafanaSubPath": {},
-            "hostAliases": {},
-            "image": {
-              "pullPolicy": {},
-              "pullSecrets": {},
-              "registry": {},
-              "repository": {},
-              "sha": {},
-              "tag": {}
-            },
-            "labels": {},
-            "networkPolicy": {
-              "extraIngressSelectors": {},
-              "limitEgress": {},
-              "limitIngress": {}
-            },
-            "nodeSelector": {},
-            "podAnnotations": {},
-            "podLabels": {},
-            "podPortName": {},
-            "priorityClassName": {},
-            "replicas": {},
-            "resources": {},
-            "revisionHistoryLimit": {},
-            "schedulerName": {},
-            "securityContext": {},
-            "service": {
-              "annotations": {},
-              "appProtocol": {},
-              "clusterIP": {},
-              "enabled": {},
-              "labels": {},
-              "port": {},
-              "portName": {},
-              "targetPort": {}
-            },
-            "serviceAccountName": {},
-            "serviceMonitor": {
-              "enabled": {},
-              "interval": {},
-              "labels": {},
-              "namespace": {},
-              "path": {},
-              "relabelings": {},
-              "scheme": {},
-              "scrapeTimeout": {},
-              "targetLabels": {},
-              "tlsConfig": {}
-            },
-            "tolerations": {}
-          },
-          "ingress": {
-            "annotations": {},
-            "enabled": {},
-            "extraPaths": {},
-            "hosts": {},
-            "ingressClassName": {},
-            "labels": {},
-            "path": {},
-            "pathType": {},
-            "tls": {}
-          },
-          "initChownData": {
-            "enabled": {},
-            "image": {
-              "pullPolicy": {},
-              "registry": {},
-              "repository": {},
-              "sha": {},
-              "tag": {}
-            },
-            "resources": {},
-            "securityContext": {
-              "capabilities": {
-                "add": {}
-              },
-              "runAsNonRoot": {},
-              "runAsUser": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            }
-          },
-          "labels": {},
-          "ldap": {
-            "config": {},
-            "enabled": {},
-            "existingSecret": {}
-          },
-          "lifecycleHooks": {},
-          "livenessProbe": {
-            "failureThreshold": {},
-            "httpGet": {
-              "path": {},
-              "port": {}
-            },
-            "initialDelaySeconds": {},
-            "timeoutSeconds": {}
-          },
-          "nameOverride": {},
-          "namespaceOverride": {},
-          "networkPolicy": {
-            "allowExternal": {},
-            "egress": {
-              "blockDNSResolution": {},
-              "enabled": {},
-              "ports": {},
-              "to": {}
-            },
-            "enabled": {},
-            "explicitNamespacesSelector": {},
-            "ingress": {}
-          },
-          "nodeSelector": {},
-          "notifiers": {},
-          "persistence": {
-            "accessModes": {},
-            "annotations": {},
-            "enabled": {},
-            "existingClaim": {},
-            "extraPvcLabels": {},
-            "finalizers": {},
-            "inMemory": {
-              "enabled": {},
-              "sizeLimit": {}
-            },
-            "selectorLabels": {},
-            "size": {},
-            "storageClassName": {},
-            "subPath": {},
-            "type": {}
-          },
-          "plugins": {},
-          "podAnnotations": {},
-          "podDisruptionBudget": {},
-          "podLabels": {},
-          "podPortName": {},
-          "priorityClassName": {},
-          "rbac": {
-            "create": {},
-            "extraClusterRoleRules": {},
-            "extraRoleRules": {},
-            "namespaced": {},
-            "pspEnabled": {},
-            "pspUseAppArmor": {},
-            "useExistingClusterRole": {},
-            "useExistingRole": {}
-          },
-          "readinessProbe": {
-            "httpGet": {
-              "path": {},
-              "port": {}
-            }
-          },
-          "replicas": {},
-          "resources": {},
-          "revisionHistoryLimit": {},
-          "schedulerName": {},
-          "securityContext": {
-            "fsGroup": {},
-            "runAsGroup": {},
-            "runAsNonRoot": {},
-            "runAsUser": {}
-          },
-          "service": {
-            "annotations": {},
-            "appProtocol": {},
-            "clusterIP": {},
-            "enabled": {},
-            "externalIPs": {},
-            "externalTrafficPolicy": {},
-            "labels": {},
-            "loadBalancerClass": {},
-            "loadBalancerIP": {},
-            "loadBalancerSourceRanges": {},
-            "nodePort": {},
-            "port": {},
-            "portName": {},
-            "targetPort": {},
-            "type": {}
-          },
-          "serviceAccount": {
-            "annotations": {},
-            "autoMount": {},
-            "automountServiceAccountToken": {},
-            "create": {},
-            "labels": {},
-            "name": {},
-            "nameTest": {}
-          },
-          "serviceMonitor": {
-            "enabled": {},
-            "interval": {},
-            "labels": {},
-            "metricRelabelings": {},
-            "namespace": {},
-            "path": {},
-            "relabelings": {},
-            "scheme": {},
-            "scrapeTimeout": {},
-            "targetLabels": {},
-            "tlsConfig": {}
-          },
-          "sidecar": {
-            "alerts": {
-              "enabled": {},
-              "env": {},
-              "extraMounts": {},
-              "ignoreAlreadyProcessed": {},
-              "initAlerts": {},
-              "label": {},
-              "labelValue": {},
-              "logLevel": {},
-              "reloadURL": {},
-              "resource": {},
-              "script": {},
-              "searchNamespace": {},
-              "sizeLimit": {},
-              "skipReload": {},
-              "skipTlsVerify": {},
-              "watchClientTimeout": {},
-              "watchMethod": {},
-              "watchServerTimeout": {}
-            },
-            "dashboards": {
-              "SCProvider": {},
-              "defaultFolderName": {},
-              "enabled": {},
-              "env": {},
-              "extraMounts": {},
-              "folder": {},
-              "folderAnnotation": {},
-              "ignoreAlreadyProcessed": {},
-              "label": {},
-              "labelValue": {},
-              "logLevel": {},
-              "provider": {
-                "allowUiUpdates": {},
-                "disableDelete": {},
-                "folder": {},
-                "folderUid": {},
-                "foldersFromFilesStructure": {},
-                "name": {},
-                "orgid": {},
-                "type": {},
-                "updateIntervalSeconds": {}
-              },
-              "reloadURL": {},
-              "resource": {},
-              "script": {},
-              "searchNamespace": {},
-              "sizeLimit": {},
-              "skipReload": {},
-              "watchClientTimeout": {},
-              "watchMethod": {},
-              "watchServerTimeout": {}
-            },
-            "datasources": {
-              "enabled": {},
-              "env": {},
-              "envValueFrom": {},
-              "ignoreAlreadyProcessed": {},
-              "initDatasources": {},
-              "label": {},
-              "labelValue": {},
-              "logLevel": {},
-              "reloadURL": {},
-              "resource": {},
-              "script": {},
-              "searchNamespace": {},
-              "sizeLimit": {},
-              "skipReload": {},
-              "watchClientTimeout": {},
-              "watchMethod": {},
-              "watchServerTimeout": {}
-            },
-            "enableUniqueFilenames": {},
-            "image": {
-              "registry": {},
-              "repository": {},
-              "sha": {},
-              "tag": {}
-            },
-            "imagePullPolicy": {},
-            "livenessProbe": {},
-            "logLevel": {},
-            "notifiers": {
-              "enabled": {},
-              "env": {},
-              "ignoreAlreadyProcessed": {},
-              "initNotifiers": {},
-              "label": {},
-              "labelValue": {},
-              "logLevel": {},
-              "reloadURL": {},
-              "resource": {},
-              "script": {},
-              "searchNamespace": {},
-              "sizeLimit": {},
-              "skipReload": {},
-              "watchClientTimeout": {},
-              "watchMethod": {},
-              "watchServerTimeout": {}
-            },
-            "plugins": {
-              "enabled": {},
-              "env": {},
-              "ignoreAlreadyProcessed": {},
-              "initPlugins": {},
-              "label": {},
-              "labelValue": {},
-              "logLevel": {},
-              "reloadURL": {},
-              "resource": {},
-              "script": {},
-              "searchNamespace": {},
-              "sizeLimit": {},
-              "skipReload": {},
-              "watchClientTimeout": {},
-              "watchMethod": {},
-              "watchServerTimeout": {}
-            },
-            "readinessProbe": {},
-            "resources": {},
-            "securityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "seccompProfile": {
-                "type": {}
-              }
-            },
-            "skipTlsVerify": {}
-          },
-          "smtp": {
-            "existingSecret": {},
-            "passwordKey": {},
-            "userKey": {}
-          },
-          "testFramework": {
-            "enabled": {},
-            "image": {
-              "registry": {},
-              "repository": {},
-              "tag": {}
-            },
-            "imagePullPolicy": {},
-            "resources": {},
-            "securityContext": {}
-          },
-          "tolerations": {},
-          "topologySpreadConstraints": {},
-          "useStatefulSet": {}
-        },
+        "grafana": {},
         "imagePullSecrets": {},
-        "mysql": {
-          "enabled": {},
-          "mysqlPassword": {},
-          "mysqlUser": {},
-          "service": {
-            "port": {}
-          }
-        },
+        "mysql": {},
         "nameOverride": {},
         "path": {
           "to": {
@@ -13887,826 +13254,23 @@
             }
           }
         },
-        "postgresql": {
-          "enabled": {},
-          "postgresqlPassword": {},
-          "postgresqlUser": {},
-          "service": {
-            "port": {}
-          }
-        },
-        "prometheus": {
-          "alertRelabelConfigs": {},
-          "alertmanager": {
-            "additionalPeers": {},
-            "affinity": {},
-            "automountServiceAccountToken": {},
-            "baseURL": {},
-            "command": {},
-            "config": {},
-            "configAnnotations": {},
-            "configmapReload": {
-              "containerPort": {},
-              "enabled": {},
-              "extraArgs": {},
-              "extraEnv": {},
-              "extraVolumeMounts": {},
-              "image": {
-                "pullPolicy": {},
-                "repository": {},
-                "tag": {}
-              },
-              "name": {},
-              "resources": {},
-              "securityContext": {}
-            },
-            "dnsConfig": {},
-            "enabled": {},
-            "extraArgs": {},
-            "extraContainers": {},
-            "extraEnv": {},
-            "extraInitContainers": {},
-            "extraSecretMounts": {},
-            "extraVolumeMounts": {},
-            "extraVolumes": {},
-            "fullnameOverride": {},
-            "hostAliases": {},
-            "image": {
-              "pullPolicy": {},
-              "repository": {},
-              "tag": {}
-            },
-            "imagePullSecrets": {},
-            "ingress": {
-              "annotations": {},
-              "className": {},
-              "enabled": {},
-              "hosts": {},
-              "tls": {}
-            },
-            "ingressPerReplica": {},
-            "livenessProbe": {},
-            "minReadySeconds": {},
-            "nameOverride": {},
-            "namespaceOverride": {},
-            "nodeSelector": {},
-            "persistence": {
-              "accessModes": {},
-              "enabled": {},
-              "size": {},
-              "storageClass": {}
-            },
-            "podAnnotations": {},
-            "podAntiAffinity": {},
-            "podAntiAffinityTopologyKey": {},
-            "podDisruptionBudget": {},
-            "podLabels": {},
-            "podSecurityContext": {},
-            "prefixURL": {},
-            "priorityClassName": {},
-            "readinessProbe": {},
-            "replicaCount": {},
-            "resources": {},
-            "revisionHistoryLimit": {},
-            "schedulerName": {},
-            "securityContext": {},
-            "service": {
-              "annotations": {},
-              "clusterPort": {},
-              "extraPorts": {},
-              "ipDualStack": {
-                "enabled": {},
-                "ipFamilies": {},
-                "ipFamilyPolicy": {}
-              },
-              "labels": {},
-              "loadBalancerIP": {},
-              "loadBalancerSourceRanges": {},
-              "nodePort": {},
-              "port": {},
-              "servicePort": {},
-              "type": {}
-            },
-            "serviceAccount": {
-              "annotations": {},
-              "create": {},
-              "name": {}
-            },
-            "servicePerReplica": {},
-            "statefulSet": {
-              "annotations": {}
-            },
-            "templates": {},
-            "testFramework": {
-              "annotations": {
-                "helm": {
-                  "sh/hook": {}
-                }
-              },
-              "enabled": {}
-            },
-            "tolerations": {},
-            "topologySpreadConstraints": {}
-          },
-          "commonMetaLabels": {},
-          "configmapReload": {
-            "env": {},
-            "prometheus": {
-              "containerPort": {},
-              "containerSecurityContext": {},
-              "enabled": {},
-              "extraArgs": {},
-              "extraConfigmapMounts": {},
-              "extraVolumeDirs": {},
-              "extraVolumeMounts": {},
-              "image": {
-                "digest": {},
-                "pullPolicy": {},
-                "repository": {},
-                "tag": {}
-              },
-              "name": {},
-              "resources": {}
-            },
-            "reloadUrl": {}
-          },
-          "enabled": {},
-          "extraManifests": {},
-          "extraScrapeConfigs": {},
-          "forceNamespace": {},
-          "fullnameOverride": {},
-          "imagePullSecrets": {},
-          "kube-state-metrics": {
-            "affinity": {},
-            "annotations": {},
-            "autosharding": {
-              "enabled": {}
-            },
-            "collectors": {},
-            "containerSecurityContext": {},
-            "containers": {},
-            "customLabels": {},
-            "customResourceState": {
-              "config": {},
-              "enabled": {}
-            },
-            "enabled": {},
-            "extraArgs": {},
-            "extraManifests": {},
-            "fullnameOverride": {},
-            "global": {
-              "imagePullSecrets": {},
-              "imageRegistry": {}
-            },
-            "hostNetwork": {},
-            "image": {
-              "pullPolicy": {},
-              "registry": {},
-              "repository": {},
-              "sha": {},
-              "tag": {}
-            },
-            "imagePullSecrets": {},
-            "initContainers": {},
-            "kubeRBACProxy": {
-              "containerSecurityContext": {},
-              "enabled": {},
-              "extraArgs": {},
-              "image": {
-                "pullPolicy": {},
-                "registry": {},
-                "repository": {},
-                "sha": {},
-                "tag": {}
-              },
-              "resources": {},
-              "volumeMounts": {}
-            },
-            "kubeTargetVersionOverride": {},
-            "kubeconfig": {
-              "enabled": {},
-              "secret": {}
-            },
-            "livenessProbe": {
-              "failureThreshold": {},
-              "httpGet": {
-                "httpHeaders": {},
-                "scheme": {}
-              },
-              "initialDelaySeconds": {},
-              "periodSeconds": {},
-              "successThreshold": {},
-              "timeoutSeconds": {}
-            },
-            "metricAllowlist": {},
-            "metricAnnotationsAllowList": {},
-            "metricDenylist": {},
-            "metricLabelsAllowlist": {},
-            "nameOverride": {},
-            "namespaceOverride": {},
-            "namespaces": {},
-            "namespacesDenylist": {},
-            "networkPolicy": {
-              "cilium": {
-                "kubeApiServerSelector": {}
-              },
-              "egress": {},
-              "enabled": {},
-              "flavor": {},
-              "ingress": {},
-              "podSelector": {}
-            },
-            "nodeSelector": {},
-            "podAnnotations": {},
-            "podDisruptionBudget": {},
-            "podSecurityPolicy": {
-              "additionalVolumes": {},
-              "annotations": {},
-              "enabled": {}
-            },
-            "priorityClassName": {},
-            "prometheus": {
-              "monitor": {}
-            },
-            "prometheusScrape": {},
-            "rbac": {
-              "create": {},
-              "extraRules": {},
-              "useClusterRole": {},
-              "useExistingRole": {}
-            },
-            "readinessProbe": {
-              "failureThreshold": {},
-              "httpGet": {
-                "httpHeaders": {},
-                "scheme": {}
-              },
-              "initialDelaySeconds": {},
-              "periodSeconds": {},
-              "successThreshold": {},
-              "timeoutSeconds": {}
-            },
-            "releaseLabel": {},
-            "releaseNamespace": {},
-            "replicas": {},
-            "resources": {},
-            "revisionHistoryLimit": {},
-            "securityContext": {
-              "enabled": {},
-              "fsGroup": {},
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
-            "selectorOverride": {},
-            "selfMonitor": {
-              "enabled": {},
-              "telemetryHost": {},
-              "telemetryNodePort": {},
-              "telemetryPort": {}
-            },
-            "service": {
-              "annotations": {},
-              "clusterIP": {},
-              "ipDualStack": {
-                "enabled": {},
-                "ipFamilies": {},
-                "ipFamilyPolicy": {}
-              },
-              "loadBalancerIP": {},
-              "loadBalancerSourceRanges": {},
-              "nodePort": {},
-              "port": {},
-              "type": {}
-            },
-            "serviceAccount": {
-              "annotations": {},
-              "create": {},
-              "imagePullSecrets": {},
-              "name": {}
-            },
-            "tolerations": {},
-            "topologySpreadConstraints": {},
-            "updateStrategy": {},
-            "verticalPodAutoscaler": {
-              "controlledResources": {},
-              "controlledValues": {},
-              "enabled": {},
-              "maxAllowed": {},
-              "minAllowed": {},
-              "recommenders": {},
-              "updatePolicy": {}
-            },
-            "volumeMounts": {},
-            "volumes": {}
-          },
-          "nameOverride": {},
-          "networkPolicy": {
-            "enabled": {}
-          },
-          "nodeExporter": {
-            "enabled": {}
-          },
-          "podSecurityPolicy": {
-            "enabled": {}
-          },
-          "prometheus-node-exporter": {
-            "affinity": {},
-            "configmaps": {},
-            "containerSecurityContext": {
-              "allowPrivilegeEscalation": {},
-              "readOnlyRootFilesystem": {}
-            },
-            "daemonsetAnnotations": {},
-            "dnsConfig": {},
-            "enabled": {},
-            "endpoints": {},
-            "env": {},
-            "extraArgs": {},
-            "extraHostVolumeMounts": {},
-            "extraInitContainers": {},
-            "extraManifests": {},
-            "fullnameOverride": {},
-            "global": {
-              "imagePullSecrets": {},
-              "imageRegistry": {}
-            },
-            "hostNetwork": {},
-            "hostPID": {},
-            "hostProcFsMount": {
-              "mountPropagation": {}
-            },
-            "hostRootFsMount": {
-              "enabled": {},
-              "mountPropagation": {}
-            },
-            "hostSysFsMount": {
-              "mountPropagation": {}
-            },
-            "image": {
-              "digest": {},
-              "pullPolicy": {},
-              "registry": {},
-              "repository": {},
-              "sha": {},
-              "tag": {}
-            },
-            "imagePullSecrets": {},
-            "kubeRBACProxy": {
-              "containerSecurityContext": {},
-              "enableHostPort": {},
-              "enableProxyEndpointsHostPort": {},
-              "enabled": {},
-              "env": {},
-              "extraArgs": {},
-              "image": {
-                "pullPolicy": {},
-                "registry": {},
-                "repository": {},
-                "sha": {},
-                "tag": {}
-              },
-              "port": {},
-              "portName": {},
-              "proxyEndpointsPort": {},
-              "resources": {}
-            },
-            "livenessProbe": {
-              "failureThreshold": {},
-              "httpGet": {
-                "httpHeaders": {},
-                "scheme": {}
-              },
-              "initialDelaySeconds": {},
-              "periodSeconds": {},
-              "successThreshold": {},
-              "timeoutSeconds": {}
-            },
-            "nameOverride": {},
-            "namespaceOverride": {},
-            "networkPolicy": {
-              "enabled": {}
-            },
-            "nodeSelector": {
-              "kubernetes": {
-                "io/os": {}
-              }
-            },
-            "podAnnotations": {
-              "cluster-autoscaler": {
-                "kubernetes": {
-                  "io/safe-to-evict": {}
-                }
-              }
-            },
-            "podLabels": {},
-            "priorityClassName": {},
-            "prometheus": {
-              "monitor": {},
-              "podMonitor": {}
-            },
-            "rbac": {
-              "create": {},
-              "pspAnnotations": {},
-              "pspEnabled": {},
-              "useExistingRole": {}
-            },
-            "readinessProbe": {
-              "failureThreshold": {},
-              "httpGet": {
-                "httpHeaders": {},
-                "scheme": {}
-              },
-              "initialDelaySeconds": {},
-              "periodSeconds": {},
-              "successThreshold": {},
-              "timeoutSeconds": {}
-            },
-            "releaseLabel": {},
-            "resources": {},
-            "restartPolicy": {},
-            "revisionHistoryLimit": {},
-            "secrets": {},
-            "securityContext": {
-              "fsGroup": {},
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {}
-            },
-            "service": {
-              "annotations": {
-                "prometheus": {
-                  "io/scrape": {}
-                }
-              },
-              "clusterIP": {},
-              "enabled": {},
-              "externalTrafficPolicy": {},
-              "ipDualStack": {
-                "enabled": {},
-                "ipFamilies": {},
-                "ipFamilyPolicy": {}
-              },
-              "listenOnAllInterfaces": {},
-              "nodePort": {},
-              "port": {},
-              "portName": {},
-              "targetPort": {},
-              "type": {}
-            },
-            "serviceAccount": {
-              "annotations": {},
-              "automountServiceAccountToken": {},
-              "create": {},
-              "imagePullSecrets": {},
-              "name": {}
-            },
-            "sidecarHostVolumeMounts": {},
-            "sidecarVolumeMount": {},
-            "sidecars": {},
-            "terminationGracePeriodSeconds": {},
-            "terminationMessageParams": {
-              "enabled": {},
-              "terminationMessagePath": {},
-              "terminationMessagePolicy": {}
-            },
-            "tolerations": {},
-            "updateStrategy": {
-              "rollingUpdate": {
-                "maxUnavailable": {}
-              },
-              "type": {}
-            },
-            "version": {},
-            "verticalPodAutoscaler": {
-              "controlledResources": {},
-              "controlledValues": {},
-              "enabled": {},
-              "maxAllowed": {},
-              "minAllowed": {},
-              "recommenders": {},
-              "updatePolicy": {}
-            }
-          },
-          "prometheus-pushgateway": {
-            "affinity": {},
-            "automountServiceAccountToken": {},
-            "containerSecurityContext": {},
-            "enabled": {},
-            "extraArgs": {},
-            "extraContainers": {},
-            "extraInitContainers": {},
-            "extraManifests": {},
-            "extraVars": {},
-            "extraVolumeMounts": {},
-            "extraVolumes": {},
-            "fullnameOverride": {},
-            "hostAliases": {},
-            "image": {
-              "pullPolicy": {},
-              "repository": {},
-              "tag": {}
-            },
-            "imagePullSecrets": {},
-            "ingress": {
-              "annotations": {},
-              "className": {},
-              "enabled": {},
-              "extraPaths": {},
-              "hosts": {},
-              "path": {},
-              "pathType": {},
-              "tls": {}
-            },
-            "liveness": {
-              "enabled": {},
-              "probe": {}
-            },
-            "nameOverride": {},
-            "namespaceOverride": {},
-            "networkPolicy": {},
-            "nodeSelector": {},
-            "persistentVolume": {
-              "accessModes": {},
-              "annotations": {},
-              "enabled": {},
-              "existingClaim": {},
-              "mountPath": {},
-              "size": {},
-              "storageClass": {},
-              "subPath": {}
-            },
-            "persistentVolumeLabels": {},
-            "podAnnotations": {},
-            "podAntiAffinity": {},
-            "podAntiAffinityTopologyKey": {},
-            "podDisruptionBudget": {},
-            "podLabels": {},
-            "priorityClassName": {},
-            "readiness": {
-              "enabled": {},
-              "probe": {}
-            },
-            "replicaCount": {},
-            "resources": {},
-            "runAsStatefulSet": {},
-            "securityContext": {
-              "fsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {}
-            },
-            "service": {
-              "clusterIP": {},
-              "ipDualStack": {
-                "enabled": {},
-                "ipFamilies": {},
-                "ipFamilyPolicy": {}
-              },
-              "loadBalancerIP": {},
-              "loadBalancerSourceRanges": {},
-              "nodePort": {},
-              "port": {},
-              "portName": {},
-              "targetPort": {},
-              "type": {}
-            },
-            "serviceAccount": {
-              "annotations": {},
-              "create": {},
-              "name": {}
-            },
-            "serviceAccountLabels": {},
-            "serviceAnnotations": {},
-            "serviceLabels": {},
-            "serviceMonitor": {
-              "additionalLabels": {},
-              "bearerTokenFile": {},
-              "enabled": {},
-              "honorLabels": {},
-              "interval": {},
-              "metricRelabelings": {},
-              "namespace": {},
-              "relabelings": {},
-              "scheme": {},
-              "scrapeTimeout": {},
-              "telemetryPath": {},
-              "tlsConfig": {}
-            },
-            "strategy": {
-              "type": {}
-            },
-            "tolerations": {},
-            "topologySpreadConstraints": {},
-            "webConfiguration": {}
-          },
-          "rbac": {
-            "create": {}
-          },
-          "ruleFiles": {},
-          "scrapeConfigFiles": {},
-          "server": {
-            "affinity": {},
-            "alertmanagers": {},
-            "automountServiceAccountToken": {},
-            "baseURL": {},
-            "clusterRoleNameOverride": {},
-            "command": {},
-            "configFromSecret": {},
-            "configMapAnnotations": {},
-            "configMapOverrideName": {},
-            "configPath": {},
-            "containerSecurityContext": {},
-            "defaultFlagsOverride": {},
-            "deploymentAnnotations": {},
-            "dnsConfig": {},
-            "dnsPolicy": {},
-            "emptyDir": {
-              "sizeLimit": {}
-            },
-            "enableServiceLinks": {},
-            "env": {},
-            "exemplars": {},
-            "extraArgs": {},
-            "extraConfigmapLabels": {},
-            "extraConfigmapMounts": {},
-            "extraFlags": {},
-            "extraHostPathMounts": {},
-            "extraInitContainers": {},
-            "extraSecretMounts": {},
-            "extraVolumeMounts": {},
-            "extraVolumes": {},
-            "fullnameOverride": {},
-            "global": {},
-            "hostAliases": {},
-            "hostNetwork": {},
-            "hostPort": {},
-            "image": {
-              "digest": {},
-              "pullPolicy": {},
-              "repository": {},
-              "tag": {}
-            },
-            "ingress": {
-              "annotations": {},
-              "enabled": {},
-              "extraLabels": {},
-              "extraPaths": {},
-              "hosts": {},
-              "ingressClassName": {},
-              "path": {},
-              "pathType": {},
-              "servicePort": {},
-              "tls": {}
-            },
-            "livenessProbeFailureThreshold": {},
-            "livenessProbeInitialDelay": {},
-            "livenessProbePeriodSeconds": {},
-            "livenessProbeSuccessThreshold": {},
-            "livenessProbeTimeout": {},
-            "name": {},
-            "namespaces": {},
-            "nodeSelector": {},
-            "persistentVolume": {
-              "accessModes": {},
-              "annotations": {},
-              "enabled": {},
-              "existingClaim": {},
-              "labels": {},
-              "mountPath": {},
-              "selector": {},
-              "size": {},
-              "statefulSetNameOverride": {},
-              "storageClass": {},
-              "subPath": {},
-              "volumeBindingMode": {},
-              "volumeName": {}
-            },
-            "podAnnotations": {},
-            "podAntiAffinity": {},
-            "podAntiAffinityTopologyKey": {},
-            "podDisruptionBudget": {},
-            "podLabels": {},
-            "podSecurityPolicy": {
-              "annotations": {}
-            },
-            "portName": {},
-            "prefixURL": {},
-            "priorityClassName": {},
-            "probeHeaders": {},
-            "probeScheme": {},
-            "readinessProbeFailureThreshold": {},
-            "readinessProbeInitialDelay": {},
-            "readinessProbePeriodSeconds": {},
-            "readinessProbeSuccessThreshold": {},
-            "readinessProbeTimeout": {},
-            "releaseNamespace": {},
-            "remoteRead": {},
-            "remoteWrite": {},
-            "replicaCount": {},
-            "resources": {},
-            "retention": {},
-            "retentionSize": {},
-            "revisionHistoryLimit": {},
-            "schedulerName": {},
-            "securityContext": {
-              "fsGroup": {},
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {}
-            },
-            "service": {
-              "additionalPorts": {},
-              "annotations": {},
-              "clusterIP": {},
-              "enabled": {},
-              "externalIPs": {},
-              "gRPC": {
-                "enabled": {},
-                "nodePort": {},
-                "servicePort": {}
-              },
-              "labels": {},
-              "loadBalancerIP": {},
-              "loadBalancerSourceRanges": {},
-              "nodePort": {},
-              "servicePort": {},
-              "sessionAffinity": {},
-              "statefulsetReplica": {
-                "enabled": {},
-                "replica": {}
-              },
-              "type": {}
-            },
-            "sidecarContainers": {},
-            "sidecarTemplateValues": {},
-            "startupProbe": {
-              "enabled": {},
-              "failureThreshold": {},
-              "periodSeconds": {},
-              "timeoutSeconds": {}
-            },
-            "statefulSet": {
-              "annotations": {},
-              "enabled": {},
-              "headless": {
-                "annotations": {},
-                "gRPC": {
-                  "enabled": {},
-                  "nodePort": {},
-                  "servicePort": {}
-                },
-                "labels": {},
-                "servicePort": {}
-              },
-              "labels": {},
-              "podManagementPolicy": {},
-              "pvcDeleteOnStsDelete": {},
-              "pvcDeleteOnStsScale": {}
-            },
-            "storagePath": {},
-            "strategy": {},
-            "tcpSocketProbeEnabled": {},
-            "terminationGracePeriodSeconds": {},
-            "tolerations": {},
-            "topologySpreadConstraints": {},
-            "tsdb": {},
-            "useExistingClusterRoleName": {},
-            "verticalAutoscaler": {
-              "containerPolicies": {},
-              "enabled": {},
-              "updateMode": {}
-            }
-          },
-          "serverFiles": {},
-          "serviceAccounts": {
-            "server": {
-              "annotations": {},
-              "automountServiceAccountToken": {},
-              "create": {},
-              "name": {}
-            }
-          }
-        },
+        "postgresql": {},
+        "prometheus": {},
         "schema": {
+          "activeDeadlineSeconds": {},
+          "backoffLimit": {},
           "containerSecurityContext": {},
-          "createDatabase": {
-            "enabled": {}
-          },
+          "createDatabase": {},
+          "jobAnnotations": {},
           "podAnnotations": {},
           "podLabels": {},
           "resources": {},
           "securityContext": {},
-          "setup": {
-            "backoffLimit": {},
-            "enabled": {}
-          },
-          "update": {
-            "backoffLimit": {},
-            "enabled": {}
-          }
+          "serviceAccount": {},
+          "setup": {},
+          "ttlSecondsAfterFinished": {},
+          "update": {},
+          "useHelmHooks": {}
         },
         "server": {},
         "serviceAccount": {
@@ -14714,8 +13278,24 @@
           "extraAnnotations": {},
           "name": {}
         },
+        "shims": {
+          "dockerize": {},
+          "elasticsearchTool": {}
+        },
+        "test": {
+          "affinity": {},
+          "containerSecurityContext": {},
+          "nodeSelector": {},
+          "podAnnotations": {},
+          "podLabels": {},
+          "resources": {},
+          "securityContext": {},
+          "serviceAccount": {},
+          "tolerations": {}
+        },
         "web": {
           "additionalEnv": {},
+          "additionalEnvConfigMapName": {},
           "additionalEnvSecretName": {},
           "additionalInitContainers": {},
           "additionalVolumeMounts": {},
@@ -14724,6 +13304,7 @@
           "containerSecurityContext": {},
           "deploymentAnnotations": {},
           "deploymentLabels": {},
+          "deploymentStrategy": {},
           "enabled": {},
           "image": {
             "pullPolicy": {},
@@ -14737,20 +13318,36 @@
             "hosts": {},
             "tls": {}
           },
+          "minReadySeconds": {},
           "nodeSelector": {},
           "podAnnotations": {},
           "podDisruptionBudget": {},
           "podLabels": {},
+          "priorityClassName": {},
+          "readinessProbe": {
+            "httpGet": {
+              "path": {},
+              "port": {}
+            },
+            "initialDelaySeconds": {}
+          },
           "replicaCount": {},
           "resources": {},
+          "runtimeClassName": {},
+          "schedulerName": {},
           "securityContext": {},
           "service": {
             "annotations": {},
+            "appProtocol": {},
+            "clusterIP": {},
             "loadBalancerIP": {},
             "nodePort": {},
             "port": {},
             "type": {}
           },
+          "serviceAccount": {},
+          "temporalAddress": {},
+          "tls": {},
           "tolerations": {},
           "topologySpreadConstraints": {}
         }
@@ -14766,6 +13363,7 @@
         "admintools.containerSecurityContext",
         "admintools.deploymentAnnotations",
         "admintools.deploymentLabels",
+        "admintools.deploymentStrategy",
         "admintools.nodeSelector",
         "admintools.podAnnotations",
         "admintools.podDisruptionBudget",
@@ -14773,381 +13371,28 @@
         "admintools.resources",
         "admintools.securityContext",
         "admintools.service.annotations",
+        "admintools.serviceAccount",
         "admintools.tolerations",
-        "cassandra.affinity",
-        "cassandra.argsOverrides",
-        "cassandra.backup.env",
-        "cassandra.backup.extraArgs",
-        "cassandra.backup.schedule",
-        "cassandra.commandOverrides",
-        "cassandra.configOverrides",
-        "cassandra.env",
-        "cassandra.exporter.additionalLabels",
-        "cassandra.exporter.resources",
-        "cassandra.metrics.serviceMonitor.additionalLabels",
-        "cassandra.podAnnotations",
-        "cassandra.podDisruptionBudget",
-        "cassandra.podLabels",
-        "cassandra.resources",
-        "cassandra.selector",
-        "cassandra.tolerations",
-        "elasticsearch",
+        "extraObjects",
         "global",
-        "grafana.admin.existingSecret",
-        "grafana.affinity",
-        "grafana.alerting",
-        "grafana.autoscaling.behavior",
-        "grafana.containerSecurityContext.capabilities.drop",
-        "grafana.dashboardProviders",
-        "grafana.dashboards",
-        "grafana.dashboardsConfigMaps",
-        "grafana.datasources",
-        "grafana.dnsConfig",
-        "grafana.downloadDashboards.env",
-        "grafana.downloadDashboards.envValueFrom",
-        "grafana.downloadDashboards.resources",
-        "grafana.downloadDashboards.securityContext.capabilities.drop",
-        "grafana.env",
-        "grafana.envFromConfigMaps",
-        "grafana.envFromSecret",
-        "grafana.envFromSecrets",
-        "grafana.envRenderSecret",
-        "grafana.envValueFrom",
-        "grafana.extraConfigmapMounts",
-        "grafana.extraContainerVolumes",
-        "grafana.extraEmptyDirMounts",
-        "grafana.extraExposePorts",
-        "grafana.extraInitContainers",
-        "grafana.extraLabels",
-        "grafana.extraObjects",
-        "grafana.extraSecretMounts",
-        "grafana.extraVolumeMounts",
-        "grafana.extraVolumes",
-        "grafana.global.imagePullSecrets",
-        "grafana.global.imageRegistry",
-        "grafana.hostAliases",
-        "grafana.image.pullSecrets",
-        "grafana.imageRenderer.affinity",
-        "grafana.imageRenderer.autoscaling.behavior",
-        "grafana.imageRenderer.containerSecurityContext.capabilities.drop",
-        "grafana.imageRenderer.deploymentStrategy",
-        "grafana.imageRenderer.env",
-        "grafana.imageRenderer.envValueFrom",
-        "grafana.imageRenderer.hostAliases",
-        "grafana.imageRenderer.networkPolicy.extraIngressSelectors",
-        "grafana.imageRenderer.nodeSelector",
-        "grafana.imageRenderer.podAnnotations",
-        "grafana.imageRenderer.resources",
-        "grafana.imageRenderer.securityContext",
-        "grafana.imageRenderer.serviceMonitor.labels",
-        "grafana.imageRenderer.serviceMonitor.namespace",
-        "grafana.imageRenderer.serviceMonitor.relabelings",
-        "grafana.imageRenderer.serviceMonitor.targetLabels",
-        "grafana.imageRenderer.serviceMonitor.tlsConfig",
-        "grafana.imageRenderer.tolerations",
-        "grafana.ingress.annotations",
-        "grafana.ingress.extraPaths",
-        "grafana.ingress.hosts",
-        "grafana.ingress.labels",
-        "grafana.ingress.path",
-        "grafana.ingress.pathType",
-        "grafana.ingress.tls",
-        "grafana.initChownData.resources",
-        "grafana.initChownData.securityContext.capabilities.add",
-        "grafana.ldap.config",
-        "grafana.lifecycleHooks",
-        "grafana.networkPolicy.egress.ports",
-        "grafana.networkPolicy.egress.to",
-        "grafana.networkPolicy.explicitNamespacesSelector",
-        "grafana.nodeSelector",
-        "grafana.notifiers",
-        "grafana.persistence.accessModes",
-        "grafana.persistence.extraPvcLabels",
-        "grafana.persistence.finalizers",
-        "grafana.plugins",
-        "grafana.podDisruptionBudget",
-        "grafana.rbac.extraClusterRoleRules",
-        "grafana.rbac.extraRoleRules",
-        "grafana.resources",
-        "grafana.service.annotations",
-        "grafana.service.labels",
-        "grafana.service.loadBalancerSourceRanges",
-        "grafana.service.port",
-        "grafana.serviceAccount.labels",
-        "grafana.serviceMonitor.labels",
-        "grafana.serviceMonitor.metricRelabelings",
-        "grafana.serviceMonitor.namespace",
-        "grafana.serviceMonitor.relabelings",
-        "grafana.serviceMonitor.targetLabels",
-        "grafana.serviceMonitor.tlsConfig",
-        "grafana.sidecar.alerts.env",
-        "grafana.sidecar.alerts.extraMounts",
-        "grafana.sidecar.alerts.sizeLimit",
-        "grafana.sidecar.dashboards.env",
-        "grafana.sidecar.dashboards.extraMounts",
-        "grafana.sidecar.dashboards.sizeLimit",
-        "grafana.sidecar.datasources.env",
-        "grafana.sidecar.datasources.envValueFrom",
-        "grafana.sidecar.datasources.sizeLimit",
-        "grafana.sidecar.livenessProbe",
-        "grafana.sidecar.notifiers.env",
-        "grafana.sidecar.notifiers.sizeLimit",
-        "grafana.sidecar.plugins.env",
-        "grafana.sidecar.plugins.sizeLimit",
-        "grafana.sidecar.readinessProbe",
-        "grafana.sidecar.resources",
-        "grafana.sidecar.securityContext.capabilities.drop",
-        "grafana.testFramework.resources",
-        "grafana.testFramework.securityContext",
-        "grafana.tolerations",
-        "grafana.topologySpreadConstraints",
         "imagePullSecrets",
-        "prometheus.alertRelabelConfigs",
-        "prometheus.alertmanager.additionalPeers",
-        "prometheus.alertmanager.affinity",
-        "prometheus.alertmanager.command",
-        "prometheus.alertmanager.config",
-        "prometheus.alertmanager.configAnnotations",
-        "prometheus.alertmanager.configmapReload.extraArgs",
-        "prometheus.alertmanager.configmapReload.extraEnv",
-        "prometheus.alertmanager.configmapReload.extraVolumeMounts",
-        "prometheus.alertmanager.configmapReload.resources",
-        "prometheus.alertmanager.configmapReload.securityContext",
-        "prometheus.alertmanager.dnsConfig",
-        "prometheus.alertmanager.extraArgs",
-        "prometheus.alertmanager.extraContainers",
-        "prometheus.alertmanager.extraEnv",
-        "prometheus.alertmanager.extraInitContainers",
-        "prometheus.alertmanager.extraSecretMounts",
-        "prometheus.alertmanager.extraVolumeMounts",
-        "prometheus.alertmanager.extraVolumes",
-        "prometheus.alertmanager.hostAliases",
-        "prometheus.alertmanager.imagePullSecrets",
-        "prometheus.alertmanager.ingress.annotations",
-        "prometheus.alertmanager.ingress.hosts",
-        "prometheus.alertmanager.ingress.tls",
-        "prometheus.alertmanager.ingressPerReplica",
-        "prometheus.alertmanager.livenessProbe",
-        "prometheus.alertmanager.nodeSelector",
-        "prometheus.alertmanager.persistence.accessModes",
-        "prometheus.alertmanager.podAnnotations",
-        "prometheus.alertmanager.podDisruptionBudget",
-        "prometheus.alertmanager.podLabels",
-        "prometheus.alertmanager.podSecurityContext",
-        "prometheus.alertmanager.readinessProbe",
-        "prometheus.alertmanager.replicaCount",
-        "prometheus.alertmanager.resources",
-        "prometheus.alertmanager.securityContext",
-        "prometheus.alertmanager.service.annotations",
-        "prometheus.alertmanager.service.clusterPort",
-        "prometheus.alertmanager.service.extraPorts",
-        "prometheus.alertmanager.service.ipDualStack.ipFamilies",
-        "prometheus.alertmanager.service.labels",
-        "prometheus.alertmanager.service.loadBalancerSourceRanges",
-        "prometheus.alertmanager.service.port",
-        "prometheus.alertmanager.serviceAccount.annotations",
-        "prometheus.alertmanager.servicePerReplica",
-        "prometheus.alertmanager.statefulSet.annotations",
-        "prometheus.alertmanager.templates",
-        "prometheus.alertmanager.tolerations",
-        "prometheus.alertmanager.topologySpreadConstraints",
-        "prometheus.commonMetaLabels",
-        "prometheus.configmapReload.env",
-        "prometheus.configmapReload.prometheus.containerSecurityContext",
-        "prometheus.configmapReload.prometheus.extraArgs",
-        "prometheus.configmapReload.prometheus.extraConfigmapMounts",
-        "prometheus.configmapReload.prometheus.extraVolumeDirs",
-        "prometheus.configmapReload.prometheus.extraVolumeMounts",
-        "prometheus.configmapReload.prometheus.resources",
-        "prometheus.extraManifests",
-        "prometheus.imagePullSecrets",
-        "prometheus.kube-state-metrics.affinity",
-        "prometheus.kube-state-metrics.annotations",
-        "prometheus.kube-state-metrics.collectors",
-        "prometheus.kube-state-metrics.containerSecurityContext",
-        "prometheus.kube-state-metrics.containers",
-        "prometheus.kube-state-metrics.customLabels",
-        "prometheus.kube-state-metrics.customResourceState.config",
-        "prometheus.kube-state-metrics.extraArgs",
-        "prometheus.kube-state-metrics.extraManifests",
-        "prometheus.kube-state-metrics.global.imagePullSecrets",
-        "prometheus.kube-state-metrics.imagePullSecrets",
-        "prometheus.kube-state-metrics.initContainers",
-        "prometheus.kube-state-metrics.kubeRBACProxy.containerSecurityContext",
-        "prometheus.kube-state-metrics.kubeRBACProxy.extraArgs",
-        "prometheus.kube-state-metrics.kubeRBACProxy.resources",
-        "prometheus.kube-state-metrics.kubeRBACProxy.volumeMounts",
-        "prometheus.kube-state-metrics.livenessProbe.httpGet.httpHeaders",
-        "prometheus.kube-state-metrics.metricAllowlist",
-        "prometheus.kube-state-metrics.metricAnnotationsAllowList",
-        "prometheus.kube-state-metrics.metricDenylist",
-        "prometheus.kube-state-metrics.metricLabelsAllowlist",
-        "prometheus.kube-state-metrics.networkPolicy.cilium.kubeApiServerSelector",
-        "prometheus.kube-state-metrics.networkPolicy.egress",
-        "prometheus.kube-state-metrics.networkPolicy.ingress",
-        "prometheus.kube-state-metrics.networkPolicy.podSelector",
-        "prometheus.kube-state-metrics.nodeSelector",
-        "prometheus.kube-state-metrics.podAnnotations",
-        "prometheus.kube-state-metrics.podDisruptionBudget",
-        "prometheus.kube-state-metrics.podSecurityPolicy.additionalVolumes",
-        "prometheus.kube-state-metrics.podSecurityPolicy.annotations",
-        "prometheus.kube-state-metrics.prometheus.monitor",
-        "prometheus.kube-state-metrics.rbac.extraRules",
-        "prometheus.kube-state-metrics.readinessProbe.httpGet.httpHeaders",
-        "prometheus.kube-state-metrics.resources",
-        "prometheus.kube-state-metrics.selectorOverride",
-        "prometheus.kube-state-metrics.service.annotations",
-        "prometheus.kube-state-metrics.service.ipDualStack.ipFamilies",
-        "prometheus.kube-state-metrics.service.loadBalancerSourceRanges",
-        "prometheus.kube-state-metrics.serviceAccount.annotations",
-        "prometheus.kube-state-metrics.serviceAccount.imagePullSecrets",
-        "prometheus.kube-state-metrics.tolerations",
-        "prometheus.kube-state-metrics.topologySpreadConstraints",
-        "prometheus.kube-state-metrics.verticalPodAutoscaler.controlledResources",
-        "prometheus.kube-state-metrics.verticalPodAutoscaler.maxAllowed",
-        "prometheus.kube-state-metrics.verticalPodAutoscaler.minAllowed",
-        "prometheus.kube-state-metrics.volumeMounts",
-        "prometheus.kube-state-metrics.volumes",
-        "prometheus.prometheus-node-exporter.affinity",
-        "prometheus.prometheus-node-exporter.configmaps",
-        "prometheus.prometheus-node-exporter.daemonsetAnnotations",
-        "prometheus.prometheus-node-exporter.dnsConfig",
-        "prometheus.prometheus-node-exporter.endpoints",
-        "prometheus.prometheus-node-exporter.env",
-        "prometheus.prometheus-node-exporter.extraArgs",
-        "prometheus.prometheus-node-exporter.extraHostVolumeMounts",
-        "prometheus.prometheus-node-exporter.extraInitContainers",
-        "prometheus.prometheus-node-exporter.extraManifests",
-        "prometheus.prometheus-node-exporter.global.imagePullSecrets",
-        "prometheus.prometheus-node-exporter.imagePullSecrets",
-        "prometheus.prometheus-node-exporter.kubeRBACProxy.containerSecurityContext",
-        "prometheus.prometheus-node-exporter.kubeRBACProxy.env",
-        "prometheus.prometheus-node-exporter.kubeRBACProxy.extraArgs",
-        "prometheus.prometheus-node-exporter.kubeRBACProxy.resources",
-        "prometheus.prometheus-node-exporter.livenessProbe.httpGet.httpHeaders",
-        "prometheus.prometheus-node-exporter.podLabels",
-        "prometheus.prometheus-node-exporter.prometheus.monitor",
-        "prometheus.prometheus-node-exporter.prometheus.podMonitor",
-        "prometheus.prometheus-node-exporter.rbac.pspAnnotations",
-        "prometheus.prometheus-node-exporter.readinessProbe.httpGet.httpHeaders",
-        "prometheus.prometheus-node-exporter.resources",
-        "prometheus.prometheus-node-exporter.secrets",
-        "prometheus.prometheus-node-exporter.service.ipDualStack.ipFamilies",
-        "prometheus.prometheus-node-exporter.serviceAccount.annotations",
-        "prometheus.prometheus-node-exporter.serviceAccount.imagePullSecrets",
-        "prometheus.prometheus-node-exporter.sidecarHostVolumeMounts",
-        "prometheus.prometheus-node-exporter.sidecarVolumeMount",
-        "prometheus.prometheus-node-exporter.sidecars",
-        "prometheus.prometheus-node-exporter.tolerations",
-        "prometheus.prometheus-node-exporter.verticalPodAutoscaler.controlledResources",
-        "prometheus.prometheus-node-exporter.verticalPodAutoscaler.maxAllowed",
-        "prometheus.prometheus-node-exporter.verticalPodAutoscaler.minAllowed",
-        "prometheus.prometheus-pushgateway.affinity",
-        "prometheus.prometheus-pushgateway.containerSecurityContext",
-        "prometheus.prometheus-pushgateway.extraArgs",
-        "prometheus.prometheus-pushgateway.extraContainers",
-        "prometheus.prometheus-pushgateway.extraInitContainers",
-        "prometheus.prometheus-pushgateway.extraManifests",
-        "prometheus.prometheus-pushgateway.extraVars",
-        "prometheus.prometheus-pushgateway.extraVolumeMounts",
-        "prometheus.prometheus-pushgateway.extraVolumes",
-        "prometheus.prometheus-pushgateway.hostAliases",
-        "prometheus.prometheus-pushgateway.imagePullSecrets",
-        "prometheus.prometheus-pushgateway.ingress.className",
-        "prometheus.prometheus-pushgateway.ingress.extraPaths",
-        "prometheus.prometheus-pushgateway.ingress.hosts",
-        "prometheus.prometheus-pushgateway.ingress.path",
-        "prometheus.prometheus-pushgateway.ingress.pathType",
-        "prometheus.prometheus-pushgateway.liveness.probe",
-        "prometheus.prometheus-pushgateway.networkPolicy",
-        "prometheus.prometheus-pushgateway.nodeSelector",
-        "prometheus.prometheus-pushgateway.persistentVolume.accessModes",
-        "prometheus.prometheus-pushgateway.persistentVolume.annotations",
-        "prometheus.prometheus-pushgateway.persistentVolumeLabels",
-        "prometheus.prometheus-pushgateway.podAnnotations",
-        "prometheus.prometheus-pushgateway.podDisruptionBudget",
-        "prometheus.prometheus-pushgateway.podLabels",
-        "prometheus.prometheus-pushgateway.readiness.probe",
-        "prometheus.prometheus-pushgateway.resources",
-        "prometheus.prometheus-pushgateway.service.ipDualStack.ipFamilies",
-        "prometheus.prometheus-pushgateway.service.loadBalancerSourceRanges",
-        "prometheus.prometheus-pushgateway.service.port",
-        "prometheus.prometheus-pushgateway.serviceAccountLabels",
-        "prometheus.prometheus-pushgateway.serviceAnnotations",
-        "prometheus.prometheus-pushgateway.serviceLabels",
-        "prometheus.prometheus-pushgateway.serviceMonitor.additionalLabels",
-        "prometheus.prometheus-pushgateway.serviceMonitor.metricRelabelings",
-        "prometheus.prometheus-pushgateway.serviceMonitor.relabelings",
-        "prometheus.prometheus-pushgateway.tolerations",
-        "prometheus.prometheus-pushgateway.topologySpreadConstraints",
-        "prometheus.prometheus-pushgateway.webConfiguration",
-        "prometheus.ruleFiles",
-        "prometheus.scrapeConfigFiles",
-        "prometheus.server.affinity",
-        "prometheus.server.alertmanagers",
-        "prometheus.server.command",
-        "prometheus.server.configMapAnnotations",
-        "prometheus.server.containerSecurityContext",
-        "prometheus.server.defaultFlagsOverride",
-        "prometheus.server.deploymentAnnotations",
-        "prometheus.server.dnsConfig",
-        "prometheus.server.env",
-        "prometheus.server.exemplars",
-        "prometheus.server.extraArgs",
-        "prometheus.server.extraConfigmapLabels",
-        "prometheus.server.extraConfigmapMounts",
-        "prometheus.server.extraFlags",
-        "prometheus.server.extraHostPathMounts",
-        "prometheus.server.extraInitContainers",
-        "prometheus.server.extraSecretMounts",
-        "prometheus.server.extraVolumeMounts",
-        "prometheus.server.extraVolumes",
-        "prometheus.server.global",
-        "prometheus.server.hostAliases",
-        "prometheus.server.ingress.annotations",
-        "prometheus.server.ingress.extraLabels",
-        "prometheus.server.ingress.extraPaths",
-        "prometheus.server.ingress.hosts",
-        "prometheus.server.ingress.path",
-        "prometheus.server.ingress.pathType",
-        "prometheus.server.ingress.servicePort",
-        "prometheus.server.ingress.tls",
-        "prometheus.server.nodeSelector",
-        "prometheus.server.persistentVolume.accessModes",
-        "prometheus.server.persistentVolume.annotations",
-        "prometheus.server.persistentVolume.labels",
-        "prometheus.server.persistentVolume.selector",
-        "prometheus.server.podAnnotations",
-        "prometheus.server.podDisruptionBudget",
-        "prometheus.server.podLabels",
-        "prometheus.server.podSecurityPolicy.annotations",
-        "prometheus.server.probeHeaders",
-        "prometheus.server.remoteRead",
-        "prometheus.server.remoteWrite",
-        "prometheus.server.resources",
-        "prometheus.server.service.additionalPorts",
-        "prometheus.server.service.annotations",
-        "prometheus.server.service.externalIPs",
-        "prometheus.server.service.labels",
-        "prometheus.server.service.loadBalancerSourceRanges",
-        "prometheus.server.sidecarContainers",
-        "prometheus.server.sidecarTemplateValues",
-        "prometheus.server.statefulSet.annotations",
-        "prometheus.server.statefulSet.headless.annotations",
-        "prometheus.server.statefulSet.headless.labels",
-        "prometheus.server.statefulSet.labels",
-        "prometheus.server.strategy",
-        "prometheus.server.tolerations",
-        "prometheus.server.topologySpreadConstraints",
-        "prometheus.server.tsdb",
-        "prometheus.serverFiles",
-        "prometheus.serviceAccounts.server.annotations",
         "schema.containerSecurityContext",
+        "schema.jobAnnotations",
         "schema.podAnnotations",
         "schema.podLabels",
         "schema.resources",
         "schema.securityContext",
+        "schema.serviceAccount",
         "server",
+        "test.affinity",
+        "test.containerSecurityContext",
+        "test.nodeSelector",
+        "test.podAnnotations",
+        "test.podLabels",
+        "test.resources",
+        "test.securityContext",
+        "test.serviceAccount",
+        "test.tolerations",
         "web.additionalEnv",
         "web.additionalVolumeMounts",
         "web.additionalVolumes",
@@ -15155,6 +13400,7 @@
         "web.containerSecurityContext",
         "web.deploymentAnnotations",
         "web.deploymentLabels",
+        "web.deploymentStrategy",
         "web.ingress.annotations",
         "web.ingress.hosts",
         "web.ingress.tls",
@@ -15165,21 +13411,13 @@
         "web.resources",
         "web.securityContext",
         "web.service.annotations",
+        "web.serviceAccount",
+        "web.tls",
         "web.tolerations",
         "web.topologySpreadConstraints"
       ],
-      "dynamic": ["prometheus"],
-      "charts": [
-        "<root>=temporal@0.59.0",
-        "cassandra=cassandra@0.14.3",
-        "elasticsearch=elasticsearch@7.17.3",
-        "grafana=grafana@8.0.2",
-        "prometheus.alertmanager=alertmanager@1.11.0",
-        "prometheus.kube-state-metrics=kube-state-metrics@5.20.0",
-        "prometheus.prometheus-node-exporter=prometheus-node-exporter@4.36.0",
-        "prometheus.prometheus-pushgateway=prometheus-pushgateway@2.13.0",
-        "prometheus=prometheus@25.22.0"
-      ]
+      "dynamic": [],
+      "charts": ["<root>=temporal@1.10.0"]
     },
     "https://grafana-community.github.io/helm-charts|loki|22.8.0": {
       "literal": {
@@ -39883,9 +38121,9 @@
     {
       "appId": "full-ai-cluster/temporal",
       "chart": "temporal",
-      "targetRevision": "0.59.0",
+      "targetRevision": "1.10.0",
       "repoURL": "https://go.temporal.io/helm-charts",
-      "chartKey": "https://go.temporal.io/helm-charts|temporal|0.59.0"
+      "chartKey": "https://go.temporal.io/helm-charts|temporal|1.10.0"
     },
     {
       "appId": "full-ai-cluster/temporal/postgres",

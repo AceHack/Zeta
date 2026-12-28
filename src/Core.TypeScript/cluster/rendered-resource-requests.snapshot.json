@@ -1397,7 +1397,7 @@
               "memoryMib": 256
             },
             {
-              "workload": "Job/temporal-schema-1",
+              "workload": "Job/temporal-schema",
               "replicas": 1,
               "cpuMillis": 25,
               "memoryMib": 64
@@ -2819,7 +2819,7 @@
               "memoryMib": 512
             },
             {
-              "workload": "Job/temporal-schema-1",
+              "workload": "Job/temporal-schema",
               "replicas": 1,
               "cpuMillis": 100,
               "memoryMib": 128
