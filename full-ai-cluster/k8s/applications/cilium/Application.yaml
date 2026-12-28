@@ -123,6 +123,12 @@ spec:
         l7Proxy: true
         envoy:
           enabled: true
+          # Pinned: the 1.20.4+ chart bootstraps cilium-envoy with split
+          # CDS/LDS streams but the agent serves ADS only, so envoy gets
+          # gRPC 12 "unknown service", endpoint creation times out and
+          # every new pod hangs in ContainerCreating (cilium/cilium#50179).
+          # See docs/ops/CILIUM-XDS-MODE-INCIDENT.md.
+          xdsMode: ads
         encryption:
           enabled: true
           type: wireguard      # node-to-node encryption

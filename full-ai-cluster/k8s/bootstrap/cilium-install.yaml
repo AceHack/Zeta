@@ -94,6 +94,9 @@ spec:
     l7Proxy: true
     envoy:
       enabled: true
+      # Pinned with the Application values: 1.20.4+ split CDS/LDS bootstrap
+      # vs an ADS-only agent (cilium/cilium#50179).
+      xdsMode: ads
     encryption:
       enabled: true
       type: wireguard
