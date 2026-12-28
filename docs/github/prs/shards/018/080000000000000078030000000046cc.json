@@ -1,0 +1,12 @@
+{
+  "pr_number": 18124,
+  "archive_path": "docs/history/pr-reviews/2026/12/27/PR-18124-fix-ci-formal-hygiene-resolve-ubuntu-26-04-xcode-27-ci-failures-warnings-and-hig.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-27T21:44:19.246Z",
+  "schema_version": "v1",
+  "commit_sha": "3fccf9634fa280105a12100ee360775adb4e75ab",
+  "title": "fix(ci,formal,hygiene): resolve ubuntu-26.04/xcode-27 CI failures, warnings, and high Dependabot alerts",
+  "state": "MERGED",
+  "merged_at": "2026-12-27T21:43:34Z",
+  "head_ref": "fix/ci-optional-failures-and-warnings"
+}

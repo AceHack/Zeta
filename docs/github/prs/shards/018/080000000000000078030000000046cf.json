@@ -1,0 +1,12 @@
+{
+  "pr_number": 18127,
+  "archive_path": "docs/history/pr-reviews/2026/12/28/PR-18127-chore-k8s-refresh-chart-snapshots-and-bump-28-minor-patch-helm-charts-gator-3-24.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-28T03:13:29.229Z",
+  "schema_version": "v1",
+  "commit_sha": "dc3862f08d6c28e91e2542a4cfe586b54e661f06",
+  "title": "chore(k8s): refresh chart snapshots and bump 28 minor/patch Helm charts + gator 3.24.0",
+  "state": "MERGED",
+  "merged_at": "2026-12-28T03:12:41Z",
+  "head_ref": "chore/k8s-chart-currency-and-baselines"
+}
