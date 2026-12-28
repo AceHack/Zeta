@@ -624,7 +624,7 @@ describe("eight mutations against the live validators", () => {
     // emptied look identical from here. With a row present the assertion has two halves a
     // single edit cannot satisfy at once -- the LIVE key must be carried, and a key whose
     // arithmetic has moved on must still be convicted STALE rather than quietly honoured.
-    expect(liveCatalogue.acknowledgedLaneBudgetShortfall.map((a) => a.key)).toEqual(["dev memory 13412>9216"]);
+    expect(liveCatalogue.acknowledgedLaneBudgetShortfall.map((a) => a.key)).toEqual(["dev memory 13388>9216"]);
     // Carried, so `dev` comes back clean. The acknowledgement is what suppresses it, and
     // the revived row below is what proves the suppression is not indiscriminate.
     expect(auditRunnerBudget(liveCatalogue, "dev")).toEqual([]);

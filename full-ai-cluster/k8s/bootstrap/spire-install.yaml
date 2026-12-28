@@ -50,7 +50,7 @@ metadata:
 spec:
   chart: spire
   repo: https://spiffe.github.io/helm-charts-hardened/
-  version: 0.24.2
+  version: 0.31.2
   targetNamespace: spire
   createNamespace: true
   # WP26 (081M38GCTFX087G0R003MMTXJE), MEASURED on first-boot-replica run
@@ -92,6 +92,14 @@ spec:
         recommendations:
           enabled: false
     spire-server:
+      controllerManager:
+        validatingWebhookConfiguration:
+          failurePolicy: Ignore
+        livenessProbe:
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 12
       caSubject:
         country: US
         commonName: zeta-spire-ca

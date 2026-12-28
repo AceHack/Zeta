@@ -573,11 +573,11 @@ describe("false positives — the four legitimate sources of a key absent from t
   });
 
   test("MULTI-ALIAS SUBCHART — spire depends on `spire-agent` TWICE, and both value keys resolve", () => {
-    // spire 0.24.2 declares `spire-agent` unaliased AND as
+    // spire 0.31.2 declares `spire-agent` unaliased AND as
     // `upstream-spire-agent`. A `name -> key` map lets the second overwrite the
     // first and leaves the whole `spire-agent.*` subtree with no schema, which
     // reported a key the subchart plainly has as UNDECIDABLE.
-    const schema = snapshotSchema("https://spiffe.github.io/helm-charts-hardened/", "spire", "0.24.2");
+    const schema = snapshotSchema("https://spiffe.github.io/helm-charts-hardened/", "spire", "0.31.2");
     expect(classifyPath("spire-agent.workloadAttestors.k8s.enabled", schema)).toBe("accepted");
     expect(classifyPath("upstream-spire-agent.workloadAttestors.k8s.enabled", schema)).toBe("accepted");
     // And the removed key is still caught — the widening did not blunt it.

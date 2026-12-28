@@ -43,6 +43,16 @@
       "key": "unreachable-git-path-request|*|full-ai-cluster/k8s/applications/vllm/deployment.yaml#1|spec.template.spec.containers[0].resources.requests@x0",
       "reason": "THE LARGEST LATENT REQUEST IN THE TREE: 4000m / 16384Mi, and it schedules nothing today because the Deployment ships `replicas: 0` and this Application's syncPolicy is manual-only. It is acknowledged rather than governed because IT CANNOT BE GOVERNED YET: a resourceClaim validates `pods >= 1`, so a row for a zero-replica workload would add a whole pod's reservation to every rung total and make the budget overstate by 4000m -- trading an under-count for an over-count. REPLICAS: 0 IS A REPRIEVE, NOT A FIT, exactly as gmod's gatekeeper webhook failure was; the key carries the replica count so the reprieve cannot expire silently. Sized in workitem 081M0QCJ5Y3087G0R001P50W6Q.",
       "liftsWhen": "LIFTS WHEN: `rendered-resource-requests.ts` stops reporting this exact key \u2014 which happens the moment EITHER a resourceClaim names the coordinate, OR the manifest stops declaring a request, OR the workload's replica count changes (the count is part of the key, so `replicas: 0` -> `1` makes this entry STALE and the new count OPEN, and the audit exits 1 on both). The condition IS the gate, not a paraphrase."
+    },
+    {
+      "key": "declared-total-mismatch|dev|full-ai-cluster/spire",
+      "reason": "In spire 0.31.2, spiffe-csi-driver dropped nodeDriverRegistrar.resources and reuses spiffe-csi-driver.resources (10m / 32Mi) on BOTH its main container and its initContainer, so DaemonSet/spire-spiffe-csi-driver renders 20m / 64Mi while the single governed resourceClaim counts 10m / 32Mi (55m / 272Mi declared vs 65m / 304Mi rendered). Verified 2026-12-28.",
+      "liftsWhen": "LIFTS WHEN: `rendered-resource-requests.ts` stops reporting this exact key."
+    },
+    {
+      "key": "declared-total-mismatch|metal|full-ai-cluster/spire",
+      "reason": "Same spire 0.31.2 spiffe-csi-driver initContainer reuse as dev: 95m / 384Mi declared across governed rows vs 105m / 416Mi rendered (DaemonSet/spire-spiffe-csi-driver applies 10m / 32Mi to both main and init containers). Verified 2026-12-28.",
+      "liftsWhen": "LIFTS WHEN: `rendered-resource-requests.ts` stops reporting this exact key."
     }
   ]
 }

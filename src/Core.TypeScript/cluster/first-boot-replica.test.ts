@@ -1410,6 +1410,30 @@ describe("computeAppVerdict — expected-divergence classification (WP23)", () =
     expect(v.verdict).toBe("DIVERGENCE");
     expect(v.reason).toContain("confirmed non-metal");
   });
+
+  test("classifyPod: Running with restartCount=0 and ready=false is UNKNOWN, not converged", () => {
+    const unready = pod({ namespace: "default", name: "web-0", phase: "Running", scheduled: true, restartCount: 0, ready: false });
+    const v = classifyPod(unready, []);
+    expect(v.category).toBe("UNKNOWN");
+    expect(v.isFailure).toBe(true);
+    expect(v.detail).toContain("not converged: phase=Running");
+  });
+
+  test("spire: 0/1 Running spire-agent (restartCount=0, ready=false) is DIVERGENCE, while non-spire unready pod FAILs", () => {
+    const spireApp: AppConvergenceSnapshot = { name: "spire", sync: "Synced", health: "Progressing", destinationNamespace: "spire", resources: [], conditions: [] };
+    const spirePods: PodSummary[] = [
+      pod({ namespace: "spire", name: "spire-agent-fmsfq", phase: "Running", scheduled: true, restartCount: 0, ready: false, ownerRefs: [{ kind: "DaemonSet", name: "spire-agent" }] }),
+    ];
+    const spireIssues = attributePodIssues(spirePods, classifyPods(spirePods, []), [spireApp]);
+    expect(computeAppVerdict(spireApp, spireIssues, EMPTY_APP_VERDICT_CONTEXT).verdict).toBe("DIVERGENCE");
+
+    const otherApp: AppConvergenceSnapshot = { name: "web", sync: "Synced", health: "Progressing", destinationNamespace: "web", resources: [], conditions: [] };
+    const otherPods: PodSummary[] = [
+      pod({ namespace: "web", name: "web-0", phase: "Running", scheduled: true, restartCount: 0, ready: false, ownerRefs: [{ kind: "StatefulSet", name: "web" }] }),
+    ];
+    const otherIssues = attributePodIssues(otherPods, classifyPods(otherPods, []), [otherApp]);
+    expect(computeAppVerdict(otherApp, otherIssues, EMPTY_APP_VERDICT_CONTEXT).verdict).toBe("FAIL");
+  });
 });
 
 // ──────────────────────────── allApplicationsSettled ──────────────────────

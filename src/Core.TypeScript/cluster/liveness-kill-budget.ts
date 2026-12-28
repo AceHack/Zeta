@@ -318,13 +318,8 @@ export const KILL_BUDGET_ALLOWLIST: readonly AllowlistEntry[] = [
   // both containers are literally named "manager" and share the same shape.
   { app: "open-policy-agent", container: "manager", reason: WP18_RANK_C_REASON },
   { app: "spire", container: "node-driver-registrar", reason: WP18_RANK_C_REASON },
-  // spire-controller-manager: DIRECTLY OBSERVED restarting (restartCount 2, pod
-  // spire-server-0) in CI run 35707656488 -- but charts/spire-server/templates/
-  // _controller-manager-container.tpl hardcodes this container's livenessProbe with
-  // NO .Values reference on any field (httpGet path/port are the only templated
-  // parts). Unlike its sibling spire-server container below (which DOES have a
-  // `.Values.livenessProbe` coordinate), there is nothing to widen here.
-  { app: "spire", container: "spire-controller-manager", reason: WP18_NO_COORDINATE_REASON },
+  // spire-controller-manager removed from KILL_BUDGET_ALLOWLIST on 2026-12-28:
+  // spire 0.31.2 exposes .Values.controllerManager.livenessProbe (hardcoded in 0.24.2).
   // admin-tools: charts/temporal/templates/admintools-deployment.yaml hardcodes
   // `exec: [ls, /], initialDelaySeconds: 5, periodSeconds: 5` -- no .Values
   // reference anywhere on this probe.

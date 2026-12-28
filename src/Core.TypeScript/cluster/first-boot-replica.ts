@@ -1016,8 +1016,11 @@ const STORAGE_MESSAGE = /unbound(?: immediate)? persistentvolumeclaim|persistent
  * the more current signal once one exists.
  *
  * Succeeded pods (completed Jobs — WP1b spec item 2, "exclude Succeeded pods
- * from crash-loop counting") and Running pods with zero restarts return
- * `category: null` — nothing to classify, converged.
+ * from crash-loop counting") and Running pods that are not explicitly unready
+ * (`ready !== false`) with zero restarts or `ready === true` return
+ * `category: null` — nothing to classify, converged. A `0/1 Running` pod with
+ * `ready: false` and `restartCount: 0` (e.g., retrying in-process) is NOT
+ * converged and falls through to `UNKNOWN`.
  */
 export function classifyPod(pod: PodSummary, failedScheduling: readonly FailedSchedulingEvent[]): PodVerdict {
   const base = { namespace: pod.namespace, name: pod.name };
@@ -1034,7 +1037,7 @@ export function classifyPod(pod: PodSummary, failedScheduling: readonly FailedSc
   if (pod.containerWaitingReasons.includes("CreateContainerConfigError")) {
     return { ...base, category: "SECRET", isFailure: true, detail: "CreateContainerConfigError" };
   }
-  if (pod.phase === "Running" && (pod.restartCount === 0 || pod.ready === true)) {
+  if (pod.phase === "Running" && pod.ready !== false && (pod.restartCount === 0 || pod.ready === true)) {
     return {
       ...base,
       category: null,

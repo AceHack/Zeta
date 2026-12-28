@@ -91,7 +91,10 @@ spec:
       # S3 auth, 081M1FG1RCW). Landing spire into that would give it a verdict
       # nobody can attribute, which is the failure the isolation was set up to
       # avoid in the first place.
-    targetRevision: 0.24.2
+    # Bumped 0.24.2 -> 0.31.2 (2026-12-28). `controllerManager.validatingWebhookConfiguration.failurePolicy`
+    # defaults to `Fail` in 0.30+; pinned to `Ignore` below to preserve 0.24.2's admission behavior.
+    # `controllerManager.livenessProbe` is now exposed and widened (15s/10s/5s/12 -> 125s kill budget).
+    targetRevision: 0.31.2
     helm:
       releaseName: spire
       valuesObject:
@@ -136,6 +139,15 @@ spec:
           controllerManager:
             resources:
               requests: { cpu: 10m, memory: 64Mi }
+            validatingWebhookConfiguration:
+              failurePolicy: Ignore
+            # Exposed in spire 0.31.2 (hardcoded in 0.24.2). Chart default is
+            # 5s/10s/5s/3 (25s kill budget); widen to match platform stall tolerance.
+            livenessProbe:
+              initialDelaySeconds: 15
+              periodSeconds: 10
+              timeoutSeconds: 5
+              failureThreshold: 12
           caSubject:
             country: US
             commonName: zeta-spire-ca
@@ -194,9 +206,8 @@ spec:
           enabled: true
           resources:
             requests: { cpu: 10m, memory: 32Mi }
-          nodeDriverRegistrar:
-            resources:
-              requests: { cpu: 10m, memory: 24Mi }
+          # `nodeDriverRegistrar.resources` was removed upstream in spire 0.31.2
+          # (no resources field on the registrar container in daemonset.yaml).
         spiffe-oidc-discovery-provider:
           enabled: false   # broken pre-delete hook deadlocks uninstall; not needed
   destination:

@@ -40,6 +40,17 @@ const partition = packLanes(model);
 describe("a lane's exclude glob unions the standing deferrals", () => {
   test("the partition produced lanes at all — an empty one would make every assertion vacuous", () => {
     expect(partition.lanes.length).toBeGreaterThan(0);
+    const deferred = new Set(excludeGlobDirs(DEFAULT_ROOT_DEV_CATALOG.excludeGlob));
+    const totalSurviving = partition.lanes.reduce((sum, lane) => {
+      const entries = new Set(globEntries(laneRootExclude(model, lane)));
+      return (
+        sum +
+        model.roster.filter(
+          (r) => lane.members.includes(r.name) && !deferred.has(r.dir) && !entries.has(`${r.dir}/Application.yaml`),
+        ).length
+      );
+    }, 0);
+    expect(totalSurviving).toBeGreaterThan(0);
   });
 
   for (const lane of partition.lanes) {
@@ -61,12 +72,11 @@ describe("a lane's exclude glob unions the standing deferrals", () => {
     test(`${lane.id}: members that are NOT deferred survive — the glob does not exclude everything`, () => {
       const entries = new Set(globEntries(laneRootExclude(model, lane)));
       const deferred = new Set(excludeGlobDirs(DEFAULT_ROOT_DEV_CATALOG.excludeGlob));
-      const surviving = model.roster.filter(
-        (r) => lane.members.includes(r.name) && !deferred.has(r.dir) && !entries.has(`${r.dir}/Application.yaml`),
-      );
-      // A glob that excluded every Application would satisfy both tests above
-      // and scope the lane to nothing. This is the guard against that.
-      expect(surviving.length).toBeGreaterThan(0);
+      const expectedNonDeferred = model.roster.filter((r) => lane.members.includes(r.name) && !deferred.has(r.dir));
+      const surviving = expectedNonDeferred.filter((r) => !entries.has(`${r.dir}/Application.yaml`));
+      // A glob that excluded every non-deferred member would fail this equality;
+      // a lane containing only standing deferrals legitimately has 0 survivors.
+      expect(surviving.length).toBe(expectedNonDeferred.length);
     });
 
     test(`${lane.id}: no duplicate entries`, () => {

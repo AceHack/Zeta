@@ -1302,7 +1302,7 @@
         {
           "appId": "full-ai-cluster/spire",
           "cpuMillis": 65,
-          "memoryMib": 296,
+          "memoryMib": 304,
           "pods": 3,
           "workloads": [
             {
@@ -1315,7 +1315,7 @@
               "workload": "DaemonSet/spire-spiffe-csi-driver",
               "replicas": 1,
               "cpuMillis": 20,
-              "memoryMib": 56
+              "memoryMib": 64
             },
             {
               "workload": "StatefulSet/spire-server",
@@ -1328,7 +1328,6 @@
             "full-ai-cluster/spire/agent",
             "full-ai-cluster/spire/controller-manager",
             "full-ai-cluster/spire/csi-driver",
-            "full-ai-cluster/spire/csi-registrar",
             "full-ai-cluster/spire/server"
           ]
         },
@@ -2725,7 +2724,7 @@
         {
           "appId": "full-ai-cluster/spire",
           "cpuMillis": 105,
-          "memoryMib": 408,
+          "memoryMib": 416,
           "pods": 3,
           "workloads": [
             {
@@ -2738,7 +2737,7 @@
               "workload": "DaemonSet/spire-spiffe-csi-driver",
               "replicas": 1,
               "cpuMillis": 20,
-              "memoryMib": 56
+              "memoryMib": 64
             },
             {
               "workload": "StatefulSet/spire-server",
@@ -2751,7 +2750,6 @@
             "full-ai-cluster/spire/agent",
             "full-ai-cluster/spire/controller-manager",
             "full-ai-cluster/spire/csi-driver",
-            "full-ai-cluster/spire/csi-registrar",
             "full-ai-cluster/spire/server"
           ]
         },
