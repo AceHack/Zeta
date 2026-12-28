@@ -1,0 +1,12 @@
+{
+  "pr_number": 18134,
+  "archive_path": "docs/history/pr-reviews/2026/12/28/PR-18134-fix-codeql-resolve-21-error-level-and-python-bug-leak-alerts.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-28T19:38:25.632Z",
+  "schema_version": "v1",
+  "commit_sha": "fde7e796272a77508cd1a60aae058beae2a131ed",
+  "title": "fix(codeql): resolve 21 error-level and Python bug/leak alerts",
+  "state": "MERGED",
+  "merged_at": "2026-12-28T19:37:44Z",
+  "head_ref": "fix/codeql-errors-and-python-warnings"
+}
