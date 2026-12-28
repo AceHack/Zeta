@@ -180,9 +180,21 @@
       "namespace": "tempo",
       "chart": "tempo",
       "repoURL": "https://grafana-community.github.io/helm-charts",
-      "version": "2.3.0",
-      "valuesHash": "sha256:88a181aaeb244d0466097373544a08a515a2e8c2d26e8aa20ad033d40eda4427",
+      "version": "3.2.2",
+      "valuesHash": "sha256:5aff1b37a7cbaa0f8cb75b5e5e9170135c0eb101e65bfd4ac42636c4cdb897e7",
       "services": {
+        "tempo-headless": [
+          6831,
+          6832,
+          3200,
+          14268,
+          14250,
+          9411,
+          55680,
+          55681,
+          4317,
+          4318
+        ],
         "tempo": [
           6831,
           6832,

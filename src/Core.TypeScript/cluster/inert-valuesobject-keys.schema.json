@@ -20230,7 +20230,7 @@
       "dynamic": [],
       "charts": ["<root>=loki@22.8.0", "rollout_operator.crds=crds@0.1.0", "rollout_operator=rollout-operator@0.57.0"]
     },
-    "https://grafana-community.github.io/helm-charts|tempo|2.3.0": {
+    "https://grafana-community.github.io/helm-charts|tempo|3.2.2": {
       "literal": {
         "affinity": {},
         "annotations": {},
@@ -20308,13 +20308,14 @@
           "scrapeTimeout": {}
         },
         "tempo": {
+          "backendScheduler": {},
+          "backendWorker": {},
           "extraArgs": {},
           "extraEnv": {},
           "extraEnvFrom": {},
           "extraVolumeMounts": {},
-          "ingester": {},
+          "liveStore": {},
           "livenessProbe": {},
-          "memBallastSizeMbs": {},
           "metricsGenerator": {
             "enabled": {},
             "processor": {},
@@ -20323,9 +20324,6 @@
             "storage": {
               "path": {},
               "remote_write": {}
-            },
-            "traces_storage": {
-              "path": {}
             }
           },
           "multitenancyEnabled": {},
@@ -20438,11 +20436,13 @@
         "serviceAccount.labels",
         "serviceMonitor.additionalLabels",
         "serviceMonitor.annotations",
+        "tempo.backendScheduler",
+        "tempo.backendWorker",
         "tempo.extraArgs",
         "tempo.extraEnv",
         "tempo.extraEnvFrom",
         "tempo.extraVolumeMounts",
-        "tempo.ingester",
+        "tempo.liveStore",
         "tempo.livenessProbe",
         "tempo.metricsGenerator.processor",
         "tempo.metricsGenerator.registry",
@@ -20477,7 +20477,7 @@
         "tolerations"
       ],
       "dynamic": [],
-      "charts": ["<root>=tempo@2.3.0"]
+      "charts": ["<root>=tempo@3.2.2"]
     },
     "https://grafana.github.io/helm-charts|alloy|1.17.0": {
       "literal": {
@@ -39876,9 +39876,9 @@
     {
       "appId": "full-ai-cluster/tempo",
       "chart": "tempo",
-      "targetRevision": "2.3.0",
+      "targetRevision": "3.2.2",
       "repoURL": "https://grafana-community.github.io/helm-charts",
-      "chartKey": "https://grafana-community.github.io/helm-charts|tempo|2.3.0"
+      "chartKey": "https://grafana-community.github.io/helm-charts|tempo|3.2.2"
     },
     {
       "appId": "full-ai-cluster/temporal",
