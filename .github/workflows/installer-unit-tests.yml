@@ -44,6 +44,9 @@ on:
       - "tools/setup/touchid-sudo.ts"
       - "tools/setup/touchid-sudo-config.ts"
       - "tools/setup/touchid-sudo-config.test.ts"
+      - "tools/setup/configure-antigravity-cli.ts"
+      - "tools/setup/configure-antigravity-cli.test.ts"
+      - "tools/setup/templates/antigravity-cli-settings.json"
       - ".github/workflows/installer-unit-tests.yml"
       - ".mise.toml"
       - "package.json"
@@ -67,6 +70,9 @@ on:
       - "tools/setup/touchid-sudo.ts"
       - "tools/setup/touchid-sudo-config.ts"
       - "tools/setup/touchid-sudo-config.test.ts"
+      - "tools/setup/configure-antigravity-cli.ts"
+      - "tools/setup/configure-antigravity-cli.test.ts"
+      - "tools/setup/templates/antigravity-cli-settings.json"
       - ".github/workflows/installer-unit-tests.yml"
       - ".mise.toml"
       - "package.json"
@@ -150,3 +156,6 @@ jobs:
       # fixture here rather than only being observable on a Mac after an update.
       - name: Run Touch ID sudo config tests
         run: bun test tools/setup/touchid-sudo-config.test.ts
+
+      - name: Run Antigravity CLI config tests
+        run: bun test tools/setup/configure-antigravity-cli.test.ts

@@ -106,6 +106,10 @@ fi
 BUN_DIR=$(dirname "$BUN_PATH")
 echo "Using bun: $BUN_PATH"
 
+if [[ "$DRY_RUN" -eq 0 && -f "$SETUP_DIR/configure-antigravity-cli.ts" ]]; then
+  "$BUN_PATH" "$SETUP_DIR/configure-antigravity-cli.ts" || echo "warn: configure-antigravity-cli.ts failed; continuing" >&2
+fi
+
 # --- Repo URL ---
 REPO_URL="https://github.com/Lucent-Financial-Group/Zeta.git"
 

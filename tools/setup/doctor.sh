@@ -267,6 +267,28 @@ EOF_TOUCHID
   echo
 fi
 
+# ── Antigravity CLI settings (~/.gemini/antigravity-cli/settings.json) ─
+echo "[extra] Antigravity CLI settings (~/.gemini/antigravity-cli/settings.json)"
+if command -v bun >/dev/null 2>&1; then
+  agy_cfg_rc=0
+  agy_cfg_out="$(bun "$(dirname "$0")/configure-antigravity-cli.ts" --check 2>&1)" || agy_cfg_rc=$?
+  if [ "$agy_cfg_rc" -eq 0 ]; then
+    pass "Antigravity CLI settings aligned for autonomous agent access"
+  else
+    warn "Antigravity CLI settings drifted from Zeta template (exit $agy_cfg_rc)"
+    while IFS= read -r _agy_cfg_line; do
+      echo "    $_agy_cfg_line"
+    done <<EOF_AGY_CFG
+$agy_cfg_out
+EOF_AGY_CFG
+    echo "    Fix:"
+    echo "      bun tools/setup/configure-antigravity-cli.ts"
+  fi
+else
+  warn "bun not on PATH — cannot check Antigravity CLI settings"
+fi
+echo
+
 # ── Declared-vs-installed: every manifest row, on THIS host ─────────
 # The gap this closes is named at length in tools/setup/manifest-realized.ts.
 # Short version: doctor.sh's own docstring promises to report "drift between

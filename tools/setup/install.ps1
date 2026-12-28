@@ -614,6 +614,13 @@ if (Test-Path $agentCliManifest) {
 }
 Repair-CodexConfigServiceTier
 
+$agyConfigScript = Join-Path $RepoRoot 'tools\setup\configure-antigravity-cli.ts'
+if (Test-Path -LiteralPath $agyConfigScript) {
+  $agyCode = Invoke-ToolSoft { mise exec -- bun $agyConfigScript }
+  if ($agyCode -eq 0) { Write-Host 'ok antigravity-cli settings configured for autonomous access' }
+  else { Write-Host "warn: configure-antigravity-cli.ts failed (exit $agyCode); continuing" }
+}
+
 # 5a. The from-url + from-zip realizers -- the mechanism manifests Windows was silently
 # skipping. `install.ps1` re-implements `manifests\windows` and
 # `manifests\from-bun-global` inline and drove NO Bun realizer at all, so a

@@ -881,6 +881,9 @@ if [ "$IS_NIXOS" = 1 ]; then
 else
   realize_mechanisms --all
 fi
+if [ -f "$SETUP_DIR/configure-antigravity-cli.ts" ]; then
+  bun "$SETUP_DIR/configure-antigravity-cli.ts" || echo "warn: configure-antigravity-cli.ts failed; continuing" >&2
+fi
 "$SETUP_DIR/common/shellenv.sh"
 "$SETUP_DIR/common/profile-edit.sh"
 

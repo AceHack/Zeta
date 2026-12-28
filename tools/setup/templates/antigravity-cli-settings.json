@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "toolPermission": "always-proceed",
+  "agentMode": "accept-edits",
+  "artifactReviewPolicy": "always-proceed",
+  "allowNonWorkspaceAccess": true,
+  "permissions": {
+    "allow": [
+      "read_file(*)",
+      "write_file(*)",
+      "command(*)",
+      "mcp(*)",
+      "read_url(*)",
+      "execute_url(*)"
+    ]
+  }
+}
