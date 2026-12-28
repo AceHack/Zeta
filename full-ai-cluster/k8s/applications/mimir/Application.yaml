@@ -32,7 +32,7 @@ spec:
     # (chart 6.x drops the bundled nginx gateway for `gateway.*`; we never configured
     # nginx and nothing in the tree references it), and `minio.enabled: false` below is
     # still load-bearing -- this chart defaults it TRUE.
-    targetRevision: 6.2.0
+    targetRevision: 6.2.3
     helm:
       releaseName: mimir
       valuesObject:
@@ -182,7 +182,7 @@ spec:
             size: 16Gi
           initContainers:
             - name: wait-for-s3-buckets
-              image: chrislusf/seaweedfs:4.45
+              image: chrislusf/seaweedfs:4.59
               imagePullPolicy: IfNotPresent
               env:
                 - name: BLOB_STORE_SECRET_KEY
@@ -223,7 +223,7 @@ spec:
             size: 16Gi
           initContainers:
             - name: wait-for-s3-buckets
-              image: chrislusf/seaweedfs:4.45
+              image: chrislusf/seaweedfs:4.59
               imagePullPolicy: IfNotPresent
               env:
                 - name: BLOB_STORE_SECRET_KEY
@@ -264,7 +264,7 @@ spec:
             size: 16Gi
           initContainers:
             - name: wait-for-s3-buckets
-              image: chrislusf/seaweedfs:4.45
+              image: chrislusf/seaweedfs:4.59
               imagePullPolicy: IfNotPresent
               env:
                 - name: BLOB_STORE_SECRET_KEY
@@ -302,7 +302,7 @@ spec:
         querier:
           initContainers:
             - name: wait-for-s3-buckets
-              image: chrislusf/seaweedfs:4.45
+              image: chrislusf/seaweedfs:4.59
               imagePullPolicy: IfNotPresent
               env:
                 - name: BLOB_STORE_SECRET_KEY
@@ -340,7 +340,7 @@ spec:
         ruler:
           initContainers:
             - name: wait-for-s3-buckets
-              image: chrislusf/seaweedfs:4.45
+              image: chrislusf/seaweedfs:4.59
               imagePullPolicy: IfNotPresent
               env:
                 - name: BLOB_STORE_SECRET_KEY
@@ -378,7 +378,7 @@ spec:
         alertmanager:
           initContainers:
             - name: wait-for-s3-buckets
-              image: chrislusf/seaweedfs:4.45
+              image: chrislusf/seaweedfs:4.59
               imagePullPolicy: IfNotPresent
               env:
                 - name: BLOB_STORE_SECRET_KEY

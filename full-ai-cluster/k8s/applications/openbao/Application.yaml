@@ -85,7 +85,7 @@ spec:
     # this.
     repoURL: https://openbao.github.io/openbao-helm
     chart: openbao
-    targetRevision: 0.29.4
+    targetRevision: 0.30.9
     helm:
       releaseName: openbao
       valuesObject:

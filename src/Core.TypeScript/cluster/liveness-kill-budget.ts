@@ -307,6 +307,12 @@ export const KILL_BUDGET_ALLOWLIST: readonly AllowlistEntry[] = [
   // only an upstream chart PR. Left in the shared workitem rather than split out.
   { app: "hindsight", container: "postgresql", reason: WP18_NO_COORDINATE_REASON },
   { app: "kubevirt", container: "virt-operator", reason: WP18_RANK_C_REASON },
+  // longhorn/longhorn-global-manager (2026-12-27): longhorn 1.13.1 adds this Deployment
+  // whose templates/deployment-global-manager.yaml hardcodes `httpGet: { path: /v1/healthz,
+  // port: 9505 }` with NO .Values reference on initialDelaySeconds/periodSeconds/
+  // timeoutSeconds/failureThreshold and NO startupProbe key (verified by extracting
+  // longhorn-1.13.1). Upstream chart PR is the only route.
+  { app: "longhorn", container: "longhorn-global-manager", reason: WP18_NO_COORDINATE_REASON },
   { app: "ollama", container: "ollama", reason: WP18_RANK_C_REASON },
   // Covers BOTH gatekeeper-audit and gatekeeper-controller-manager Deployments --
   // both containers are literally named "manager" and share the same shape.

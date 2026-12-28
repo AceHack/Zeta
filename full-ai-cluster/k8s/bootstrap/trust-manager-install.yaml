@@ -19,7 +19,7 @@ spec:
   #   THE LOAD-BEARING VALUE SURVIVES: Role and RoleBinding `trust-manager` still land in
   #     namespace `openziti` at v0.24.0, which is the whole point of the app.trust.namespace
   #     note below -- the Secrets-reading Role ziti-controller's Bundle depends on.
-  version: v0.24.0
+  version: v0.26.0
   targetNamespace: cert-manager   # trust-manager lives in cert-manager ns
   createNamespace: false   # cert-manager-install.yaml already created it
   valuesContent: |-

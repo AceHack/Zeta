@@ -90,21 +90,21 @@ describe("pure checks", () => {
     expect(coverageFailures(["q"], suite([deny, admit])).join("\n")).toContain("not a committed policy");
   });
 
-  const app = "spec:\n  source:\n    chart: gatekeeper\n    targetRevision: 3.23.1\n";
-  const line = "gator version v3.23.1 (Feature State: beta), opa/v1.17.1";
+  const app = "spec:\n  source:\n    chart: gatekeeper\n    targetRevision: 3.24.0\n";
+  const line = "gator version v3.24.0 (Feature State: beta), opa/v1.23.0";
 
   test("pins agree", () => {
-    expect(pinFailures(app, 'gator = "3.23.1"\n', line)).toEqual([]);
+    expect(pinFailures(app, 'gator = "3.24.0"\n', line)).toEqual([]);
   });
 
   test("a mise pin that disagrees with the chart is refused", () => {
     expect(pinFailures(app, 'gator = "3.22.0"\n', "gator version v3.22.0 (x)").join("\n")).toContain(
-      "!= gatekeeper chart 3.23.1",
+      "!= gatekeeper chart 3.24.0",
     );
   });
 
   test("a gator on PATH that is not the pinned one is refused", () => {
-    expect(pinFailures(app, 'gator = "3.23.1"\n', "gator version v3.20.0 (x)").join("\n")).toContain("reports 3.20.0");
+    expect(pinFailures(app, 'gator = "3.24.0"\n', "gator version v3.20.0 (x)").join("\n")).toContain("reports 3.20.0");
   });
 
   test("the committed pins agree", () => {

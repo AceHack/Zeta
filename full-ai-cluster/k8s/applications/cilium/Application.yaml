@@ -39,7 +39,7 @@ spec:
     # months with no security patches, on the CNI -- which is the reason to move.
     # Bootstrap HelmChart `cilium-install.yaml` matches this pin as of 2026-09-04
     # (no live cluster; first-boot may jump). Do not re-split once a cluster is running.
-    targetRevision: 1.20.1
+    targetRevision: 1.20.6
     helm:
       releaseName: cilium
       valuesObject:

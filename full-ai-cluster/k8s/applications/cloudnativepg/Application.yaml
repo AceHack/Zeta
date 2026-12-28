@@ -90,7 +90,7 @@ spec:
     # 0.29.0 / appVersion 1.30.0, published 2026-06-29 (active, 65d at pin time).
     # This is the OFFICIAL chart from the CloudNativePG project itself, not a
     # third-party repackaging — the repo is the project's own GitHub Pages site.
-    targetRevision: 0.29.0
+    targetRevision: 0.30.0
     helm:
       releaseName: cloudnativepg
       valuesObject:

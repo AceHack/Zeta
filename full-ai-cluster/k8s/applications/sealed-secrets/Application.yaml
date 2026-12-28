@@ -29,7 +29,7 @@ spec:
     # only real check is a live one: after rollout, an existing SealedSecret
     # must still reconcile into its Secret. If it does not, the sealing key was
     # lost, which is the one failure that matters for this chart.
-    targetRevision: 2.19.3
+    targetRevision: 2.22.0
     helm:
       releaseName: sealed-secrets
       valuesObject:

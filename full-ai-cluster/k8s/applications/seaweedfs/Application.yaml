@@ -57,7 +57,7 @@ spec:
     # rather than open when zero identities load. That is the safer direction, but
     # it turns a silently-permissive misconfiguration into a hard failure, so
     # smoke-test createBuckets/auth rather than assuming.
-    targetRevision: 4.45.0
+    targetRevision: 4.59.0
     helm:
       # Must differ from minio in object-store; keeps Service blob-store-seaweedfs-all-in-one.
       releaseName: blob-store-seaweedfs

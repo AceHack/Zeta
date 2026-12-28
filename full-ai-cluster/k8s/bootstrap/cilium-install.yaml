@@ -21,7 +21,7 @@ metadata:
 spec:
   chart: cilium
   repo: https://helm.cilium.io
-  version: 1.20.1
+  version: 1.20.6
   targetNamespace: kube-system
   # bootstrap: install BEFORE the cluster has a CNI. K3S's helm-controller
   # runs bootstrap charts' install Job with the tolerations + host

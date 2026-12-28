@@ -40,4 +40,4 @@ helm = "4.3.3"
 # the same OPA/Rego engine and constraint framework as the admission webhook, so a
 # version skew would test a different engine than the one that enforces. Held
 # together by `src/Core.TypeScript/cluster/gator-verify-hat-policies.ts`.
-gator = "3.23.1"
+gator = "3.24.0"

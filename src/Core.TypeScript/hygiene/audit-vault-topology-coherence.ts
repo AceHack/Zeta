@@ -121,8 +121,11 @@ import { metalStorageBindings } from "../cluster/storage-capabilities.ts";
  * config. OpenBao v2.6.2 is a fork of Vault at a different version; no rule here
  * would notice a behavioural change inside it. That is a separate question from
  * this constant, exactly as the vault note below said of Vault 2.0.
+ * RE-MEASURED 2026-12-27 against openbao 0.30.9: `injector.affinity`
+ * (values.yaml:303) and `server.affinity` (values.yaml:724) still default to
+ * `requiredDuringSchedulingIgnoredDuringExecution` podAntiAffinity.
  */
-export const MEASURED_CHART_VERSION = "0.29.4";
+export const MEASURED_CHART_VERSION = "0.30.9";
 
 /** Node topologies the Vault Application may declare, and their node counts. */
 export const TOPOLOGY_NODE_COUNT: Readonly<Record<string, number>> = {

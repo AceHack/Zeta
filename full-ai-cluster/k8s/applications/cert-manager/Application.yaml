@@ -29,7 +29,7 @@ spec:
     # diff called removed were a FALSE POSITIVE: the newer chart quotes metadata.name
     # and the older does not, so an unstripped compare read every quoted resource as
     # removed-and-re-added. All six render at both versions.
-    targetRevision: v1.21.1
+    targetRevision: v1.22.0
     helm:
       releaseName: cert-manager
       valuesObject:

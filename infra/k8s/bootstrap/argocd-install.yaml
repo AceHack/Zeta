@@ -90,7 +90,7 @@ metadata:
 spec:
   chart: argo-cd
   repo: https://argoproj.github.io/argo-helm
-  version: 10.8.0
+  version: 10.20.14
   targetNamespace: argocd
   # argocd-namespace.yaml creates the namespace explicitly and is applied
   # first, so the chart must not race it.

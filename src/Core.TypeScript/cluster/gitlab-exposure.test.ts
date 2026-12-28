@@ -458,7 +458,11 @@ describe.skipIf(!HELM)("gitlab Application -- exposure, runner, external URL", (
     expect(cm).toBeDefined();
     const tpl = (cm!["data"] as Record<string, string>)["config.yml.tpl"];
     expect(tpl).toBeDefined();
-    const storage = (parseYaml(tpl!) as { storage?: { redirect?: { disable?: unknown } } }).storage;
+    // Strip gomplate `{% ... %}` directives (chart 10.7.0 embeds both a full-line
+    // directive with a quoted `delete:\n    enabled: true` literal and inline
+    // `secret: {% ... %}` syntax, neither of which is raw YAML).
+    const sanitized = tpl!.replace(/^\s*\{%.*%\}\s*$/gm, "").replace(/\{%.*%\}/g, '"redacted"');
+    const storage = (parseYaml(sanitized) as { storage?: { redirect?: { disable?: unknown } } }).storage;
     expect(storage?.redirect?.disable).toBe(true);
   }, T);
 

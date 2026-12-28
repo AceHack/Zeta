@@ -54,7 +54,7 @@ spec:
     # WHAT A RENDER CANNOT TELL YOU, said out loud: that the ziti 1.7.2 server
     # behaves identically under chart 3.1.1 as under 1.3.4 is NOT established
     # here. Only the manifest surface and the rendered objects were compared.
-    targetRevision: 3.3.1
+    targetRevision: 3.4.2
     helm:
       releaseName: ziti-controller
       valuesObject:

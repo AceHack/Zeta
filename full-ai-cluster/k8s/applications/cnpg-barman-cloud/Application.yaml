@@ -60,7 +60,7 @@ spec:
     # the same repo as the operator chart.
     repoURL: https://cloudnative-pg.github.io/charts
     chart: plugin-barman-cloud
-    targetRevision: 0.8.1
+    targetRevision: 0.9.0
     helm:
       releaseName: cnpg-barman-cloud
       valuesObject:

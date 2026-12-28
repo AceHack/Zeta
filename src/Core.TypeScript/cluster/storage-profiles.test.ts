@@ -1615,8 +1615,8 @@ describe("the checked-in resource ladder", () => {
     const lane = resourceTotal(catalogue, "dev", devLaneAppliedDirs());
     expect(lane.unmeasured).toEqual([]);
     expect([...catalogue.acknowledgedUnmeasured]).toEqual([]);
-    // 3.1.1 -> 3.3.1 on 2026-09-02 with the OpenZiti v2 upgrade.
-    expect(pinnedChartVersion("oz")).toBe("3.3.1");
+    // 3.3.1 -> 3.4.2 on 2026-12-27 (PR 2 chart currency sweep).
+    expect(pinnedChartVersion("oz")).toBe("3.4.2");
     const oz = catalogue.ungoverned.find((app) => app.dir === "oz");
     // 0m/0Mi -> 50m/128Mi on 2026-09-30: ziti-controller rendered `resources: {}`
     // (BestEffort); the Application now sets requests, so the row is the real figure.
@@ -1627,7 +1627,7 @@ describe("the checked-in resource ladder", () => {
   // forgejo is the worked example of the register releasing an app: it is now
   // pinned to a published chart, measured, and carries NO acknowledgement.
   test("forgejo left the acknowledged set by being measured, not by being re-keyed", () => {
-    expect(pinnedChartVersion("forgejo")).toBe("17.1.5");
+    expect(pinnedChartVersion("forgejo")).toBe("17.3.5");
     expect(catalogue.acknowledgedUnmeasured.some((key) => key.startsWith("forgejo@"))).toBe(false);
     const row = catalogue.ungoverned.find((app) => app.dir === "forgejo");
     expect(row).toBeDefined();
@@ -1646,12 +1646,12 @@ describe("the checked-in resource ladder", () => {
     // acknowledgement key `<dir>@<pin>` rather than an error that stops.
     // oz/Application.yaml now carries ~55 lines of comment there, on purpose --
     // MORE since the v2 upgrade, which makes it a better fixture, not a worse one.
-    expect(pinnedChartVersion("oz")).toBe("3.3.1");
-    // 0.12.1 -> 0.14.2 on 2026-09-02 with the chart bump. This assertion is the
+    expect(pinnedChartVersion("oz")).toBe("3.4.2");
+    // 0.14.2 -> 0.15.1 on 2026-12-27 with the chart bump. This assertion is the
     // ORDINARY case; `oz` above is the falsifier that carries the test's point
     // (its ~35 comment lines are what the old line-scanner choked on), so
     // tracking the real pin here costs the test nothing.
-    expect(pinnedChartVersion("arc-runner-set")).toBe("0.14.2");
+    expect(pinnedChartVersion("arc-runner-set")).toBe("0.15.1");
     // A git-path source has no chart version, and "" is the RIGHT answer there.
     expect(pinnedChartVersion("orleans")).toBe("");
     expect(pinnedChartVersion("no-such-application-dir")).toBe("");
@@ -1676,7 +1676,7 @@ describe("the checked-in resource ladder", () => {
     // Keyed at the pin the tree ACTUALLY carries. That this had to move with the
     // upgrade is the test's own thesis: an acknowledgement keyed to a pin stops
     // covering the moment the pin does.
-    const covered: ResourceCatalogue = { ...unmeasurable, acknowledgedUnmeasured: ["oz@3.3.1"] };
+    const covered: ResourceCatalogue = { ...unmeasurable, acknowledgedUnmeasured: ["oz@3.4.2"] };
     expect(auditRunnerBudget(covered, "dev").some((finding) => finding.claimId === "oz")).toBe(false);
   });
 
@@ -1686,10 +1686,10 @@ describe("the checked-in resource ladder", () => {
   test("an acknowledgement for an app that IS measured is reported stale", () => {
     const stale: ResourceCatalogue = {
       ...catalogue,
-      acknowledgedUnmeasured: ["forgejo@17.1.5"],
+      acknowledgedUnmeasured: ["forgejo@17.3.5"],
     };
     const findings = auditRunnerBudget(stale, "dev");
-    expect(findings.some((finding) => finding.claimId === "forgejo@17.1.5")).toBe(true);
+    expect(findings.some((finding) => finding.claimId === "forgejo@17.3.5")).toBe(true);
   });
 
   test("every row that cuts a request states what the cut costs", () => {

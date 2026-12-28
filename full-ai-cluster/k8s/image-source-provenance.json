@@ -9,9 +9,9 @@
       "artifact": "public",
       "sourceRepo": "acemod/docker-reforger",
       "sourceEvidence": "oci-label",
-      "sourceVisibility": "unknown",
-      "packagePresence": "absent",
-      "resolvedAt": "2026-10-02"
+      "sourceVisibility": "public",
+      "packagePresence": "found",
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "ghcr.io/actions/actions-runner",
@@ -21,9 +21,9 @@
       "artifact": "public",
       "sourceRepo": "actions/runner",
       "sourceEvidence": "oci-label",
-      "sourceVisibility": "unknown",
-      "packagePresence": "absent",
-      "resolvedAt": "2026-10-02"
+      "sourceVisibility": "public",
+      "packagePresence": "found",
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "ghcr.io/ich777/steamcmd",
@@ -34,9 +34,9 @@
       "artifact": "public",
       "sourceRepo": "ich777/docker-steamcmd-server",
       "sourceEvidence": "oci-label",
-      "sourceVisibility": "unknown",
-      "packagePresence": "absent",
-      "resolvedAt": "2026-10-02"
+      "sourceVisibility": "public",
+      "packagePresence": "found",
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "ghcr.io/juanfont/headscale",
@@ -44,11 +44,11 @@
         "0.29.3": 200
       },
       "artifact": "public",
-      "sourceRepo": null,
-      "sourceEvidence": "none",
-      "sourceVisibility": "unknown",
-      "packagePresence": "absent",
-      "resolvedAt": "2026-10-02"
+      "sourceRepo": "juanfont/headscale",
+      "sourceEvidence": "ghcr-package",
+      "sourceVisibility": "public",
+      "packagePresence": "found",
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "ghcr.io/lucent-financial-group/hat-system-operator",
@@ -60,7 +60,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "absent",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "ghcr.io/lucent-financial-group/zeta-bao-unseal",
@@ -70,9 +70,9 @@
       "artifact": "public",
       "sourceRepo": "Lucent-Financial-Group/Zeta",
       "sourceEvidence": "oci-label",
-      "sourceVisibility": "unknown",
-      "packagePresence": "absent",
-      "resolvedAt": "2026-10-02"
+      "sourceVisibility": "public",
+      "packagePresence": "found",
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "ghcr.io/lucent-financial-group/zeta-orleans-silo",
@@ -82,9 +82,9 @@
       "artifact": "public",
       "sourceRepo": "Lucent-Financial-Group/Zeta",
       "sourceEvidence": "oci-label",
-      "sourceVisibility": "unknown",
-      "packagePresence": "absent",
-      "resolvedAt": "2026-10-02"
+      "sourceVisibility": "public",
+      "packagePresence": "found",
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "ghcr.io/lucent-financial-group/zeta-platform-controller",
@@ -94,9 +94,9 @@
       "artifact": "public",
       "sourceRepo": "Lucent-Financial-Group/Zeta",
       "sourceEvidence": "oci-label",
-      "sourceVisibility": "unknown",
-      "packagePresence": "absent",
-      "resolvedAt": "2026-10-02"
+      "sourceVisibility": "public",
+      "packagePresence": "found",
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "ghcr.io/lucent-financial-group/zeta-portal",
@@ -106,9 +106,9 @@
       "artifact": "public",
       "sourceRepo": "Lucent-Financial-Group/Zeta",
       "sourceEvidence": "oci-label",
-      "sourceVisibility": "unknown",
-      "packagePresence": "absent",
-      "resolvedAt": "2026-10-02"
+      "sourceVisibility": "public",
+      "packagePresence": "found",
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "ghcr.io/vectorize-io/hindsight",
@@ -116,11 +116,11 @@
         "latest": 200
       },
       "artifact": "public",
-      "sourceRepo": "vectorize-io/hindsight",
+      "sourceRepo": "hindsightai/hindsight",
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
-      "packagePresence": "absent",
-      "resolvedAt": "2026-10-02"
+      "packagePresence": "found",
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "quay.io/kubevirt/cdi-operator",
@@ -132,7 +132,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "quay.io/kubevirt/virt-operator",
@@ -144,7 +144,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "quay.io/kubevirt/virtio-container-disk",
@@ -156,7 +156,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/atmoz/sftp",
@@ -168,19 +168,19 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/chrislusf/seaweedfs",
       "tags": {
-        "4.45": 200
+        "4.59": 200
       },
       "artifact": "public",
       "sourceRepo": "seaweedfs/seaweedfs",
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/cm2network/steamcmd",
@@ -192,7 +192,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/cockroachdb/cockroach",
@@ -204,7 +204,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/curlimages/curl",
@@ -216,7 +216,7 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/grafana/grafana",
@@ -228,7 +228,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/grafana/loki",
@@ -240,7 +240,7 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/grafana/mimir",
@@ -252,7 +252,7 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/grafana/tempo",
@@ -264,7 +264,7 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/library/agentic-org-worker",
@@ -276,7 +276,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/library/busybox",
@@ -289,7 +289,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/library/haproxy",
@@ -301,7 +301,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/library/nats",
@@ -313,7 +313,7 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/library/postgres",
@@ -325,7 +325,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/nginxinc/nginx-unprivileged",
@@ -337,7 +337,7 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/ollama/ollama",
@@ -349,7 +349,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/otel/opentelemetry-collector-contrib",
@@ -361,7 +361,7 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/rancher/k3s",
@@ -373,7 +373,7 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/rancher/kubectl",
@@ -385,7 +385,7 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/rancher/mirrored-coredns-coredns",
@@ -397,7 +397,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/rancher/mirrored-metrics-server",
@@ -409,7 +409,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/valkey/valkey",
@@ -422,7 +422,7 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry-1.docker.io/vllm/vllm-openai",
@@ -434,7 +434,7 @@
       "sourceEvidence": "oci-label",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry.gitlab.com/gitlab-org/build/cng/kubectl",
@@ -446,7 +446,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     },
     {
       "repository": "registry.k8s.io/kubectl",
@@ -458,7 +458,7 @@
       "sourceEvidence": "none",
       "sourceVisibility": "unknown",
       "packagePresence": "not-ghcr",
-      "resolvedAt": "2026-10-02"
+      "resolvedAt": "2026-12-27"
     }
   ]
 }

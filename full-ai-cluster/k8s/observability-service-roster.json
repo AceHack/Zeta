@@ -78,8 +78,8 @@
       "namespace": "mimir",
       "chart": "mimir-distributed",
       "repoURL": "https://grafana.github.io/helm-charts",
-      "version": "6.2.0",
-      "valuesHash": "sha256:046e1418627ef9a2a149b7eb2615ce39838be77c0bb253ff156cfd4cc35bb3b8",
+      "version": "6.2.3",
+      "valuesHash": "sha256:7ff4c69c39dcc45b5f9e9c4d695ca4a0e2d6b460d6f7262279f5c72dcc598382",
       "services": {
         "mimir-rollout-operator": [
           443

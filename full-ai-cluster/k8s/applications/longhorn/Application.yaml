@@ -19,7 +19,7 @@ spec:
     # Application's own valuesObject; it loses only Service/longhorn-conversion-webhook, consolidated upstream. Highest
     # blast radius in the tree, so it was checked against our own valuesObject -- and a
     # flashed machine has no volumes to migrate.
-    targetRevision: 1.12.1
+    targetRevision: 1.13.1
     helm:
       releaseName: longhorn
       valuesObject:

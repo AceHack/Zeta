@@ -82,7 +82,7 @@ function declaredStorage(v: Rec): { buckets: string[]; accessKeys: string[]; end
   };
 }
 
-/** The image the seaweedfs chart pulls: chart `4.45.0` renders `chrislusf/seaweedfs:4.45`. */
+/** The image the seaweedfs chart pulls: chart `4.59.0` renders `chrislusf/seaweedfs:4.59`. */
 function seaweedImage(app: unknown): string {
   const rev = String(dig(app, "spec", "source", "targetRevision"));
   const [major, minor] = rev.split(".");

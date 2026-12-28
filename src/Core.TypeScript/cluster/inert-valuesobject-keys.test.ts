@@ -368,7 +368,7 @@ describe("THE BAR — red on all four instances as they stood before their fixes
     const findings = findingsForApplication(
       "full-ai-cluster/oz",
       historical.valuesObject,
-      snapshotSchema(historical.repoURL, "ziti-controller", "3.3.1"),
+      snapshotSchema(historical.repoURL, "ziti-controller", "3.4.2"),
       "ziti-controller",
       "3.1.1",
     );
@@ -542,7 +542,7 @@ describe("false positives — the four legitimate sources of a key absent from t
     //
     // The PROPERTY is unchanged across all three: a values path consumed wholesale
     // by the template is `accepted`, never `inert`.
-    const schema = snapshotSchema("https://argoproj.github.io/argo-helm", "argo-cd", "10.8.0");
+    const schema = snapshotSchema("https://argoproj.github.io/argo-helm", "argo-cd", "10.20.14");
     expect(classifyPath("apiVersionOverrides.certmanager", schema)).toBe("accepted");
     expect(classifyPath("apiVersionOverrides.some_key_invented_for_this_test", schema)).toBe("accepted");
   });
@@ -561,7 +561,7 @@ describe("false positives — the four legitimate sources of a key absent from t
     const schema = snapshotSchema(
       "https://kubernetes-sigs.github.io/node-feature-discovery/charts",
       "node-feature-discovery",
-      "0.19.0",
+      "0.20.1",
     );
     expect(classifyPath("worker.config.sources", schema)).toBe("accepted");
     expect(classifyPath("worker.config.core.sleepInterval", schema)).toBe("accepted");

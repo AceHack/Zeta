@@ -28,7 +28,7 @@ spec:
     # Application's own valuesObject: no value stopped taking effect and no
     # resource was removed. Safe as an INSTALL version -- see the batch PR for
     # why a fresh cluster does not walk this chart's upgrade path.
-    targetRevision: 3.23.1
+    targetRevision: 3.24.0
     helm:
       releaseName: gatekeeper
       valuesObject:

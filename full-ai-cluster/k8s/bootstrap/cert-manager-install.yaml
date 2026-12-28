@@ -26,7 +26,7 @@ spec:
   # the same two losses -- and warns about the trap this compare avoided: the newer chart
   # QUOTES metadata.name and the older does not, so a raw-text diff reads all six CRDs as
   # removed-and-re-added. Comparing kind/name pairs is what makes "nothing added" trustworthy.
-  version: v1.21.1
+  version: v1.22.0
   targetNamespace: cert-manager
   createNamespace: true
   valuesContent: |-

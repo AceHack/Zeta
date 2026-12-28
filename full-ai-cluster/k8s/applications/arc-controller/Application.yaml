@@ -46,7 +46,7 @@ spec:
     # Pinned, never a floating tag: an unpinned controller upgrades itself under
     # the runners it manages, which is a silent capability change on hardware we
     # provisioned deliberately.
-    targetRevision: 0.14.2
+    targetRevision: 0.15.1
     helm:
       releaseName: arc-controller
       valuesObject:

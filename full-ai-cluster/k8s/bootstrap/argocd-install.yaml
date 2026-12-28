@@ -42,7 +42,7 @@ spec:
   # bootstraps in dev-cluster/use-cases.ts) because 2026-09-03 made them EQUAL on purpose: a
   # bootstrap behind the self-managed Application means a mid-run self-upgrade, which is
   # exactly the failure that cached the seaweedfs manifest error.
-  version: 10.8.0
+  version: 10.20.14
   targetNamespace: argocd
   createNamespace: false   # argocd-namespace.yaml creates it explicitly
   valuesContent: |-

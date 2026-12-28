@@ -66,7 +66,7 @@ spec:
     # 2.20.2 — newest stable at 2026-09-04, checked against the live repo index rather
     # than a release note. Pinned exactly: an autoscaler that silently changes its
     # scaling behaviour on a chart refresh is a production incident with no diff.
-    targetRevision: 2.20.2
+    targetRevision: 2.21.2
     helm:
       releaseName: keda
       valuesObject:

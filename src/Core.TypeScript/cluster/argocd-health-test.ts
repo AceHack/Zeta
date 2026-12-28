@@ -553,8 +553,8 @@ export const DEV_EXCLUDED_REASONS: ReadonlyMap<string, string> = new Map([
       "[cite: no-unrenderable full-ai-cluster/gitlab] " +
       "[cite: renders full-ai-cluster/gitlab] " +
       "[cite: pvc-total full-ai-cluster/gitlab 62] " +
-      "[cite: chart-pin full-ai-cluster/gitlab gitlab 10.4.1] " +
-      "[cite: published gitlab 10.4.1] " +
+      "[cite: chart-pin full-ai-cluster/gitlab gitlab 10.5.13] " +
+      "[cite: published gitlab 10.5.13] " +
       "[cite: path infra/README.md:165] " +
       "[cite: glob-defers gitlab] " +
       "UPDATE 2026-09-23 -- THE CAPACITY HALF IS MEASURED NOW, AND IT IS MEMORY, NOT CPU. At chart defaults " +
@@ -598,7 +598,7 @@ export const DEV_EXCLUDED_REASONS: ReadonlyMap<string, string> = new Map([
       "ANCHORS, CHECKED BY `reason-truth.ts`: each names an artifact this tree holds, so a claim that outlives its artifact goes red instead of reading on. " +
       "[cite: path full-ai-cluster/nixos/tests/longhorn-volume-binds.nix] " +
       "[cite: path full-ai-cluster/dev-cluster/manifests/zeta-block-replicated.yaml] " +
-      "[cite: chart-pin full-ai-cluster/longhorn longhorn 1.12.1] " +
+      "[cite: chart-pin full-ai-cluster/longhorn longhorn 1.13.1] " +
       "[cite: glob-defers longhorn] ",
   ],
   [

@@ -245,7 +245,7 @@ let
           chart = "longhorn";
           repo = "https://charts.longhorn.io";
           # The version prod runs (k8s/applications/longhorn/Application.yaml).
-          version = "1.12.1";
+          version = "1.13.1";
           targetNamespace = "longhorn-system";
           createNamespace = true;
           bootstrap = true; # tolerate the not-ready:NoSchedule taint
