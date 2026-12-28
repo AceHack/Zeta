@@ -31,7 +31,7 @@ data:
   minimal--openziti-controller.json: |-
     {"spec":{"source":{"helm":{"valuesObject":{"persistence":{"size":"2Gi"}}}}}}
   minimal--redis.json: |-
-    {"spec":{"source":{"helm":{"valuesObject":{"replica":{"persistence":{"size":"4Gi"},"replicas":1}}}}}}
+    {"spec":{"source":{"helm":{"valuesObject":{"persistence":{"size":"4Gi"},"replica":{"replicas":1}}}}}}
   minimal--seaweedfs.json: |-
     {"spec":{"source":{"helm":{"valuesObject":{"allInOne":{"data":{"size":"10Gi"}}}}}}}
   minimal--tempo.json: |-
@@ -57,7 +57,7 @@ data:
   standard--openziti-controller.json: |-
     {"spec":{"source":{"helm":{"valuesObject":{"persistence":{"size":"3Gi"}}}}}}
   standard--redis.json: |-
-    {"spec":{"source":{"helm":{"valuesObject":{"replica":{"persistence":{"size":"8Gi"},"replicas":2}}}}}}
+    {"spec":{"source":{"helm":{"valuesObject":{"persistence":{"size":"8Gi"},"replica":{"replicas":2}}}}}}
   standard--seaweedfs.json: |-
     {"spec":{"source":{"helm":{"valuesObject":{"allInOne":{"data":{"size":"20Gi"}}}}}}}
   standard--tempo.json: |-
@@ -83,7 +83,7 @@ data:
   measured--openziti-controller.json: |-
     {"spec":{"source":{"helm":{"valuesObject":{"persistence":{"size":"3Gi"}}}}}}
   measured--redis.json: |-
-    {"spec":{"source":{"helm":{"valuesObject":{"replica":{"persistence":{"size":"8Gi"},"replicas":2}}}}}}
+    {"spec":{"source":{"helm":{"valuesObject":{"persistence":{"size":"8Gi"},"replica":{"replicas":2}}}}}}
   measured--seaweedfs.json: |-
     {"spec":{"source":{"helm":{"valuesObject":{"allInOne":{"data":{"size":"20Gi"}}}}}}}
   measured--tempo.json: |-
@@ -109,7 +109,7 @@ data:
   large--openziti-controller.json: |-
     {"spec":{"source":{"helm":{"valuesObject":{"persistence":{"size":"5Gi"}}}}}}
   large--redis.json: |-
-    {"spec":{"source":{"helm":{"valuesObject":{"replica":{"persistence":{"size":"10Gi"},"replicas":2}}}}}}
+    {"spec":{"source":{"helm":{"valuesObject":{"persistence":{"size":"10Gi"},"replica":{"replicas":2}}}}}}
   large--seaweedfs.json: |-
     {"spec":{"source":{"helm":{"valuesObject":{"allInOne":{"data":{"size":"40Gi"}}}}}}}
   large--tempo.json: |-

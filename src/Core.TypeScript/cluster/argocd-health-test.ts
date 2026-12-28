@@ -553,8 +553,8 @@ export const DEV_EXCLUDED_REASONS: ReadonlyMap<string, string> = new Map([
       "[cite: no-unrenderable full-ai-cluster/gitlab] " +
       "[cite: renders full-ai-cluster/gitlab] " +
       "[cite: pvc-total full-ai-cluster/gitlab 62] " +
-      "[cite: chart-pin full-ai-cluster/gitlab gitlab 10.5.13] " +
-      "[cite: published gitlab 10.5.13] " +
+      "[cite: chart-pin full-ai-cluster/gitlab gitlab 10.7.0] " +
+      "[cite: published gitlab 10.7.0] " +
       "[cite: path infra/README.md:165] " +
       "[cite: glob-defers gitlab] " +
       "UPDATE 2026-09-23 -- THE CAPACITY HALF IS MEASURED NOW, AND IT IS MEMORY, NOT CPU. At chart defaults " +
@@ -1265,7 +1265,7 @@ export const APPLIED_BUT_UNASSERTED_REASONS: ReadonlyMap<string, string> = new M
       "[cite: glob-applies hindsight] " +
       "[cite: pvc-class full-ai-cluster/hindsight zeta-block-replicated] " +
       "[cite: pvc-total full-ai-cluster/hindsight 10] " +
-      "[cite: chart-pin full-ai-cluster/hindsight hindsight 0.9.2] " +
+      "[cite: chart-pin full-ai-cluster/hindsight hindsight 1.4.1] " +
       "[cite: resource-rung hindsight metal 1000] " +
       "[cite: resource-rung hindsight dev 75] " +
       "[cite: lane-cpu metal 8647 over] " +

@@ -17,6 +17,13 @@
       "lastSeen": "2026-12-27"
     },
     {
+      "app": "loki",
+      "container": "backend",
+      "maxRestarts": 2,
+      "reason": "restarts=1 on PR #18127 run 52177091843 (job 161349095465, live-kind-included, 2026-12-27T22:14:54Z, pod loki-backend-0); self-healed before the soak phase and held stable for 300s.",
+      "lastSeen": "2026-12-27"
+    },
+    {
       "app": "mimir",
       "container": "distributor",
       "maxRestarts": 4,

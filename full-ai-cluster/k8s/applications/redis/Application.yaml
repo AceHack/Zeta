@@ -58,7 +58,7 @@ spec:
   source:
     repoURL: https://valkey-io.github.io/valkey-helm
     chart: valkey
-    targetRevision: 0.12.0
+    targetRevision: 1.1.1
     helm:
       releaseName: redis
       valuesObject:
@@ -101,7 +101,7 @@ spec:
         # Durability flags pinned explicitly (matching gitlab-valkey, #18023) so a chart
         # or image bump cannot silently loosen AOF/RDB persistence on Orleans' membership
         # store.
-        valkeyConfig: |
+        extraConfig: |
           appendonly yes
           appendfsync everysec
           aof-use-rdb-preamble yes
@@ -120,7 +120,7 @@ spec:
         # completed init containers.
         extraInitContainers:
           - name: aof-repair
-            image: docker.io/valkey/valkey:9.1.2
+            image: docker.io/valkey/valkey:9.2.2
             command: ["/bin/sh", "-c"]
             args:
               - |
@@ -207,13 +207,11 @@ spec:
           # as the full-privilege default user instead of this minimal one. Exactly
           # the failure that guard exists to catch, caught on my own values.
           replicationUser: replicator
-          persistence:
-            # SIZE CARRIED FORWARD from the Bitnami pin: 8Gi, chosen there as a
-            # size cut and not a pod cut. The volume is RDB/AOF spill, so it bounds
-            # what survives a restart, not what can be cached -- maxmemory governs
-            # that and is a memory setting, not this one.
-            size: 8Gi
-            storageClass: zeta-block-replicated
+        # Moved from `replica.persistence` to top-level `persistence` in valkey-helm 1.0+.
+        persistence:
+          enabled: true
+          size: 8Gi
+          storageClass: zeta-block-replicated
         # NO TOP-LEVEL `persistence:` HERE. An earlier draft had one and
         # inert-valuesobject-keys refused it: this chart has no such key. One
         # StatefulSet renders with `replicas: 3` -- primary plus two replicas --

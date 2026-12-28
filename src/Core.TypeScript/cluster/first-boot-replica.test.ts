@@ -865,6 +865,19 @@ describe("classifyPod", () => {
     expect(v.isFailure).toBe(true);
   });
 
+  test("Running + restartCount > 0 + ready: true -> converged (self-healed)", () => {
+    const v = classifyPod(pod({ phase: "Running", scheduled: true, restartCount: 1, ready: true }), []);
+    expect(v.category).toBeNull();
+    expect(v.isFailure).toBe(false);
+    expect(v.detail).toContain("self-healed");
+  });
+
+  test("Running + restartCount > 0 + ready: false -> UNKNOWN, a FAIL", () => {
+    const v = classifyPod(pod({ phase: "Running", scheduled: true, restartCount: 1, ready: false }), []);
+    expect(v.category).toBe("UNKNOWN");
+    expect(v.isFailure).toBe(true);
+  });
+
   test("FailedScheduling Insufficient cpu -> CAPACITY, a DIVERGENCE (not a FAIL)", () => {
     const events: FailedSchedulingEvent[] = [
       { namespace: "hindsight", podName: "hindsight-api-0", message: "0/1 nodes are available: 1 Insufficient cpu." },
@@ -1551,6 +1564,7 @@ describe("parsePodSummaries", () => {
       restartCount: 5,
       ownerRefs: [{ kind: "DaemonSet", name: "cilium" }],
       instanceLabel: "cilium",
+      ready: false,
     });
   });
 

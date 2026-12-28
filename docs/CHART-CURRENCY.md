@@ -4,7 +4,7 @@
 
 **As of:** 2026-12-27T20:36:00Z — the instant `published-chart-versions.json` was last refreshed. Every age below is measured against that instant, not against the moment you are reading this, so this file is byte-reproducible from committed data.
 
-**This is a report, never a gate.** Being behind is a standing condition, not a regression: 10 of 38 pins are behind upstream right now. A CI check on that would be red from birth and learned-to-ignore within a week. The blocking question — *does this pin resolve at all?* — is a different one and is answered on every PR by `src/Core.TypeScript/hygiene/audit-chart-target-revisions.ts`.
+**This is a report, never a gate.** Being behind is a standing condition, not a regression: 4 of 38 pins are behind upstream right now. A CI check on that would be red from birth and learned-to-ignore within a week. The blocking question — *does this pin resolve at all?* — is a different one and is answered on every PR by `src/Core.TypeScript/hygiene/audit-chart-target-revisions.ts`.
 
 **Behind is not unmaintained.** A pure versions-behind metric reports the most dangerous dependency in this tree as the healthiest one, which is exactly what happened with `minio`: it is the only pin that is not behind, and only because upstream archived the repository. So the gap and upstream's publishing record are two separate columns, and a chart nobody has published in over a year reads `DORMANT`, not `CURRENT`.
 
@@ -13,10 +13,10 @@
 | | count |
 |---|---|
 | chart coordinates under `full-ai-cluster/k8s/applications` | 38 |
-| behind upstream | 10 |
-| …of those, crossing a **major** boundary | 8 |
+| behind upstream | 4 |
+| …of those, crossing a **major** boundary | 3 |
 | …of those, a `0.x` minor (breaking by semver convention) | 1 |
-| at the newest version and upstream still active | 28 |
+| at the newest version and upstream still active | 34 |
 | **`DORMANT`** — at the newest version because upstream stopped publishing | 0 |
 | upstream silent for over a year (any gap) | 0 |
 | **`UNREACHABLE`** — the refresh could not reach the repository | 0 |
@@ -28,15 +28,9 @@
 | verdict | app | chart | pinned | pin published | newest stable | published | behind | bump | upstream |
 |---|---|---|---|---|---|---|---|---|---|
 | `BEHIND-MAJOR` | `kube-prometheus-stack` | `kube-prometheus-stack` | `88.6.3` | 2026-09-02 | `96.11.0` | 2026-12-26 | 126 | **MAJOR** | active 1d |
-| `BEHIND-MAJOR` | `loki` | `loki` | `18.12.1` | 2026-09-04 | `22.8.0` | 2026-12-26 | 78 | **MAJOR** | active 1d |
 | `BEHIND-MAJOR` | `temporal` | `temporal` | `0.59.0` | 2025-03-28 | `1.10.0` | 2026-12-18 | 30 | **MAJOR** | active 9d |
-| `BEHIND-MAJOR` | `hindsight` | `hindsight` | `0.9.2` | ? | `1.4.1` | ? | 16 | **MAJOR** | unknown |
-| `BEHIND-MAJOR` | `cockroachdb` | `cockroachdb` | `22.0.3` | 2026-08-28 | `23.0.4` | 2026-12-16 | 8 | **MAJOR** | active 11d |
-| `BEHIND-MAJOR` | `external-secrets` | `external-secrets` | `2.10.0` | 2026-08-28 | `3.0.0` | 2026-12-18 | 6 | **MAJOR** | active 9d |
 | `BEHIND-MAJOR` | `tempo` | `tempo` | `2.3.0` | 2026-08-25 | `3.2.2` | 2026-12-11 | 6 | **MAJOR** | active 16d |
-| `BEHIND-MAJOR` | `redis` | `valkey` | `0.12.0` | 2026-09-02 | `1.1.1` | 2026-12-09 | 4 | **MAJOR** | active 18d |
 | `BEHIND` | `spire` | `spire` | `0.24.2` | 2025-02-27 | `0.31.2` | 2026-12-22 | 22 | minor (0.x) | active 5d |
-| `BEHIND` | `gitlab` | `gitlab` | `10.5.13` | 2026-12-15 | `10.7.0` | 2026-12-17 | 7 | minor | active 10d |
 | `CURRENT` | `alloy` | `alloy` | `1.17.0` | 2026-12-14 | `1.17.0` | 2026-12-14 | 0 | -- | active 13d |
 | `CURRENT` | `arc-controller` | `gha-runner-scale-set-controller` | `0.15.1` | ? | `0.15.1` | ? | 0 | -- | unknown |
 | `CURRENT` | `arc-runner-set` | `gha-runner-scale-set` | `0.15.1` | ? | `0.15.1` | ? | 0 | -- | unknown |
@@ -47,10 +41,15 @@
 | `CURRENT` | `cilium` | `cilium` | `1.20.6` | 2026-12-17 | `1.20.6` | 2026-12-17 | 0 | -- | active 10d |
 | `CURRENT` | `cloudnativepg` | `cloudnative-pg` | `0.30.0` | 2026-12-10 | `0.30.0` | 2026-12-10 | 0 | -- | active 17d |
 | `CURRENT` | `cnpg-barman-cloud` | `plugin-barman-cloud` | `0.9.0` | 2026-11-09 | `0.9.0` | 2026-11-09 | 0 | -- | active 47d |
+| `CURRENT` | `cockroachdb` | `cockroachdb` | `23.0.4` | 2026-12-16 | `23.0.4` | 2026-12-16 | 0 | -- | active 11d |
 | `CURRENT` | `dapr` | `dapr` | `1.19.3` | 2026-12-02 | `1.19.3` | 2026-12-02 | 0 | -- | active 24d |
+| `CURRENT` | `external-secrets` | `external-secrets` | `3.0.0` | 2026-12-18 | `3.0.0` | 2026-12-18 | 0 | -- | active 9d |
 | `CURRENT` | `forgejo` | `forgejo` | `17.3.5` | ? | `17.3.5` | ? | 0 | -- | unknown |
+| `CURRENT` | `gitlab` | `gitlab` | `10.7.0` | 2026-12-17 | `10.7.0` | 2026-12-17 | 0 | -- | active 10d |
 | `CURRENT` | `headlamp` | `headlamp` | `0.47.0` | 2026-12-22 | `0.47.0` | 2026-12-22 | 0 | -- | active 5d |
+| `CURRENT` | `hindsight` | `hindsight` | `1.4.1` | ? | `1.4.1` | ? | 0 | -- | unknown |
 | `CURRENT` | `keda` | `keda` | `2.21.2` | 2026-12-15 | `2.21.2` | 2026-12-15 | 0 | -- | active 12d |
+| `CURRENT` | `loki` | `loki` | `22.8.0` | 2026-12-26 | `22.8.0` | 2026-12-26 | 0 | -- | active 1d |
 | `CURRENT` | `longhorn` | `longhorn` | `1.13.1` | 2026-12-15 | `1.13.1` | 2026-12-15 | 0 | -- | active 12d |
 | `CURRENT` | `mimir` | `mimir-distributed` | `6.2.3` | 2026-11-30 | `6.2.3` | 2026-11-30 | 0 | -- | active 27d |
 | `CURRENT` | `nats` | `nats` | `2.15.4` | 2026-12-21 | `2.15.4` | 2026-12-21 | 0 | -- | active 6d |
@@ -60,6 +59,7 @@
 | `CURRENT` | `openbao` | `openbao` | `0.30.9` | 2026-12-17 | `0.30.9` | 2026-12-17 | 0 | -- | active 9d |
 | `CURRENT` | `opensearch` | `opensearch` | `3.11.0` | 2026-11-25 | `3.11.0` | 2026-11-25 | 0 | -- | active 31d |
 | `CURRENT` | `openziti-controller` | `ziti-controller` | `3.4.2` | 2026-12-07 | `3.4.2` | 2026-12-07 | 0 | -- | active 20d |
+| `CURRENT` | `redis` | `valkey` | `1.1.1` | 2026-12-09 | `1.1.1` | 2026-12-09 | 0 | -- | active 18d |
 | `CURRENT` | `sealed-secrets` | `sealed-secrets` | `2.22.0` | 2026-10-26 | `2.22.0` | 2026-10-26 | 0 | -- | active 62d |
 | `CURRENT` | `seaweedfs` | `seaweedfs` | `4.59.0` | 2026-12-21 | `4.59.0` | 2026-12-21 | 0 | -- | active 6d |
 | `CURRENT` | `spire-crds` | `spire-crds` | `0.6.1` | 2026-08-23 | `0.6.1` | 2026-08-23 | 0 | -- | active 126d |
@@ -68,10 +68,10 @@
 
 ## Rows that carry a caveat
 
-- **`hindsight` / `hindsight`** (`full-ai-cluster/k8s/applications/hindsight/Application.yaml`) — OCI registries expose tags, not publish timestamps: /v2/<repo>/tags/list carries no `created` field, and reading one would cost a manifest fetch per tag. Publish dates for this coordinate are UNAVAILABLE, which is not the same fact as `published recently`.
 - **`arc-controller` / `gha-runner-scale-set-controller`** (`full-ai-cluster/k8s/applications/arc-controller/Application.yaml`) — OCI registries expose tags, not publish timestamps: /v2/<repo>/tags/list carries no `created` field, and reading one would cost a manifest fetch per tag. Publish dates for this coordinate are UNAVAILABLE, which is not the same fact as `published recently`.
 - **`arc-runner-set` / `gha-runner-scale-set`** (`full-ai-cluster/k8s/applications/arc-runner-set/Application.yaml`) — OCI registries expose tags, not publish timestamps: /v2/<repo>/tags/list carries no `created` field, and reading one would cost a manifest fetch per tag. Publish dates for this coordinate are UNAVAILABLE, which is not the same fact as `published recently`.
 - **`forgejo` / `forgejo`** (`full-ai-cluster/k8s/applications/forgejo/Application.yaml`) — OCI registries expose tags, not publish timestamps: /v2/<repo>/tags/list carries no `created` field, and reading one would cost a manifest fetch per tag. Publish dates for this coordinate are UNAVAILABLE, which is not the same fact as `published recently`.
+- **`hindsight` / `hindsight`** (`full-ai-cluster/k8s/applications/hindsight/Application.yaml`) — OCI registries expose tags, not publish timestamps: /v2/<repo>/tags/list carries no `created` field, and reading one would cost a manifest fetch per tag. Publish dates for this coordinate are UNAVAILABLE, which is not the same fact as `published recently`.
 
 ## Reading the columns
 

@@ -385,7 +385,7 @@ export const STALL_TOLERANCE_FLOORS: readonly StallToleranceFloor[] = [
   // values-coordinate gap: redis (exec `valkey-cli ping`, 1s timeout -- a fork is the first
   // thing a starved node cannot do), tempo (liveness probes /ready), the prometheus
   // operator and node-exporter (1s timeout), kube-state-metrics (25s).
-  { app: "redis", container: "redis-valkey", minStallToleranceSeconds: 50, why: STALL_WIDENED },
+  { app: "redis", container: "valkey", minStallToleranceSeconds: 50, why: STALL_WIDENED },
   { app: "tempo", container: "tempo", minStallToleranceSeconds: 100, why: STALL_WIDENED },
   { app: "kube-prometheus-stack", container: "kube-prometheus-stack", minStallToleranceSeconds: 100, why: STALL_WIDENED },
   { app: "kube-prometheus-stack", container: "node-exporter", minStallToleranceSeconds: 100, why: STALL_WIDENED },

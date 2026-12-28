@@ -23,8 +23,8 @@
       "namespace": "loki",
       "chart": "loki",
       "repoURL": "https://grafana-community.github.io/helm-charts",
-      "version": "18.12.1",
-      "valuesHash": "sha256:2d7345e624f54b18794a3cde34d38a38af1010f8a9f449a938a02fd4bc56890e",
+      "version": "22.8.0",
+      "valuesHash": "sha256:6eb4a3ad19c56c4c2a755f4f74527407009a18405dd594bc732ef3571a9a1190",
       "services": {
         "loki-query-scheduler-discovery": [
           3100,

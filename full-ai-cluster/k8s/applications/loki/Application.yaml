@@ -18,7 +18,7 @@ spec:
     # checked against the live index of grafana-community (NOT grafana: that repo's `loki` is
     # Grafana Enterprise Logs on a 7.x series, a different chart entirely, and comparing
     # against it would have read as 11 major versions ahead).
-    targetRevision: 18.12.1
+    targetRevision: 22.8.0
     helm:
       releaseName: loki
       valuesObject:
@@ -32,8 +32,6 @@ spec:
             - secretRef:
                 name: zeta-blob-store
         deploymentMode: SimpleScalable
-        minio:
-          enabled: false
         loki:
           # REPLICATION FACTOR MUST BE REACHABLE BY THE WRITERS. MEASURED (helm template
           # loki 18.12.1): the chart renders `common.replication_factor: 3` by default while

@@ -13,7 +13,7 @@ spec:
   source:
     repoURL: https://charts.gitlab.io/
     chart: gitlab
-    targetRevision: 10.5.13
+    targetRevision: 10.7.0
     helm:
       releaseName: gitlab
       valuesObject:

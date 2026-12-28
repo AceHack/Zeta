@@ -123,8 +123,8 @@ describe("shared redis (valkey-helm) declares durability and AOF self-repair", (
     expect(Number(keepBackups())).toBeGreaterThan(0);
   });
 
-  test("valkeyConfig pins durability flags explicitly", () => {
-    const cfgRaw = String(valuesObject()["valkeyConfig"] ?? "");
+  test("extraConfig pins durability flags explicitly", () => {
+    const cfgRaw = String(valuesObject()["extraConfig"] ?? "");
     const cfg = parseValkeyConfig(cfgRaw);
     for (const [key, value] of Object.entries(PinnedConfigDirectives)) {
       expect(cfg[key]).toBe(value);

@@ -146,7 +146,7 @@ spec:
       name: redis
       namespace: argocd
       jsonPointers:
-        - /spec/source/helm/valuesObject/replica/persistence/size
+        - /spec/source/helm/valuesObject/persistence/size
         - /spec/source/helm/valuesObject/replica/replicas
     - group: argoproj.io
       kind: Application

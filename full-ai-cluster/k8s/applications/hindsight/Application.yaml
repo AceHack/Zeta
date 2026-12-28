@@ -28,7 +28,7 @@ spec:
   source:
     repoURL: ghcr.io/vectorize-io/charts
     chart: hindsight
-    targetRevision: 0.9.2 # latest published by vectorize-io
+    targetRevision: 1.4.1 # latest published by vectorize-io
     helm:
       releaseName: hindsight
       valuesObject:

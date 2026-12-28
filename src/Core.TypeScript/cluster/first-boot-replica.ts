@@ -973,6 +973,8 @@ export interface PodSummary {
   readonly ownerRefs: readonly PodOwnerRef[];
   /** `metadata.labels["app.kubernetes.io/instance"]` — ArgoCD's own default resource-tracking label; the fallback attribution mechanism. `null` when absent. */
   readonly instanceLabel: string | null;
+  /** True when the pod reports condition `Ready: True` and every container reports `ready: true`. Optional for legacy fixtures. */
+  readonly ready?: boolean;
 }
 
 /** A `FailedScheduling` Warning event against a Pod, as `kubectl get events -A -o json` reports it. */
@@ -1032,8 +1034,16 @@ export function classifyPod(pod: PodSummary, failedScheduling: readonly FailedSc
   if (pod.containerWaitingReasons.includes("CreateContainerConfigError")) {
     return { ...base, category: "SECRET", isFailure: true, detail: "CreateContainerConfigError" };
   }
-  if (pod.phase === "Running" && pod.restartCount === 0) {
-    return { ...base, category: null, isFailure: false, detail: "Running, no restarts" };
+  if (pod.phase === "Running" && (pod.restartCount === 0 || pod.ready === true)) {
+    return {
+      ...base,
+      category: null,
+      isFailure: false,
+      detail:
+        pod.restartCount === 0
+          ? "Running, no restarts"
+          : `Running, Ready (self-healed after ${String(pod.restartCount)} restart(s))`,
+    };
   }
   if (!pod.scheduled) {
     const event = failedScheduling.find((e) => e.namespace === pod.namespace && e.podName === pod.name);
@@ -1982,7 +1992,7 @@ export function parsePodSummaries(stdout: string): readonly PodSummary[] {
       status?: {
         phase?: unknown;
         conditions?: { type?: unknown; status?: unknown }[];
-        containerStatuses?: { restartCount?: unknown; state?: { waiting?: { reason?: unknown } } }[];
+        containerStatuses?: { ready?: unknown; restartCount?: unknown; state?: { waiting?: { reason?: unknown } } }[];
       };
     };
     const namespace = record.metadata?.namespace;
@@ -1993,6 +2003,10 @@ export function parsePodSummaries(stdout: string): readonly PodSummary[] {
     const scheduledByCondition = (record.status?.conditions ?? []).some(
       (c) => c.type === "PodScheduled" && c.status === "True",
     );
+    const readyByCondition = (record.status?.conditions ?? []).some(
+      (c) => c.type === "Ready" && c.status === "True",
+    );
+    const allContainersReady = statuses.length > 0 && statuses.every((cs) => cs.ready === true);
     const containerWaitingReasons = statuses
       .map((cs) => cs.state?.waiting?.reason)
       .filter((r): r is string => typeof r === "string");
@@ -2010,6 +2024,7 @@ export function parsePodSummaries(stdout: string): readonly PodSummary[] {
       restartCount,
       ownerRefs,
       instanceLabel: typeof instanceLabelRaw === "string" ? instanceLabelRaw : null,
+      ready: readyByCondition && allContainersReady,
     });
   }
   return out;
