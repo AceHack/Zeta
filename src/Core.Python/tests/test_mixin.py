@@ -19,9 +19,11 @@ def test_weak_map_basic() -> None:
     assert map_instance.get(key1) == 100
     assert map_instance.get(key2) == 200
 
-    assert map_instance.delete(key1) is True
+    deleted_first = map_instance.delete(key1)
+    assert deleted_first is True
     assert map_instance.get(key1) is None
-    assert map_instance.delete(key1) is False
+    deleted_again = map_instance.delete(key1)
+    assert deleted_again is False
 
 
 def test_weak_map_gc() -> None:

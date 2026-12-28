@@ -421,7 +421,7 @@ function classifySpawnFailure(
   if (error?.code === "ENOENT") {
     return { status: 127, note: "command not found on PATH (ENOENT)" };
   }
-  if (error?.code !== undefined) {
+  if (error !== undefined && error.code !== undefined) {
     return { status: 1, note: `spawn failed (${error.code})` };
   }
   if (signal !== null) {

@@ -150,10 +150,13 @@ class _State:
         try:
             close()
         except Exception as error:  # noqa: BLE001 - preserve typed boundary/cleanup failures
-            failure = _error("cleanup", name, f"{type(error).__name__}: {error}")
-            self.cleanup.append(failure)
-            if self.failure is None:
-                self.failure = failure
+            self.record_cleanup_error(name, error)
+
+    def record_cleanup_error(self, name: str, error: Exception) -> None:
+        failure = _error("cleanup", name, f"{type(error).__name__}: {error}")
+        self.cleanup.append(failure)
+        if self.failure is None:
+            self.failure = failure
 
 
 def _observation(path: Path, raw: bytes) -> FileObservation:
@@ -219,7 +222,10 @@ def _read(
         state.caught(error)
     finally:
         if descriptor is not None:
-            state.close(lambda: os.close(descriptor), "FileClose")
+            try:
+                os.close(descriptor)
+            except Exception as error:  # noqa: BLE001 - preserve typed boundary/cleanup failures
+                state.record_cleanup_error("FileClose", error)
     state.check()
     return raw
 
@@ -242,7 +248,10 @@ def _write(path: Path, raw: bytes, state: _State) -> None:
         state.caught(error)
     finally:
         if descriptor is not None:
-            state.close(lambda: os.close(descriptor), "FileClose")
+            try:
+                os.close(descriptor)
+            except Exception as error:  # noqa: BLE001 - preserve typed boundary/cleanup failures
+                state.record_cleanup_error("FileClose", error)
     state.check()
 
 

@@ -156,6 +156,45 @@ def _entries(target: lldb.SBTarget, process: lldb.SBProcess, report: dict[str, o
     return rows
 
 
+def _cleanup_capture(debugger, process, initial_async, owned_attempt, attempt, outcome, result):
+    secondary = []
+
+    def note(stage_name, operation):
+        try:
+            return operation()
+        except Exception as error:  # noqa: BLE001 -- cleanup must preserve the primary failure
+            secondary.append({"Stage": stage_name, "Type": type(error).__name__, "Detail": str(error)})
+            return None
+
+    valid = note("cleanup-valid", lambda: process is not None and process.IsValid())
+    state = note("cleanup-state", lambda: process.GetState()) if valid else None
+    if valid and state not in (lldb.eStateExited, lldb.eStateDetached):
+        cleanup = note("cleanup-kill", lambda: process.Kill())
+        end = time.monotonic() + 5
+        while state not in (lldb.eStateExited, lldb.eStateDetached) and time.monotonic() < end:
+            state = note("cleanup-join", lambda: process.GetState())
+            if state is None:
+                break
+            time.sleep(0.025)
+        outcome["Cleanup"] = {"KillSuccess": note("cleanup-result", lambda: cleanup.Success()) if cleanup is not None else False, "Observed": note("cleanup-final-state", lambda: _state(process)), "JoinDeadlineSeconds": 5, "Scope": "owned LLDB process only; no general descendant isolation claim"}
+        if state not in (lldb.eStateExited, lldb.eStateDetached):
+            secondary.append({"Stage": "cleanup-join", "Type": "Incomplete", "Detail": "owned process did not reach a terminal state"})
+    if initial_async is not None:
+        note("restore-debugger-async", lambda: debugger.SetAsync(initial_async))
+    if secondary:
+        outcome["Complete"] = False
+        outcome["SecondaryFailures"] = secondary
+        note("report-secondary", lambda: result.SetError(f"secondary capture/cleanup refusal; retained primary outcome: {outcome}"))
+    if owned_attempt:
+        try:
+            _write(attempt / "outcome.json", outcome)
+        except Exception as error:  # noqa: BLE001 -- outcome-storage failures need a final reporting attempt
+            try:
+                result.SetError(f"outcome retention failed: {error}; original outcome: {outcome}")
+            except Exception:  # noqa: BLE001 -- last-resort LLDB reporting failure remains visible
+                print(f"outcome retention/reporting failed; original outcome: {outcome}")
+
+
 def capture(debugger, command, result, _internal_dict):
     """Launch one owned process; every unexpected outcome remains a failed attempt."""
     process = None
@@ -268,40 +307,7 @@ def capture(debugger, command, result, _internal_dict):
         outcome["Failure"] = {"Stage": stage, "Type": type(error).__name__, "Detail": str(error)}
         result.SetError(f"{stage}: {type(error).__name__}: {error}")
     finally:
-        secondary = []
-        def note(stage_name, operation):
-            try:
-                return operation()
-            except Exception as error:  # noqa: BLE001 -- cleanup must preserve the primary failure
-                secondary.append({"Stage": stage_name, "Type": type(error).__name__, "Detail": str(error)})
-                return None
-        valid = note("cleanup-valid", lambda: process is not None and process.IsValid())
-        state = note("cleanup-state", lambda: process.GetState()) if valid else None
-        if valid and state not in (lldb.eStateExited, lldb.eStateDetached):
-            cleanup = note("cleanup-kill", lambda: process.Kill())
-            end = time.monotonic() + 5
-            while state not in (lldb.eStateExited, lldb.eStateDetached) and time.monotonic() < end:
-                state = note("cleanup-join", lambda: process.GetState())
-                if state is None:
-                    break
-                time.sleep(0.025)
-            outcome["Cleanup"] = {"KillSuccess": note("cleanup-result", lambda: cleanup.Success()) if cleanup is not None else False, "Observed": note("cleanup-final-state", lambda: _state(process)), "JoinDeadlineSeconds": 5, "Scope": "owned LLDB process only; no general descendant isolation claim"}
-            if state not in (lldb.eStateExited, lldb.eStateDetached):
-                secondary.append({"Stage": "cleanup-join", "Type": "Incomplete", "Detail": "owned process did not reach a terminal state"})
-        if initial_async is not None:
-            note("restore-debugger-async", lambda: debugger.SetAsync(initial_async))
-        if secondary:
-            outcome["Complete"] = False
-            outcome["SecondaryFailures"] = secondary
-            note("report-secondary", lambda: result.SetError(f"secondary capture/cleanup refusal; retained primary outcome: {outcome}"))
-        if owned_attempt:
-            try:
-                _write(attempt / "outcome.json", outcome)
-            except Exception as error:  # noqa: BLE001 -- outcome-storage failures need a final reporting attempt
-                try:
-                    result.SetError(f"outcome retention failed: {error}; original outcome: {outcome}")
-                except Exception:  # noqa: BLE001 -- last-resort LLDB reporting failure remains visible
-                    print(f"outcome retention/reporting failed; original outcome: {outcome}")
+        _cleanup_capture(debugger, process, initial_async, owned_attempt, attempt, outcome, result)
 
 
 def __lldb_init_module(debugger, _internal_dict):

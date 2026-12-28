@@ -14,11 +14,13 @@ import json
 import sys
 
 frame_path, hist_path, snap_path = sys.argv[1], sys.argv[2], sys.argv[3]
-data = json.load(open(frame_path))
+with open(frame_path, encoding="utf-8") as f:
+    data = json.load(f)
 frame, snap, personas = data["frame"], data["snapshot"], data["personas"]
 gen = snap["last_merge"] or frame["t"] + "T00:00:00Z"
 
-hist = json.load(open(hist_path))
+with open(hist_path, encoding="utf-8") as f:
+    hist = json.load(f)
 hist["frames"] = [f for f in hist["frames"] if f["t"] != frame["t"]] + [frame]
 hist["updated"] = gen
 hist["provenance"]["mock"] = False
@@ -27,12 +29,13 @@ hist["provenance"]["note"] = (
     "Frames <=2026-05-26 are the original design seed; 2026-07-03+ are live. "
     "Append-only; the file IS the ledger."
 )
-with open(hist_path, "w") as f:
+with open(hist_path, "w", encoding="utf-8") as f:
     json.dump(hist, f, indent=2)
     f.write("\n")
 
 harness = {"otto": "Claude Code", "shadow": "Claude Code (shadow)", "soraya": "formal-verification"}
-m = json.load(open(snap_path))
+with open(snap_path, encoding="utf-8") as f:
+    m = json.load(f)
 m["generated"] = gen
 m["provenance"]["mock"] = False
 m["provenance"]["note"] = (
@@ -44,7 +47,7 @@ m["metrics"] = snap
 m["agents"] = [
     {"name": p.capitalize(), "harness": harness.get(p, "agent"), "status": "active"} for p in personas
 ]
-with open(snap_path, "w") as f:
+with open(snap_path, "w", encoding="utf-8") as f:
     json.dump(m, f, indent=2)
     f.write("\n")
 
