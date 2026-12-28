@@ -1,0 +1,12 @@
+{
+  "pr_number": 18128,
+  "archive_path": "docs/history/pr-reviews/2026/12/28/PR-18128-feat-setup-provision-antigravity-cli-max-access-settings-cross-os.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-28T03:14:24.371Z",
+  "schema_version": "v1",
+  "commit_sha": "449a870dcb236b1e2658a2667e4adbb60d35a4f5",
+  "title": "feat(setup): provision Antigravity CLI max-access settings cross-OS",
+  "state": "MERGED",
+  "merged_at": "2026-12-28T03:13:33Z",
+  "head_ref": "feat/setup-antigravity-cli-max-access"
+}

@@ -1,0 +1,12 @@
+{
+  "pr_number": 18130,
+  "archive_path": "docs/history/pr-reviews/2026/12/28/PR-18130-chore-k8s-migrate-5-major-helm-charts-gitlab-10-7-0-and-fix-first-boot-replica-r.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-28T04:58:08.273Z",
+  "schema_version": "v1",
+  "commit_sha": "976095255232f0f09ab7d17f879bd4d41cfb9e25",
+  "title": "chore(k8s): migrate 5 major Helm charts + gitlab 10.7.0 and fix first-boot-replica Ready check",
+  "state": "MERGED",
+  "merged_at": "2026-12-28T04:57:25Z",
+  "head_ref": "chore/k8s-major-chart-migrations"
+}
