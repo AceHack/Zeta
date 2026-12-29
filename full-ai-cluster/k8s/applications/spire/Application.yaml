@@ -208,7 +208,11 @@ spec:
           workloadAttestors:
             k8s:
               enabled: true
-              skipKubeletVerification: false
+              # SPIRE 0.23+ removed `skipKubeletVerification` in favor of
+              # `verification.type` (`auto` tries hostCert then falls back to
+              # apiServerCA). Kept equal in k8s/bootstrap/spire-install.yaml.
+              verification:
+                type: auto
             unix:
               enabled: true
         spiffe-csi-driver:

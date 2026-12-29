@@ -814,7 +814,7 @@ describe("the ratchet", () => {
 
   test("every checked-in entry carries a reason and a liftsWhen, and the loader refuses one without", () => {
     const baseline = loadBaseline(undefined, REPO_ROOT);
-    expect(baseline.findings.length).toBeGreaterThan(0);
+    expect(baseline.findings).toEqual([]);
     for (const entry of baseline.findings) {
       expect(entry.reason.length).toBeGreaterThan(40);
       expect(entry.liftsWhen).toMatch(/^LIFTS WHEN /);
@@ -863,17 +863,65 @@ describe("the CLI's exit code — the thing CI actually reads", () => {
     expect(runCli(["--offline"]).status).toBe(0);
   });
 
-  test("exits 1 when the baseline is empty — the 2 acknowledged findings are REAL, not absent", () => {
-    // Points the run at a baseline path that does not exist, which loads as an
-    // empty baseline. If this exits 0, either the findings evaporated or the
-    // exit code stopped depending on them.
-    const run = runCli(["--offline", "--baseline", "src/Core.TypeScript/cluster/testdata/no-such-baseline.json"]);
-    expect(run.status).toBe(1);
-    // 16 -> 5 -> 2 (2026-12-29): cleared Mimir's 3 `*.persistentVolume.storageClass`
-    // false positives by reading commented-out lowercase YAML defaults nested under
-    // live mappings. Remaining 2: both spire `skipKubeletVerification` entries.
-    expect(run.stdout).toContain("REFUSED (2)");
-    expect(run.stdout).toContain("FAILED");
+  test("exits 0 with empty baseline on clean tree, and exits 1 on a planted inert key", () => {
+    // 16 -> 5 -> 2 -> 0 (2026-12-29): after switching SPIRE to
+    // `workloadAttestors.k8s.verification.type: auto` in both manifests,
+    // the checked-in tree has zero inert valuesObject keys.
+    const clean = runCli(["--offline", "--baseline", "src/Core.TypeScript/cluster/testdata/no-such-baseline.json"]);
+    expect(clean.status).toBe(0);
+    expect(clean.stdout).toContain("0 NOT COVERED");
+    expect(clean.stdout).not.toContain("acknowledged (");
+
+    // Process-boundary exit-code falsifier: a stale entry passed to the real CLI
+    // must still exit 1 and fail loudly, and re-planting `skipKubeletVerification`
+    // in a temp repo root must be refused with REFUSED (1).
+    const tempRoot = mkdtempSync(join(tmpdir(), "zeta-inert-cli-falsifier-"));
+    try {
+      const staleBaselinePath = join(tempRoot, "stale-baseline.json");
+      writeFileSync(
+        staleBaselinePath,
+        JSON.stringify({
+          findings: [
+            {
+              key: "full-ai-cluster/spire spire-agent.workloadAttestors.k8s.skipKubeletVerification",
+              reason: "synthetic stale entry for CLI exit-code falsifier",
+              liftsWhen: "LIFTS WHEN skipKubeletVerification is removed",
+              observed: "synthetic",
+            },
+          ],
+        }),
+        "utf8",
+      );
+      const staleRun = runCli(["--offline", "--baseline", staleBaselinePath]);
+      expect(staleRun.status).toBe(1);
+      expect(staleRun.stdout).toContain("STALE");
+      expect(staleRun.stdout).toContain("FAILED");
+
+      const roster = "src/Core.TypeScript/hygiene/cluster-tree-consumers.json";
+      mkdirSync(join(tempRoot, "src/Core.TypeScript/hygiene"), { recursive: true });
+      writeFileSync(join(tempRoot, roster), readFileSync(join(REPO_ROOT, roster), "utf8"));
+      for (const k8sRoot of clusterK8sRoots(readDeclaredTrees(REPO_ROOT))) {
+        mkdirSync(join(tempRoot, k8sRoot, "bootstrap"), { recursive: true });
+      }
+      const spireInstall = readFileSync(join(REPO_ROOT, "full-ai-cluster/k8s/bootstrap/spire-install.yaml"), "utf8");
+      const planted = spireInstall.replace(
+        "k8s: { enabled: true, verification: { type: auto } }",
+        "k8s: { enabled: true, skipKubeletVerification: false }",
+      );
+      expect(planted).not.toBe(spireInstall);
+      writeFileSync(join(tempRoot, "full-ai-cluster/k8s/bootstrap/spire-install.yaml"), planted);
+
+      const plantedAudit = auditAgainstSnapshot(SNAPSHOT!, {
+        repoRoot: tempRoot,
+        baselinePath: "no-such-baseline.json",
+      });
+      expect(auditExitCode(plantedAudit)).toBe(1);
+      expect(plantedAudit.refused.map((f) => f.key)).toContain(
+        "full-ai-cluster/bootstrap/spire spire-agent.workloadAttestors.k8s.skipKubeletVerification",
+      );
+    } finally {
+      rmSync(tempRoot, { recursive: true, force: true });
+    }
   });
 });
 

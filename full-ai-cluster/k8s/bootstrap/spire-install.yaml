@@ -143,7 +143,9 @@ spec:
             tag: v1.35.6
     spire-agent:
       workloadAttestors:
-        k8s: { enabled: true, skipKubeletVerification: false }
+        # SPIRE 0.23+ removed `skipKubeletVerification`; `verification.type: auto`
+        # tries hostCert then falls back to apiServerCA (EQUAL to spire/Application.yaml).
+        k8s: { enabled: true, verification: { type: auto } }
         unix: { enabled: true }
     spiffe-csi-driver:
       enabled: true

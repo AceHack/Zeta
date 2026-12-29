@@ -31,18 +31,5 @@
     "stale and the gate goes red until the entry is deleted -- which is the ratchet working, not",
     "failing."
   ],
-  "findings": [
-    {
-      "key": "full-ai-cluster/spire spire-agent.workloadAttestors.k8s.skipKubeletVerification",
-      "reason": "MEASURED 2026-08-22 against spire 0.24.2, and CONFIRMED BY THE CHART'S OWN README (line 124): \"In previous versions, the setting spire-agent.workloadAttestors.k8s.skipKubeletVerification was set to true by default. Starting in 0.23.x, we removed that setting and replaced it with\" `workloadAttestors.k8s.verification.type`. Re-confirmed at 0.31.2 on 2026-12-28. This is the highest-consequence entry in this file: it governs whether the agent verifies the kubelet, and it governs nothing.",
-      "liftsWhen": "LIFTS WHEN this Application stops declaring `spire-agent.workloadAttestors.k8s.skipKubeletVerification` -- the key spire removed in 0.23.x -- and expresses the intent through `spire-agent.workloadAttestors.k8s.verification` (whose `type` defaults to `skip`) instead.",
-      "observed": "`spire-agent.workloadAttestors.k8s.skipKubeletVerification` is not a key spire@0.31.2 has: the chart's own values, its subcharts' values, and every `.Values` reference in its templates name no path at or under it, and no node containing it is consumed wholesale. Helm discards it silently, so the value declared here governs NOTHING: spire-agent.workloadAttestors.k8s.skipKubeletVerification"
-    },
-    {
-      "key": "full-ai-cluster/bootstrap/spire spire-agent.workloadAttestors.k8s.skipKubeletVerification",
-      "reason": "MEASURED 2026-09-27 by the first run of this scanner over k8s/bootstrap (081M3BTKNNB087G0R000EPCNJ1). The SAME defect as the `full-ai-cluster/spire` entry above, in the first-boot HelmChart `spire-install.yaml` (`k8s: { enabled: true, skipKubeletVerification: false }`): spire removed the key in 0.23.x and re-confirmed at 0.31.2 on 2026-12-28, so the declared intent -- VERIFY the kubelet -- is not in force, and `verification.type` defaults to `skip`. Acknowledged rather than fixed here for the reason the Application entry was: turning verification ON changes whether the agent can attest workloads at first boot, and that is a change to watch landing on its own, in BOTH places at once, since the bootstrap/Application values parity is asserted elsewhere.",
-      "liftsWhen": "LIFTS WHEN full-ai-cluster/k8s/bootstrap/spire-install.yaml stops declaring `spire-agent.workloadAttestors.k8s.skipKubeletVerification` -- the key spire removed in 0.23.x -- and expresses the intent through `spire-agent.workloadAttestors.k8s.verification` instead.",
-      "observed": "`spire-agent.workloadAttestors.k8s.skipKubeletVerification` is not a key spire@0.31.2 has: the chart's own values, its subcharts' values, and every `.Values` reference in its templates name no path at or under it, and no node containing it is consumed wholesale. Helm discards it silently, so the value declared here governs NOTHING: spire-agent.workloadAttestors.k8s.skipKubeletVerification"
-    }
-  ]
+  "findings": []
 }
