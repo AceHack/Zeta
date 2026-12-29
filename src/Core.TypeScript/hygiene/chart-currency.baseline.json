@@ -20,12 +20,5 @@
     "a stale acknowledgement is the same defect as an unacknowledged drift, pointed",
     "the other way."
   ],
-  "acknowledged": [
-    {
-      "chart": "kube-prometheus-stack",
-      "reason": "7 releases behind, 88.6.3 -> 89.2.2, MAJOR. Not yet measured for breaking changes; a major on the chart that carries Prometheus, Alertmanager and Grafana touches the whole observability surface, and this tree's own `audit-observability-chain` pins the rendered shape of what it feeds.",
-      "liftsWhen": "the 89.x changelog is read against our valuesObject and the observability roster is refreshed. This is a real bump nobody has costed yet, and saying so is the point of the entry.",
-      "observed": "2026-09-05"
-    }
-  ]
+  "acknowledged": []
 }

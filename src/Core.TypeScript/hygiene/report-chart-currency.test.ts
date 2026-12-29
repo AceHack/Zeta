@@ -471,7 +471,10 @@ describe("the baseline — carrying drift without ignoring it", () => {
 
   test("the committed baseline loads, and every entry carries reason + liftsWhen", () => {
     const live = loadCurrencyBaseline();
-    expect(live.length).toBeGreaterThan(0);
+    // Empty (`[]`) is the target state: reached 38/38 CURRENT on 2026-12-28
+    // when kube-prometheus-stack bumped to 96.11.0. Any future entry added
+    // back still has to carry reason + liftsWhen below.
+    expect(Array.isArray(live)).toBe(true);
     for (const e of live) {
       expect(e.reason.length).toBeGreaterThan(20);
       expect(e.liftsWhen.length).toBeGreaterThan(10);

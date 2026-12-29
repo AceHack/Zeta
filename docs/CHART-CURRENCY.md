@@ -4,7 +4,7 @@
 
 **As of:** 2026-12-27T20:36:00Z — the instant `published-chart-versions.json` was last refreshed. Every age below is measured against that instant, not against the moment you are reading this, so this file is byte-reproducible from committed data.
 
-**This is a report, never a gate.** Being behind is a standing condition, not a regression: 1 of 38 pins are behind upstream right now. A CI check on that would be red from birth and learned-to-ignore within a week. The blocking question — *does this pin resolve at all?* — is a different one and is answered on every PR by `src/Core.TypeScript/hygiene/audit-chart-target-revisions.ts`.
+**This is a report, never a gate.** Being behind is a standing condition, not a regression: 0 of 38 pins are behind upstream right now. A CI check on that would be red from birth and learned-to-ignore within a week. The blocking question — *does this pin resolve at all?* — is a different one and is answered on every PR by `src/Core.TypeScript/hygiene/audit-chart-target-revisions.ts`.
 
 **Behind is not unmaintained.** A pure versions-behind metric reports the most dangerous dependency in this tree as the healthiest one, which is exactly what happened with `minio`: it is the only pin that is not behind, and only because upstream archived the repository. So the gap and upstream's publishing record are two separate columns, and a chart nobody has published in over a year reads `DORMANT`, not `CURRENT`.
 
@@ -13,10 +13,10 @@
 | | count |
 |---|---|
 | chart coordinates under `full-ai-cluster/k8s/applications` | 38 |
-| behind upstream | 1 |
-| …of those, crossing a **major** boundary | 1 |
+| behind upstream | 0 |
+| …of those, crossing a **major** boundary | 0 |
 | …of those, a `0.x` minor (breaking by semver convention) | 0 |
-| at the newest version and upstream still active | 37 |
+| at the newest version and upstream still active | 38 |
 | **`DORMANT`** — at the newest version because upstream stopped publishing | 0 |
 | upstream silent for over a year (any gap) | 0 |
 | **`UNREACHABLE`** — the refresh could not reach the repository | 0 |
@@ -27,7 +27,6 @@
 
 | verdict | app | chart | pinned | pin published | newest stable | published | behind | bump | upstream |
 |---|---|---|---|---|---|---|---|---|---|
-| `BEHIND-MAJOR` | `kube-prometheus-stack` | `kube-prometheus-stack` | `88.6.3` | 2026-09-02 | `96.11.0` | 2026-12-26 | 126 | **MAJOR** | active 1d |
 | `CURRENT` | `alloy` | `alloy` | `1.17.0` | 2026-12-14 | `1.17.0` | 2026-12-14 | 0 | -- | active 13d |
 | `CURRENT` | `arc-controller` | `gha-runner-scale-set-controller` | `0.15.1` | ? | `0.15.1` | ? | 0 | -- | unknown |
 | `CURRENT` | `arc-runner-set` | `gha-runner-scale-set` | `0.15.1` | ? | `0.15.1` | ? | 0 | -- | unknown |
@@ -46,6 +45,7 @@
 | `CURRENT` | `headlamp` | `headlamp` | `0.47.0` | 2026-12-22 | `0.47.0` | 2026-12-22 | 0 | -- | active 5d |
 | `CURRENT` | `hindsight` | `hindsight` | `1.4.1` | ? | `1.4.1` | ? | 0 | -- | unknown |
 | `CURRENT` | `keda` | `keda` | `2.21.2` | 2026-12-15 | `2.21.2` | 2026-12-15 | 0 | -- | active 12d |
+| `CURRENT` | `kube-prometheus-stack` | `kube-prometheus-stack` | `96.11.0` | 2026-12-26 | `96.11.0` | 2026-12-26 | 0 | -- | active 1d |
 | `CURRENT` | `loki` | `loki` | `22.8.0` | 2026-12-26 | `22.8.0` | 2026-12-26 | 0 | -- | active 1d |
 | `CURRENT` | `longhorn` | `longhorn` | `1.13.1` | 2026-12-15 | `1.13.1` | 2026-12-15 | 0 | -- | active 12d |
 | `CURRENT` | `mimir` | `mimir-distributed` | `6.2.3` | 2026-11-30 | `6.2.3` | 2026-11-30 | 0 | -- | active 27d |
