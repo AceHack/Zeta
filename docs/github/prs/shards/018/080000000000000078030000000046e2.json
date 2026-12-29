@@ -1,0 +1,12 @@
+{
+  "pr_number": 18146,
+  "archive_path": "docs/history/pr-reviews/2026/12/29/PR-18146-chore-ci-disable-cosmetic-line-length-warnings-in-yamllint-k8s-gate.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-29T04:53:06.618Z",
+  "schema_version": "v1",
+  "commit_sha": "e129149cf283a113521823433758b8c6dd011028",
+  "title": "chore(ci): disable cosmetic line-length warnings in yamllint k8s gate",
+  "state": "MERGED",
+  "merged_at": "2026-12-29T04:52:22Z",
+  "head_ref": "chore/ci-yamllint-zero-warnings"
+}
