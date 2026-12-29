@@ -942,6 +942,7 @@ def drive(
     except _AdmissionStop as error:
         state.fail(error.failure)
     except _Stop:
+        # _Stop already recorded the typed failure in state.
         pass
     except Exception as error:  # noqa: BLE001 - preserve all admitted actual prefixes
         state.fail(
@@ -964,6 +965,7 @@ def drive(
         try:
             state.put("outer-final.json", _outer(state))
         except _Stop:
+            # _Stop already recorded the typed failure in state.
             pass
         except Exception as error:  # noqa: BLE001 - no recursive publication retry
             state.fail(

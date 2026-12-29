@@ -56,9 +56,8 @@ public class RangeSetTests
             // canonical is a fixed point of parse->render
             Assert.Equal(canonical, RangeSets.Render(ParseOk(canonical)));
 
-            foreach (var probe in c.GetProperty("contains").EnumerateArray())
+            foreach (var arr in c.GetProperty("contains").EnumerateArray().Select(probe => probe.EnumerateArray().ToList()))
             {
-                var arr = probe.EnumerateArray().ToList();
                 Assert.Equal(arr[1].GetBoolean(), RangeSets.Contains(rs, arr[0].GetInt64()));
             }
         }

@@ -9,6 +9,7 @@ normal refusals never authorize a replacement session or a budget refund.
 from __future__ import annotations
 
 import hashlib
+import importlib
 import json
 import math
 import os
@@ -31,7 +32,6 @@ from . import hidden_switch_compiled_admission as admission
 from . import hidden_switch_compiled_record_encoding as encoding
 from . import hidden_switch_compiled_record_store as records
 from . import hidden_switch_compiled_storage as storage
-from . import mixed_message_epoch_controls as controls
 from . import precision_gate_projection_process as native
 from . import precision_gate_projection_reference as reference
 
@@ -1497,6 +1497,8 @@ def _sources(
     modules: list[tuple[str, str | None, str | None]] = []
     failure: Failure | None = None
     try:
+        if "zeta_interp.mixed_message_epoch_controls" not in sys.modules:
+            importlib.import_module("zeta_interp.mixed_message_epoch_controls")
         for stem in MODULE_STEMS:
             name = "zeta_interp" if stem == "__init__" else "zeta_interp." + stem
             module = sys.modules.get(name)
@@ -3874,6 +3876,8 @@ def _m5_plan(handle: _Owner, plan: AdmittedPlan) -> None:
             "M5.Route",
             "fixed four-session zero-projection route required",
         )
+    from . import mixed_message_epoch_controls as controls
+
     if index == 0:
         expected = controls.m5_child_plan(plan.Value["SourceBindings"])
     elif index == 1:

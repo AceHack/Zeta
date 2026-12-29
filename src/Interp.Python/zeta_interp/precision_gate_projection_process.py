@@ -217,6 +217,7 @@ def _read(
             available(raw)
         seen(_observation(path, raw))
     except _Stop:
+        # _Stop already recorded the typed failure in state.
         pass
     except Exception as error:  # noqa: BLE001 - preserve typed boundary/cleanup failures
         state.caught(error)
@@ -243,6 +244,7 @@ def _write(path: Path, raw: bytes, state: _State) -> None:
             offset += written
         os.fsync(descriptor)
     except _Stop:
+        # _Stop already recorded the typed failure in state.
         pass
     except Exception as error:  # noqa: BLE001 - preserve typed boundary/cleanup failures
         state.caught(error)
@@ -372,6 +374,7 @@ def prepare_native(
             assert current is not None
             _match(current, observed, state)
     except _Stop:
+        # _Stop already recorded the typed failure in state.
         pass
     except Exception as error:  # noqa: BLE001 - preserve typed boundary/cleanup failures
         state.caught(error)
@@ -465,6 +468,7 @@ def _capture(
                 state.refuse("Timeout", "owned child deadline exceeded")
             time.sleep(0.005)
     except _Stop:
+        # _Stop already recorded the typed failure in state.
         pass
     except Exception as error:  # noqa: BLE001 - preserve typed boundary/cleanup failures
         state.caught(error)
@@ -879,6 +883,7 @@ def launch_native(
                     available=receipt_available,
                 )
             except _Stop:
+                # _Stop already recorded the typed failure in state.
                 pass
             finally:
                 later = state.failure
@@ -911,6 +916,7 @@ def launch_native(
             dependencies,
         )
     except _Stop:
+        # _Stop already recorded the typed failure in state.
         pass
     except Exception as error:  # noqa: BLE001 - preserve typed boundary/cleanup failures
         state.caught(error)
@@ -938,6 +944,7 @@ def launch_native(
                     assert current is not None
                     _match(current, baseline, state)
                 except _Stop:
+                    # _Stop already recorded the typed failure in state.
                     pass
                 except Exception as error:  # noqa: BLE001 - preserve typed boundary/cleanup failures
                     state.caught(error)

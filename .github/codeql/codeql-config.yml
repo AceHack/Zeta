@@ -41,6 +41,11 @@ paths-ignore:
   # would have hidden it.
   - "docs/design/root-site-iris/_ds/**"
   - "docs/design/root-site-iris/support.js"
+  # Iris Design-Canvas handoff HTML templates: mustache bindings such as
+  # `onClick="{{ ... }}"` are misparsed by CodeQL's JS extractor as nested
+  # blocks `{ { expr } }` (`js/useless-expression`). Authored JS under
+  # `docs/design/root-site-iris/edge/zeta-mesh.js` remains scanned.
+  - "docs/design/root-site-iris/**/*.html"
 
   # RECOVERED-BRANCH QUARANTINE. Its own README opens: "Files recovered from 5
   # of my orphan branches during the 2026-06-30 post-reboot branch-prune triage

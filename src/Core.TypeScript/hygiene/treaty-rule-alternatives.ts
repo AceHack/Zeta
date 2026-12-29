@@ -171,12 +171,12 @@ interface HrwSeed {
   pick: { buckets: number; key: string; result: number }[];
 }
 
-function hrwPick(n: number, key: bigint, takeLastOnTie: boolean): number {
+function hrwPickLastOnTie(n: number, key: bigint): number {
   let bestScore = -1n;
   let bestIdx = 0;
   for (let i = 0; i < n; i++) {
     const score = splitmix64((key ^ splitmix64(BigInt(i))) & MASK64);
-    if (takeLastOnTie ? score >= bestScore : score > bestScore) {
+    if (score >= bestScore) {
       bestScore = score;
       bestIdx = i;
     }
@@ -203,7 +203,7 @@ const consistentHashTreaty: TreatyDeclaration = {
       evaluate: (s) => {
         const g = s as HrwSeed;
         let changed = 0;
-        for (const v of g.pick) if (hrwPick(v.buckets, BigInt(v.key), true) !== v.result) changed++;
+        for (const v of g.pick) if (hrwPickLastOnTie(v.buckets, BigInt(v.key)) !== v.result) changed++;
         return changed;
       },
     },

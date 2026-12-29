@@ -176,13 +176,10 @@ public sealed class Chip9Machine
                 }
 
                 var idx = (py * Width) + px;
-                if ((Plane & 1) != 0)
+                if ((Plane & 1) != 0 && !Display.Add(idx))
                 {
-                    if (!Display.Add(idx))
-                    {
-                        Display.Remove(idx);
-                        collision = 1;
-                    }
+                    Display.Remove(idx);
+                    collision = 1;
                 }
 
                 if (hiSel != 0)

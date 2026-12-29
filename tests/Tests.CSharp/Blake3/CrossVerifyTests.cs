@@ -55,7 +55,7 @@ public class CrossVerifyTests
     public void CrossVerifyBlake3VectorsMatchExpected()
     {
         var root = RepoRoot();
-        var yamlPath = Path.Combine(root, "tests", "cross-verification", "blake3-256", "vectors.yaml");
+        var yamlPath = Path.Join(root, "tests", "cross-verification", "blake3-256", "vectors.yaml");
         Assert.True(File.Exists(yamlPath), $"vectors.yaml not found: {yamlPath}");
 
         var yamlText = File.ReadAllText(yamlPath);
@@ -92,7 +92,7 @@ public class CrossVerifyTests
         }
 
         var json = JsonSerializer.Serialize(results, JsonOptions).Replace("\r\n", "\n", StringComparison.Ordinal);
-        var outputPath = Path.Combine(root, "tests", "cross-verification", "blake3-256", "cs-output.json");
+        var outputPath = Path.Join(root, "tests", "cross-verification", "blake3-256", "cs-output.json");
         File.WriteAllText(outputPath, json);
 
         Assert.Equal(0, mismatches);

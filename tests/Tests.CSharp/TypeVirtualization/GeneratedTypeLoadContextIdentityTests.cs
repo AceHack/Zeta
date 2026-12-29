@@ -190,7 +190,7 @@ public sealed class GeneratedTypeLoadContextIdentityTests
 
     private static string CopyToTemp(string path)
     {
-        string target = Path.Combine(
+        string target = Path.Join(
             Path.GetTempPath(),
             string.Create(CultureInfo.InvariantCulture, $"zeta-type-activation-{Guid.NewGuid():N}.dll"));
         File.Copy(path, target, overwrite: true);
@@ -210,6 +210,7 @@ public sealed class GeneratedTypeLoadContextIdentityTests
         }
         catch (UnauthorizedAccessException)
         {
+            // Best-effort cleanup of temp assembly copy.
         }
     }
 }

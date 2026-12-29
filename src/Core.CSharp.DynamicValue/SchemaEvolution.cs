@@ -186,14 +186,9 @@ public static class SchemaEvolution
                 var restored = nonDump.Insert(clamped, new KeyValuePair<string, DynamicValue>(key, value));
                 var remaining = dump.Where(p => !string.Equals(p.Key, key, StringComparison.Ordinal)).ToImmutableArray();
 
-                if (remaining.Length == 0)
-                {
-                    return new DynamicValue.Object(restored);
-                }
-                else
-                {
-                    return new DynamicValue.Object(restored.Add(new KeyValuePair<string, DynamicValue>(DumpKey, new DynamicValue.Object(remaining))));
-                }
+                return remaining.Length == 0
+                    ? new DynamicValue.Object(restored)
+                    : new DynamicValue.Object(restored.Add(new KeyValuePair<string, DynamicValue>(DumpKey, new DynamicValue.Object(remaining))));
             }
             return v;
         }

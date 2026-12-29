@@ -64,10 +64,10 @@ public class SchemaEvolutionTests
     [Fact]
     public void ReplaysGoldenVectorsSchemaEvolution()
     {
-        var path = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../src/Core.TypeScript/dynamic-value/golden-vectors-schema-evolution.json"));
+        var path = Path.GetFullPath(Path.Join(AppContext.BaseDirectory, "../../../../src/Core.TypeScript/dynamic-value/golden-vectors-schema-evolution.json"));
         if (!File.Exists(path))
         {
-            path = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../src/Core.TypeScript/dynamic-value/golden-vectors-schema-evolution.json"));
+            path = Path.GetFullPath(Path.Join(AppContext.BaseDirectory, "../../../../../src/Core.TypeScript/dynamic-value/golden-vectors-schema-evolution.json"));
         }
         var json = File.ReadAllText(path);
         using var doc = JsonDocument.Parse(json);

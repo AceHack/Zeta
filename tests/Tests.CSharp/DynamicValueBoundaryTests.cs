@@ -58,39 +58,28 @@ public sealed class DynamicValueBoundaryTests
     [Fact]
     public void DepthBoundDecodingPastMaxNestingIsNestingTooDeepJsonXml()
     {
-        var json256 = new StringBuilder();
-        for (int i = 0; i < 256; i++) json256.Append('[');
-        json256.Append("null");
-        for (int i = 0; i < 256; i++) json256.Append(']');
-
-        var okJson = DynamicValues.FromCanonicalJson(json256.ToString());
+        var okJson = DynamicValues.FromCanonicalJson(BuildNested("[", "null", "]", 256));
         Assert.True(okJson is Result<DynamicValue, DecodeError>.Ok, "256 json decode should be Ok");
 
-        var json257 = new StringBuilder();
-        for (int i = 0; i < 257; i++) json257.Append('[');
-        json257.Append("null");
-        for (int i = 0; i < 257; i++) json257.Append(']');
-
-        var errJson = DynamicValues.FromCanonicalJson(json257.ToString());
+        var errJson = DynamicValues.FromCanonicalJson(BuildNested("[", "null", "]", 257));
         var errJsonCast = Assert.IsType<Result<DynamicValue, DecodeError>.Err>(errJson);
         Assert.Equal(DecodeError.NestingTooDeep, errJsonCast.Error);
 
-        var xml256 = new StringBuilder();
-        for (int i = 0; i < 256; i++) xml256.Append("<arr>");
-        xml256.Append("<null/>");
-        for (int i = 0; i < 256; i++) xml256.Append("</arr>");
-
-        var okXml = DynamicValuesXml.FromCanonicalXml(xml256.ToString());
+        var okXml = DynamicValuesXml.FromCanonicalXml(BuildNested("<arr>", "<null/>", "</arr>", 256));
         Assert.True(okXml is Result<DynamicValue, DecodeError>.Ok, "256 xml decode should be Ok");
 
-        var xml257 = new StringBuilder();
-        for (int i = 0; i < 257; i++) xml257.Append("<arr>");
-        xml257.Append("<null/>");
-        for (int i = 0; i < 257; i++) xml257.Append("</arr>");
-
-        var errXml = DynamicValuesXml.FromCanonicalXml(xml257.ToString());
+        var errXml = DynamicValuesXml.FromCanonicalXml(BuildNested("<arr>", "<null/>", "</arr>", 257));
         var errXmlCast = Assert.IsType<Result<DynamicValue, DecodeError>.Err>(errXml);
         Assert.Equal(DecodeError.NestingTooDeep, errXmlCast.Error);
+    }
+
+    private static string BuildNested(string open, string core, string close, int depth)
+    {
+        var sb = new StringBuilder((open.Length + close.Length) * depth + core.Length);
+        for (int i = 0; i < depth; i++) sb.Append(open);
+        sb.Append(core);
+        for (int i = 0; i < depth; i++) sb.Append(close);
+        return sb.ToString();
     }
 
     [Fact]

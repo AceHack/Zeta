@@ -195,7 +195,7 @@ public class CrossVerifyTests
                 {
                     ZetaIdCodec.Parse(v.ExpectedCrockford);
                 }
-                catch
+                catch (ArgumentException)
                 {
                     parseFailed = true;
                 }

@@ -124,7 +124,7 @@ public class DeltaLogEntryCodecTests
     private static string RepoRoot()
     {
         var dir = new DirectoryInfo(AppContext.BaseDirectory);
-        while (dir != null && !File.Exists(Path.Combine(dir.FullName, "Zeta.sln")))
+        while (dir != null && !File.Exists(Path.Join(dir.FullName, "Zeta.sln")))
         {
             dir = dir.Parent;
         }
@@ -139,9 +139,8 @@ public class DeltaLogEntryCodecTests
     {
         var seq = e.GetProperty("seq").GetInt64();
         var deltaPairs = new List<(string, long)>();
-        foreach (var pair in e.GetProperty("delta").EnumerateArray())
+        foreach (var arr in e.GetProperty("delta").EnumerateArray().Select(pair => pair.EnumerateArray().ToArray()))
         {
-            var arr = pair.EnumerateArray().ToArray();
             deltaPairs.Add((arr[0].GetString()!, arr[1].GetInt64()));
         }
         var delta = ZSet.OfEntries(deltaPairs);
@@ -158,7 +157,7 @@ public class DeltaLogEntryCodecTests
     [Fact]
     public void GoldenTreatyMatchesTypeScriptJsonVectors()
     {
-        var path = Path.Combine(RepoRoot(), "src", "Core.TypeScript", "delta-log-entry", "golden-vectors.json");
+        var path = Path.Join(RepoRoot(), "src", "Core.TypeScript", "delta-log-entry", "golden-vectors.json");
         Assert.True(File.Exists(path), $"seed not found at: {path}");
 
         using var doc = JsonDocument.Parse(File.ReadAllText(path));

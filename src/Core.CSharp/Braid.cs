@@ -42,21 +42,15 @@ public static class Braid
     private static IReadOnlyList<(int G, int E)> ApplyCrossingToLetter(int c, int g, int e)
     {
         var i = Math.Abs(c) - 1; // the crossing acts on strands i, i+1
-        IReadOnlyList<(int G, int E)> image;
-        if (c > 0)
-        {
+        IReadOnlyList<(int G, int E)> image = c > 0
             // sigma_i: x_i -> x_i x_{i+1} x_i^{-1} ; x_{i+1} -> x_i
-            image = g == i ? new[] { (i, 1), (i + 1, 1), (i, -1) }
+            ? g == i ? new[] { (i, 1), (i + 1, 1), (i, -1) }
                 : g == i + 1 ? new[] { (i, 1) }
-                : new[] { (g, 1) };
-        }
-        else
-        {
+                : new[] { (g, 1) }
             // sigma_i^{-1}: x_i -> x_{i+1} ; x_{i+1} -> x_{i+1}^{-1} x_i x_{i+1}
-            image = g == i ? new[] { (i + 1, 1) }
+            : g == i ? new[] { (i + 1, 1) }
                 : g == i + 1 ? new[] { (i + 1, -1), (i, 1), (i + 1, 1) }
                 : new[] { (g, 1) };
-        }
 
         return e == 1 ? image : Inv(image);
     }

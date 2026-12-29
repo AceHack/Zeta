@@ -330,6 +330,7 @@ class _Run:
                 try:
                     process.wait(timeout=min(POLL_SECONDS, remaining))
                 except subprocess.TimeoutExpired:
+                    # Polling timeout is expected while awaiting process exit.
                     pass
             # Files stay intact. Polling bounds detection and subsequent reads,
             # not instantaneous disk usage or arbitrary descendant survival.
@@ -343,6 +344,7 @@ class _Run:
                 try:
                     os.killpg(process.pid, signal.SIGKILL)
                 except ProcessLookupError:
+                    # Process group already exited before SIGKILL.
                     pass
                 except OSError as failure:
                     cleanup.append("final kill: " + str(failure))

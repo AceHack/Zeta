@@ -22,8 +22,7 @@ function tritsToStr(trits: readonly Tri[]): string {
   return trits.map(toStr).join("");
 }
 
-function asNumber(v: YamlValue | undefined): number | undefined {
-  if (v === undefined) return undefined;
+function asNumber(v: YamlValue): number | undefined {
   if (v.t === "Int") return Number(v.value);
   if (v.t === "Float") return v.value;
   return undefined;

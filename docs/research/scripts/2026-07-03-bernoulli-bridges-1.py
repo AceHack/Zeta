@@ -37,7 +37,7 @@ print("zeta(2)   =", sp.zeta(2))
 # zeta'(0) = -log(2*pi)/2. Assert numerically (nsimplify on this hits a sympy
 # RecursionError on some versions — replay-fragile, so we check the value instead).
 import mpmath as _mp
-zp0_num = _mp.diff(lambda t: _mp.zeta(t), 0)
+zp0_num = _mp.diff(_mp.zeta, 0)
 zp0_expected = -_mp.log(2 * _mp.pi) / 2
 assert abs(zp0_num - zp0_expected) < 1e-12, (zp0_num, zp0_expected)
 print("zeta'(0)  =", _mp.nstr(zp0_num, 15), "= -log(2*pi)/2 (asserted)")

@@ -165,11 +165,7 @@ function resolveTestInfraPubkeyPath(): string {
 
 function resolveAuthorizedKeysContent(
   pubkeyPath: string | undefined,
-  testMode: boolean,
 ): string | { readonly error: string } {
-  if (pubkeyPath === undefined && !testMode) {
-    return { error: "at least one of --ssh-key or --test is required for /zeta-authorized-keys.pub" };
-  }
   const lines: string[] = [];
   if (pubkeyPath !== undefined) {
     if (!existsSync(pubkeyPath)) {
@@ -177,13 +173,11 @@ function resolveAuthorizedKeysContent(
     }
     lines.push(readFileSync(pubkeyPath, "utf8"));
   }
-  if (testMode) {
-    const testInfraPath = resolveTestInfraPubkeyPath();
-    if (!existsSync(testInfraPath)) {
-      return { error: `test-infra pubkey not found: ${testInfraPath}` };
-    }
-    lines.push(readFileSync(testInfraPath, "utf8"));
+  const testInfraPath = resolveTestInfraPubkeyPath();
+  if (!existsSync(testInfraPath)) {
+    return { error: `test-infra pubkey not found: ${testInfraPath}` };
   }
+  lines.push(readFileSync(testInfraPath, "utf8"));
   const composed = composeAuthorizedKeysFileContent(lines);
   if (!composed.ok) {
     return { error: composed.error };
@@ -560,7 +554,7 @@ export function runFileBackedZflashCli(
 ): FileBackedZflashCliRunResult {
   let authorizedKeysContent: string | undefined;
   if (options.testMode === true) {
-    const authorizedKeys = resolveAuthorizedKeysContent(options.pubkeyPath, true);
+    const authorizedKeys = resolveAuthorizedKeysContent(options.pubkeyPath);
     if (typeof authorizedKeys !== "string") {
       return { ok: false, error: authorizedKeys.error };
     }

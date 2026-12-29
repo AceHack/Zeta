@@ -562,8 +562,7 @@ public static class DynamicValuesXml
 
         foreach (char c in text)
         {
-            bool ok = (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f');
-            if (!ok)
+            if (!char.IsAsciiHexDigitLower(c))
             {
                 return false;
             }
@@ -867,10 +866,7 @@ public static class DynamicValuesXml
     {
         foreach (char c in s)
         {
-            bool ok = isHex
-                ? (c >= '0' && c <= '9') || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')
-                : c >= '0' && c <= '9';
-            if (!ok)
+            if (!(isHex ? char.IsAsciiHexDigit(c) : char.IsAsciiDigit(c)))
             {
                 return false;
             }

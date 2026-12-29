@@ -29,7 +29,6 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { fractalDim } from "@/hooks/useDLA";
 
 // ── Constants ─────────────────────────────────────────────────────────────────
-const STICKING_THRESHOLD = 1 / (3 * Math.SQRT2); // ≈ 0.2357
 const KAPPA_DLA = 5.7;                  // Conjectured SLE parameter for DLA
 const KAPPA_OBS = 2.67;                 // κ that gives D_f ≈ 1.334 (observed)
 const LOEWNER_ENTROPY_TARGET = Math.log(3 * Math.SQRT2); // ≈ 1.447 nats (Z-3)

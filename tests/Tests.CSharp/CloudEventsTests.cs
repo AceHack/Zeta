@@ -145,7 +145,7 @@ public class CloudEventsTests
     public void CrossVerifyCloudEventVectorsMatchExpected()
     {
         var root = RepoRoot();
-        var jsonPath = Path.Combine(root, "tests", "cross-verification", "dv-key-cloud-events", "vectors.json");
+        var jsonPath = Path.Join(root, "tests", "cross-verification", "dv-key-cloud-events", "vectors.json");
         Assert.True(File.Exists(jsonPath), $"vectors.json not found: {jsonPath}");
 
         using var doc = JsonDocument.Parse(File.ReadAllText(jsonPath));
@@ -171,9 +171,8 @@ public class CloudEventsTests
             var extensionsBuilder = ImmutableArray.CreateBuilder<KeyValuePair<string, string>>();
             if (evtEl.TryGetProperty("extensions", out var extEl))
             {
-                foreach (var pair in extEl.EnumerateArray())
+                foreach (var parts in extEl.EnumerateArray().Select(pair => pair.EnumerateArray().ToArray()))
                 {
-                    JsonElement[] parts = pair.EnumerateArray().ToArray();
                     string extKey = parts[0].GetString() ?? "";
                     string extVal = parts[1].GetString() ?? "";
                     extensionsBuilder.Add(new KeyValuePair<string, string>(extKey, extVal));

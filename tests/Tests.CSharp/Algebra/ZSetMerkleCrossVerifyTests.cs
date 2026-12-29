@@ -61,8 +61,7 @@ public class ZSetMerkleCrossVerifyTests
         var list = new List<ZSetMerkleVector>();
         foreach (var item in vectorsSeq.Items)
         {
-            var m = item as YamlValue.YMap;
-            if (m == null) throw new InvalidOperationException("Expected Vector Map");
+            if (item is not YamlValue.YMap m) throw new InvalidOperationException("Expected Vector Map");
 
             var idStrObj = GetField(m.Entries, "id") as YamlValue.YStr;
             if (idStrObj == null) throw new InvalidOperationException("Expected string 'id'");
@@ -78,8 +77,7 @@ public class ZSetMerkleCrossVerifyTests
             {
                 foreach (var entryItem in entriesSeq.Items)
                 {
-                    var em = entryItem as YamlValue.YMap;
-                    if (em == null) throw new InvalidOperationException("Expected entry Map");
+                    if (entryItem is not YamlValue.YMap em) throw new InvalidOperationException("Expected entry Map");
                     var keyStrObj = GetField(em.Entries, "key") as YamlValue.YStr;
                     if (keyStrObj == null) throw new InvalidOperationException("Expected string 'key'");
                     var weightIntObj = GetField(em.Entries, "weight") as YamlValue.YInt;
