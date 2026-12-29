@@ -1,0 +1,12 @@
+{
+  "pr_number": 18142,
+  "archive_path": "docs/history/pr-reviews/2026/12/29/PR-18142-chore-k8s-bump-kube-prometheus-stack-88-6-3-96-11-0.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-29T00:51:02.176Z",
+  "schema_version": "v1",
+  "commit_sha": "3bcaf7a10e8d3f3c9a75bc92beae85a742cfedd9",
+  "title": "chore(k8s): bump kube-prometheus-stack 88.6.3 -> 96.11.0",
+  "state": "MERGED",
+  "merged_at": "2026-12-29T00:50:16Z",
+  "head_ref": "chore/k8s-bump-kube-prometheus-stack-96-11-0"
+}
