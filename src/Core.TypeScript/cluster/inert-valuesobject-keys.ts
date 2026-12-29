@@ -231,6 +231,75 @@ export function valuesTreePaths(values: unknown, prefix = ""): { literal: string
 }
 
 /**
+ * Commented-out default keys nested inside a live YAML mapping in `values.yaml`.
+ *
+ * Charts like `mimir-distributed` ship real, template-read fields commented out
+ * under an active parent mapping (e.g. `    # storageClass: "-"` directly under
+ * `  persistentVolume:`). Conservative by design:
+ *   - skips block-scalar bodies (`|`, `>`, etc.);
+ *   - requires a lowercase-initial YAML key name (`[a-z][A-Za-z0-9_-]*:`) so
+ *     capitalized prose comments (`# Note:`, `# Default:`) never match;
+ *   - requires an enclosing live parent mapping already present in `liveLiteralPaths`.
+ */
+export function commentedDefaultPaths(
+  valuesText: string,
+  liveLiteralPaths: ReadonlySet<string>,
+  prefix = "",
+): string[] {
+  const out = new Set<string>();
+  const stack: Array<{ indent: number; path: string }> = [];
+  let blockIndent: number | null = null;
+
+  for (const rawLine of valuesText.split(/\r?\n/)) {
+    const trimmed = rawLine.trim();
+    if (trimmed === "" || trimmed === "---" || trimmed === "...") continue;
+
+    const indent = rawLine.length - rawLine.trimStart().length;
+    if (blockIndent !== null) {
+      if (indent > blockIndent) continue;
+      blockIndent = null;
+    }
+
+    if (trimmed.startsWith("#")) {
+      const commentMatch = /^(\s*)#\s*([a-z][A-Za-z0-9_-]*):(?:\s|$)/.exec(rawLine);
+      if (commentMatch === null) continue;
+      const key = commentMatch[2]!;
+      let parent: { indent: number; path: string } | undefined;
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i]!.indent < indent) {
+          parent = stack[i];
+          break;
+        }
+      }
+      if (parent !== undefined && liveLiteralPaths.has(parent.path)) {
+        out.add(joinPath(parent.path, key));
+      }
+      continue;
+    }
+
+    while (stack.length > 0 && stack[stack.length - 1]!.indent >= indent) {
+      stack.pop();
+    }
+
+    const keyMatch = /^([A-Za-z_][A-Za-z0-9_.-]*)\s*:(.*)$/.exec(trimmed);
+    if (keyMatch === null) continue;
+    const key = keyMatch[1]!;
+    const rest = keyMatch[2]!.trim();
+
+    if (/^[|>][+-]?\d*(?:\s+#.*)?$/.test(rest)) {
+      blockIndent = indent;
+      continue;
+    }
+    if (rest === "" || rest.startsWith("#")) {
+      const parentPath = stack.length > 0 ? stack[stack.length - 1]!.path : prefix;
+      stack.push({ indent, path: joinPath(parentPath, key) });
+    }
+  }
+
+  return [...out];
+}
+
+/**
  * `.Values` usages in one template's text.
  *
  * LITERAL — `.Values.a.b.c`. Every ANCESTOR is recorded too: a chart that reads
@@ -588,6 +657,9 @@ export function foldChart(chartDir: string, prefix: string, accumulator: SchemaA
     const tree = valuesTreePaths(parseYaml(valuesText) as unknown, prefix);
     for (const path of tree.literal) accumulator.literal.add(path);
     for (const path of tree.open) accumulator.open.add(path);
+    for (const path of commentedDefaultPaths(valuesText, new Set(tree.literal), prefix)) {
+      accumulator.literal.add(path);
+    }
   }
 
   // `values.schema.json` is a SECOND declaration of the same schema, and where

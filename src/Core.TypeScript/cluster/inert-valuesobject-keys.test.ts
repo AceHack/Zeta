@@ -863,19 +863,16 @@ describe("the CLI's exit code — the thing CI actually reads", () => {
     expect(runCli(["--offline"]).status).toBe(0);
   });
 
-  test("exits 1 when the baseline is empty — the 5 acknowledged findings are REAL, not absent", () => {
+  test("exits 1 when the baseline is empty — the 2 acknowledged findings are REAL, not absent", () => {
     // Points the run at a baseline path that does not exist, which loads as an
     // empty baseline. If this exits 0, either the findings evaporated or the
     // exit code stopped depending on them.
     const run = runCli(["--offline", "--baseline", "src/Core.TypeScript/cluster/testdata/no-such-baseline.json"]);
     expect(run.status).toBe(1);
-    // 16 -> 5 (2026-12-29): cleared argo-rollouts (dashboard.service.type,
-    // notifications.enabled), dapr (dapr_placement.replicaCount), headlamp
-    // (config.watchNamespaces), weaviate (modules.*-ollama.{apiEndpoint,modelId}),
-    // and Loki sidecar.startupProbe.* (via block-scoped `with` + `toYaml` detection).
-    // Remaining 5: 3 mimir commented-default false positives + 2 spire
-    // `skipKubeletVerification` entries.
-    expect(run.stdout).toContain("REFUSED (5)");
+    // 16 -> 5 -> 2 (2026-12-29): cleared Mimir's 3 `*.persistentVolume.storageClass`
+    // false positives by reading commented-out lowercase YAML defaults nested under
+    // live mappings. Remaining 2: both spire `skipKubeletVerification` entries.
+    expect(run.stdout).toContain("REFUSED (2)");
     expect(run.stdout).toContain("FAILED");
   });
 });
@@ -905,7 +902,20 @@ describe("foldChart over a SYNTHETIC chart — the extraction itself, not a pre-
       ].join("\n"),
       "utf8",
     );
-    writeFileSync(join(root, "values.yaml"), ["own:", "  key: 1", "wideOpen: {}"].join("\n"), "utf8");
+    writeFileSync(
+      join(root, "values.yaml"),
+      [
+        "# topLevelProse: ignored",
+        "own:",
+        "  key: 1",
+        "  # commentedKey: default",
+        "  # Note: prose is never a key",
+        "  script: |",
+        "    # insideBlockScalar: ignored",
+        "wideOpen: {}",
+      ].join("\n"),
+      "utf8",
+    );
     writeFileSync(
       join(root, "templates", "main.yaml"),
       ["{{ .Values.conditionalOnly.host }}", "{{- .Values.piped.subtree | toYaml | nindent 4 }}", "{{- with .Values.sidecar.startupProbe }}{{- if .enabled }}startupProbe: {{- toYaml (omit . \"enabled\") | nindent 8 }}{{- end }}{{- end }}", "{{- with .Values.plainWith }}{{ .bar }}{{- end }}"].join("\n"),
@@ -978,6 +988,16 @@ describe("foldChart over a SYNTHETIC chart — the extraction itself, not a pre-
 
   test("negative control: a plain `with .Values.foo` without `toYaml` does NOT open `foo`", () => {
     expect(classifyPath("plainWith.anythingElse", schema)).toBe("inert");
+  });
+
+  test("a commented-out lowercase YAML default nested under a live mapping is accepted", () => {
+    expect(classifyPath("own.commentedKey", schema)).toBe("accepted");
+  });
+
+  test("negative controls: prose comments, top-level comments, and block-scalar comments stay inert", () => {
+    expect(classifyPath("topLevelProse", schema)).toBe("inert");
+    expect(classifyPath("own.Note", schema)).toBe("inert");
+    expect(classifyPath("own.insideBlockScalar", schema)).toBe("inert");
   });
 
   test("and a key nobody names is still INERT — the extractor did not just accept everything", () => {
