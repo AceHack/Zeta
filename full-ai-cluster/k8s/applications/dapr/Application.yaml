@@ -32,7 +32,7 @@ spec:
         # lever the chart gives is the threshold: 12 -> (12-1)*10+1 = 111s. The 180s
         # startup delay is the chart's own and is left alone.
         dapr_placement:
-          replicaCount: 1
+          # Chart hardcodes 1 replica when `ha: false`; `replicaCount` does not exist in dapr_placement.
           resources:
             requests: { cpu: 10m, memory: 64Mi }
           livenessProbe:

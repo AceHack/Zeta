@@ -34,9 +34,8 @@ spec:
         replicaCount: 1
         resources:
           requests: { cpu: 10m, memory: 96Mi }
-        # Read-broad by default; actions gated by the caller's RBAC token.
-        config:
-          watchNamespaces: ""   # all namespaces (cluster-wide view)
+        # Read-broad by default (cluster-wide view); actions gated by the caller's RBAC token.
+        # Former `config.watchNamespaces` does not exist in the headlamp chart.
         service:
           type: ClusterIP        # exposed via port-forward / Gateway later
         # LIVENESS STALL TOLERANCE (081M3TS67PE087G0R002ZZ1XYT). The chart's

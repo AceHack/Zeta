@@ -142,15 +142,12 @@ spec:
         modules:
           # Use the cluster's own LLM serving for vectorization +
           # generative endpoints. Swap to text-embeddings-inference
-          # if you want a separate embedding service.
+          # if you want a separate embedding service. Weaviate 17.x chart
+          # reads only `enabled` here; Ollama endpoint/model are set per collection.
           text2vec-ollama:
             enabled: true
-            apiEndpoint: http://ollama.ollama.svc.cluster.local:11434
-            modelId: nomic-embed-text
           generative-ollama:
             enabled: true
-            apiEndpoint: http://ollama.ollama.svc.cluster.local:11434
-            modelId: qwen2.5-coder:32b
   destination:
     server: https://kubernetes.default.svc
     namespace: weaviate

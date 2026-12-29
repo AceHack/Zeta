@@ -1,5 +1,5 @@
 {
-  "measuredOn": "2026-12-28",
+  "measuredOn": "2026-12-29",
   "appsDiscovered": 61,
   "charts": {
     "code.forgejo.org/forgejo-helm|forgejo|17.3.5": {
@@ -359,10 +359,12 @@
         "service.http.annotations",
         "service.http.externalIPs",
         "service.http.extraPorts",
+        "service.http.ipFamilies",
         "service.http.labels",
         "service.http.loadBalancerSourceRanges",
         "service.ssh.annotations",
         "service.ssh.externalIPs",
+        "service.ssh.ipFamilies",
         "service.ssh.labels",
         "service.ssh.loadBalancerSourceRanges",
         "serviceAccount.annotations",
@@ -427,6 +429,7 @@
       },
       "open": [
         "affinity",
+        "env",
         "global",
         "imagePullSecrets",
         "labels",
@@ -476,12 +479,7 @@
           "type": {}
         },
         "labels": {},
-        "listenerConfig": {
-          "scaler": {
-            "burst": {},
-            "qps": {}
-          }
-        },
+        "listenerConfig": {},
         "listenerMetrics": {},
         "listenerTemplate": {
           "metadata": {
@@ -549,7 +547,16 @@
           "spec": {}
         }
       },
-      "open": ["containerMode", "global", "keyVault.proxy", "proxy.noProxy", "scaleSetLabels", "template.spec"],
+      "open": [
+        "containerMode",
+        "global",
+        "keyVault.proxy",
+        "listenerConfig",
+        "listenerMetrics",
+        "proxy.noProxy",
+        "scaleSetLabels",
+        "template.spec"
+      ],
       "dynamic": [],
       "charts": ["<root>=gha-runner-scale-set@0.15.1"]
     },
@@ -1008,12 +1015,7 @@
               "kind": {},
               "name": {}
             },
-            "privateKey": {
-              "algorithm": {},
-              "encoding": {},
-              "rotationPolicy": {},
-              "size": {}
-            },
+            "privateKey": {},
             "renewBefore": {}
           },
           "containerPorts": {
@@ -1021,17 +1023,7 @@
             "probe": {},
             "webhook": {}
           },
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "containerSecurityContext": {},
           "deploymentAnnotations": {},
           "deploymentLabels": {},
           "deploymentStrategy": {},
@@ -1192,17 +1184,7 @@
         "commitServer": {
           "affinity": {},
           "automountServiceAccountToken": {},
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "containerSecurityContext": {},
           "deploymentAnnotations": {},
           "deploymentLabels": {},
           "deploymentStrategy": {},
@@ -1361,17 +1343,7 @@
           "containerPorts": {
             "metrics": {}
           },
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "containerSecurityContext": {},
           "deploymentAnnotations": {},
           "deploymentLabels": {},
           "dnsConfig": {},
@@ -1508,13 +1480,7 @@
         },
         "crds": {
           "additionalLabels": {},
-          "annotations": {
-            "argocd": {
-              "argoproj": {
-                "io/sync-options": {}
-              }
-            }
-          },
+          "annotations": {},
           "install": {},
           "keep": {}
         },
@@ -1536,18 +1502,7 @@
             "http": {},
             "metrics": {}
           },
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsNonRoot": {},
-            "runAsUser": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "containerSecurityContext": {},
           "deploymentAnnotations": {},
           "deploymentLabels": {},
           "deploymentStrategy": {},
@@ -1707,17 +1662,7 @@
           "containerPorts": {
             "metrics": {}
           },
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "containerSecurityContext": {},
           "context": {},
           "deploymentAnnotations": {},
           "deploymentLabels": {},
@@ -1850,13 +1795,7 @@
             "metrics": {},
             "redis": {}
           },
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {}
-          },
+          "containerSecurityContext": {},
           "deploymentAnnotations": {},
           "deploymentLabels": {},
           "dnsConfig": {},
@@ -1866,17 +1805,7 @@
           "envFrom": {},
           "existingSecret": {},
           "exporter": {
-            "containerSecurityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {},
-              "runAsNonRoot": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "containerSecurityContext": {},
             "enabled": {},
             "env": {},
             "image": {
@@ -1970,13 +1899,7 @@
           },
           "resources": {},
           "runtimeClassName": {},
-          "securityContext": {
-            "runAsNonRoot": {},
-            "runAsUser": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "securityContext": {},
           "service": {
             "annotations": {},
             "labels": {}
@@ -2106,9 +2029,7 @@
             },
             "customConfig": {},
             "deploymentAnnotations": {},
-            "deploymentStrategy": {
-              "type": {}
-            },
+            "deploymentStrategy": {},
             "emptyDir": {},
             "enabled": {},
             "extraConfig": {},
@@ -2408,17 +2329,7 @@
           "affinity": {},
           "automountServiceAccountToken": {},
           "backoffLimit": {},
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "containerSecurityContext": {},
           "dnsConfig": {},
           "dnsPolicy": {},
           "enabled": {},
@@ -2438,11 +2349,7 @@
           "priorityClassName": {},
           "resources": {},
           "runtimeClassName": {},
-          "securityContext": {
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "securityContext": {},
           "serviceAccount": {
             "annotations": {},
             "automountServiceAccountToken": {},
@@ -2479,17 +2386,7 @@
             "metrics": {},
             "server": {}
           },
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "containerSecurityContext": {},
           "copyutil": {
             "extraArgs": {},
             "resources": {}
@@ -2648,12 +2545,7 @@
               "kind": {},
               "name": {}
             },
-            "privateKey": {
-              "algorithm": {},
-              "encoding": {},
-              "rotationPolicy": {},
-              "size": {}
-            },
+            "privateKey": {},
             "renewBefore": {},
             "secretTemplateAnnotations": {},
             "usages": {}
@@ -2673,17 +2565,7 @@
             "metrics": {},
             "server": {}
           },
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "containerSecurityContext": {},
           "deploymentAnnotations": {},
           "deploymentLabels": {},
           "deploymentStrategy": {},
@@ -2932,7 +2814,8 @@
         "applicationSet.affinity",
         "applicationSet.certificate.additionalHosts",
         "applicationSet.certificate.annotations",
-        "applicationSet.containerSecurityContext.capabilities.drop",
+        "applicationSet.certificate.privateKey",
+        "applicationSet.containerSecurityContext",
         "applicationSet.deploymentAnnotations",
         "applicationSet.deploymentLabels",
         "applicationSet.deploymentStrategy",
@@ -2988,7 +2871,7 @@
         "applicationSet.vpa.recommenders",
         "applicationSet.vpa.startupBoost",
         "commitServer.affinity",
-        "commitServer.containerSecurityContext.capabilities.drop",
+        "commitServer.containerSecurityContext",
         "commitServer.deploymentAnnotations",
         "commitServer.deploymentLabels",
         "commitServer.deploymentStrategy",
@@ -2998,6 +2881,8 @@
         "commitServer.extraEnvFrom",
         "commitServer.extraVolumeMounts",
         "commitServer.extraVolumes",
+        "commitServer.imagePullSecrets",
+        "commitServer.lifecycle",
         "commitServer.metrics.service.annotations",
         "commitServer.metrics.service.labels",
         "commitServer.nodeSelector",
@@ -3037,7 +2922,7 @@
         "configs.tls.certificates",
         "controller.affinity",
         "controller.clusterRoleRules.rules",
-        "controller.containerSecurityContext.capabilities.drop",
+        "controller.containerSecurityContext",
         "controller.deploymentAnnotations",
         "controller.deploymentLabels",
         "controller.dnsConfig",
@@ -3084,10 +2969,11 @@
         "controller.vpa.recommenders",
         "controller.vpa.startupBoost",
         "crds.additionalLabels",
+        "crds.annotations",
         "dex.affinity",
         "dex.certificateSecret.annotations",
         "dex.certificateSecret.labels",
-        "dex.containerSecurityContext.capabilities.drop",
+        "dex.containerSecurityContext",
         "dex.deploymentAnnotations",
         "dex.deploymentLabels",
         "dex.deploymentStrategy",
@@ -3128,7 +3014,7 @@
         "global",
         "notifications.affinity",
         "notifications.clusterRoleRules.rules",
-        "notifications.containerSecurityContext.capabilities.drop",
+        "notifications.containerSecurityContext",
         "notifications.context",
         "notifications.deploymentAnnotations",
         "notifications.deploymentLabels",
@@ -3196,6 +3082,7 @@
         "redis-ha.haproxy.containerSecurityContext.capabilities.drop",
         "redis-ha.haproxy.customConfig",
         "redis-ha.haproxy.deploymentAnnotations",
+        "redis-ha.haproxy.deploymentStrategy",
         "redis-ha.haproxy.emptyDir",
         "redis-ha.haproxy.extraConfig",
         "redis-ha.haproxy.imagePullSecrets",
@@ -3264,13 +3151,13 @@
         "redis-ha.sysctlImage.resources",
         "redis-ha.tolerations",
         "redis.affinity",
-        "redis.containerSecurityContext.capabilities.drop",
+        "redis.containerSecurityContext",
         "redis.deploymentAnnotations",
         "redis.deploymentLabels",
         "redis.dnsConfig",
         "redis.env",
         "redis.envFrom",
-        "redis.exporter.containerSecurityContext.capabilities.drop",
+        "redis.exporter.containerSecurityContext",
         "redis.exporter.env",
         "redis.exporter.resources",
         "redis.extraArgs",
@@ -3291,6 +3178,7 @@
         "redis.podAnnotations",
         "redis.podLabels",
         "redis.resources",
+        "redis.securityContext",
         "redis.service.annotations",
         "redis.service.labels",
         "redis.serviceAccount.annotations",
@@ -3304,7 +3192,7 @@
         "redis.vpa.recommenders",
         "redis.vpa.startupBoost",
         "redisSecretInit.affinity",
-        "redisSecretInit.containerSecurityContext.capabilities.drop",
+        "redisSecretInit.containerSecurityContext",
         "redisSecretInit.dnsConfig",
         "redisSecretInit.extraArgs",
         "redisSecretInit.imagePullSecrets",
@@ -3313,6 +3201,7 @@
         "redisSecretInit.podAnnotations",
         "redisSecretInit.podLabels",
         "redisSecretInit.resources",
+        "redisSecretInit.securityContext",
         "redisSecretInit.serviceAccount.annotations",
         "redisSecretInit.tolerations",
         "repoServer.affinity",
@@ -3321,7 +3210,7 @@
         "repoServer.certificateSecret.annotations",
         "repoServer.certificateSecret.labels",
         "repoServer.clusterRoleRules.rules",
-        "repoServer.containerSecurityContext.capabilities.drop",
+        "repoServer.containerSecurityContext",
         "repoServer.copyutil.resources",
         "repoServer.deploymentAnnotations",
         "repoServer.deploymentLabels",
@@ -3372,12 +3261,13 @@
         "server.backendTLSPolicy.validation",
         "server.certificate.additionalHosts",
         "server.certificate.annotations",
+        "server.certificate.privateKey",
         "server.certificate.secretTemplateAnnotations",
         "server.certificate.usages",
         "server.certificateSecret.annotations",
         "server.certificateSecret.labels",
         "server.clusterRoleRules.rules",
-        "server.containerSecurityContext.capabilities.drop",
+        "server.containerSecurityContext",
         "server.deploymentAnnotations",
         "server.deploymentLabels",
         "server.deploymentStrategy",
@@ -3798,10 +3688,7 @@
           "extraContainers": {},
           "extraEnv": {},
           "extraInitContainers": {},
-          "failedPodRestart": {
-            "enabled": {},
-            "maxRestarts": {}
-          },
+          "failedPodRestart": {},
           "image": {
             "registry": {},
             "repository": {},
@@ -3853,11 +3740,7 @@
           "nodeEvents": {
             "enabled": {}
           },
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "parallelism": {},
           "pdb": {
             "enabled": {},
@@ -3943,19 +3826,7 @@
             "podLabels": {},
             "podSecurityContext": {},
             "resources": {},
-            "securityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {},
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "securityContext": {},
             "tolerations": {}
           }
         },
@@ -4086,11 +3957,7 @@
             "level": {}
           },
           "name": {},
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "pdb": {
             "enabled": {},
             "maxUnavailable": {},
@@ -4192,6 +4059,7 @@
         "controller.extraContainers",
         "controller.extraEnv",
         "controller.extraInitContainers",
+        "controller.failedPodRestart",
         "controller.kubeConfig",
         "controller.links",
         "controller.livenessProbe",
@@ -4200,6 +4068,7 @@
         "controller.metricsConfig.modifiers",
         "controller.metricsConfig.relabelings",
         "controller.metricsConfig.targetLabels",
+        "controller.nodeSelector",
         "controller.persistence",
         "controller.podAnnotations",
         "controller.podLabels",
@@ -4229,7 +4098,7 @@
         "crds.upgradeJob.podLabels",
         "crds.upgradeJob.podSecurityContext",
         "crds.upgradeJob.resources",
-        "crds.upgradeJob.securityContext.capabilities.drop",
+        "crds.upgradeJob.securityContext",
         "crds.upgradeJob.tolerations",
         "customArtifactRepository",
         "emissary.images",
@@ -4276,6 +4145,7 @@
         "server.ingress.tls",
         "server.lifecycle",
         "server.loadBalancerSourceRanges",
+        "server.nodeSelector",
         "server.podAnnotations",
         "server.podLabels",
         "server.podSecurityContext",
@@ -4286,9 +4156,14 @@
         "server.serviceAnnotations",
         "server.serviceLabels",
         "server.servicePort",
+        "server.sso.customGroupClaimName",
         "server.sso.filterGroupsRegex",
+        "server.sso.insecureSkipVerify",
+        "server.sso.issuerAlias",
         "server.sso.rbac.secretWhitelist",
         "server.sso.scopes",
+        "server.sso.sessionExpiry",
+        "server.sso.userInfoPath",
         "server.tmpVolume",
         "server.tolerations",
         "server.topologySpreadConstraints",
@@ -4626,13 +4501,7 @@
           "affinity": {},
           "annotations": {},
           "jobAnnotations": {},
-          "labels": {
-            "app": {
-              "kubernetes": {
-                "io/component": {}
-              }
-            }
-          },
+          "labels": {},
           "nodeSelector": {},
           "pcr": {
             "enabled": {},
@@ -4667,28 +4536,13 @@
             "extraNodeAltNames": {}
           },
           "clusterSettings": {},
-          "dataStore": {
-            "volumeClaimTemplate": {
-              "metadata": {},
-              "spec": {
-                "accessModes": {},
-                "resources": {
-                  "requests": {
-                    "storage": {}
-                  }
-                },
-                "volumeMode": {}
-              }
-            }
-          },
+          "dataStore": {},
           "enabled": {},
           "env": {},
           "extras": {
             "dnsutils": {}
           },
-          "flags": {
-            "--external-io-dir": {}
-          },
+          "flags": {},
           "fullnameOverride": {},
           "image": {
             "name": {},
@@ -4700,13 +4554,7 @@
           "nameOverride": {},
           "nodeSelector": {},
           "podAnnotations": {},
-          "podLabels": {
-            "app": {
-              "kubernetes": {
-                "io/component": {}
-              }
-            }
-          },
+          "podLabels": {},
           "rbac": {
             "clusterRules": {},
             "rules": {},
@@ -4721,11 +4569,7 @@
               "type": {}
             }
           },
-          "sideCars": {
-            "containers": {},
-            "initContainers": {},
-            "volumes": {}
-          },
+          "sideCars": {},
           "terminationGracePeriod": {},
           "tlsEnabled": {},
           "tolerations": {},
@@ -4741,24 +4585,12 @@
         "service": {
           "discovery": {
             "annotations": {},
-            "labels": {
-              "app": {
-                "kubernetes": {
-                  "io/component": {}
-                }
-              }
-            }
+            "labels": {}
           },
           "ports": {},
           "public": {
             "annotations": {},
-            "labels": {
-              "app": {
-                "kubernetes": {
-                  "io/component": {}
-                }
-              }
-            },
+            "labels": {},
             "type": {}
           }
         },
@@ -4774,13 +4606,7 @@
           "customStartupProbe": {},
           "env": {},
           "initContainers": {},
-          "labels": {
-            "app": {
-              "kubernetes": {
-                "io/component": {}
-              }
-            }
-          },
+          "labels": {},
           "nodeAffinity": {},
           "nodeSelector": {},
           "podAffinity": {},
@@ -4915,6 +4741,7 @@
         "init.affinity",
         "init.annotations",
         "init.jobAnnotations",
+        "init.labels",
         "init.nodeSelector",
         "init.provisioning.clusterSettings",
         "init.provisioning.databases",
@@ -4928,25 +4755,28 @@
         "operator.affinity",
         "operator.certificates.externalCertificates",
         "operator.certificates.extraNodeAltNames",
-        "operator.dataStore.volumeClaimTemplate.metadata",
-        "operator.dataStore.volumeClaimTemplate.spec.accessModes",
+        "operator.clusterSettings",
+        "operator.dataStore",
         "operator.env",
+        "operator.flags",
         "operator.localityLabels",
         "operator.nodeSelector",
         "operator.podAnnotations",
+        "operator.podLabels",
         "operator.rbac.clusterRules",
         "operator.rbac.rules",
         "operator.regions",
+        "operator.resources",
         "operator.service.ports",
-        "operator.sideCars.containers",
-        "operator.sideCars.initContainers",
-        "operator.sideCars.volumes",
+        "operator.sideCars",
         "operator.tolerations",
         "operator.topologySpreadConstraints",
         "operator.walFailoverSpec",
         "service.discovery.annotations",
+        "service.discovery.labels",
         "service.ports",
         "service.public.annotations",
+        "service.public.labels",
         "serviceMonitor",
         "statefulset.annotations",
         "statefulset.args",
@@ -4955,6 +4785,7 @@
         "statefulset.customStartupProbe",
         "statefulset.env",
         "statefulset.initContainers",
+        "statefulset.labels",
         "statefulset.nodeAffinity",
         "statefulset.nodeSelector",
         "statefulset.podAffinity",
@@ -4972,6 +4803,7 @@
         "tls.certs.certManagerIssuer.additionalIpAddresses",
         "tls.certs.selfSigner.additionalSANs",
         "tls.certs.selfSigner.svcAccountAnnotations",
+        "tls.copyCerts.resources",
         "tls.selfSigner.affinity",
         "tls.selfSigner.annotations",
         "tls.selfSigner.image.credentials",
@@ -5410,13 +5242,7 @@
             "tag": {}
           },
           "imagePullSecrets": {},
-          "lifecycle": {
-            "preStop": {
-              "sleep": {
-                "seconds": {}
-              }
-            }
-          },
+          "lifecycle": {},
           "livenessProbe": {
             "enabled": {},
             "failureThreshold": {},
@@ -5631,6 +5457,7 @@
         "webhook.extraVolumes",
         "webhook.hostAliases",
         "webhook.imagePullSecrets",
+        "webhook.lifecycle",
         "webhook.metrics.service.annotations",
         "webhook.networkPolicy.egress",
         "webhook.networkPolicy.ingress",
@@ -5680,9 +5507,7 @@
             },
             "pullPolicy": {},
             "resources": {},
-            "securityContext": {
-              "runAsUser": {}
-            },
+            "securityContext": {},
             "service": {},
             "volumeMounts": {},
             "workingDir": {}
@@ -5697,11 +5522,7 @@
             },
             "pullPolicy": {},
             "resources": {},
-            "securityContext": {
-              "capabilities": {
-                "add": {}
-              }
-            }
+            "securityContext": {}
           },
           "vpn": {
             "additionalVolumeMounts": {},
@@ -5732,11 +5553,7 @@
               "down": {},
               "up": {}
             },
-            "securityContext": {
-              "capabilities": {
-                "add": {}
-              }
-            },
+            "securityContext": {},
             "type": {}
           }
         },
@@ -6386,19 +6203,25 @@
         "addons.codeserver.ingress.hosts",
         "addons.codeserver.ingress.labels",
         "addons.codeserver.ingress.tls",
+        "addons.codeserver.resources",
+        "addons.codeserver.securityContext",
         "addons.codeserver.service",
         "addons.codeserver.volumeMounts",
         "addons.netshoot.env",
-        "addons.netshoot.securityContext.capabilities.add",
+        "addons.netshoot.resources",
+        "addons.netshoot.securityContext",
         "addons.vpn.additionalVolumeMounts",
         "addons.vpn.args",
         "addons.vpn.configFile",
         "addons.vpn.env",
+        "addons.vpn.envFrom",
         "addons.vpn.livenessProbe",
         "addons.vpn.networkPolicy.annotations",
+        "addons.vpn.networkPolicy.egress",
         "addons.vpn.networkPolicy.labels",
         "addons.vpn.networkPolicy.podSelectorLabels",
-        "addons.vpn.securityContext.capabilities.add",
+        "addons.vpn.resources",
+        "addons.vpn.securityContext",
         "affinity",
         "args",
         "command",
@@ -6646,16 +6469,7 @@
             "podSecurityContext": {},
             "port": {},
             "replicaCount": {},
-            "resources": {
-              "limits": {
-                "cpu": {},
-                "memory": {}
-              },
-              "requests": {
-                "cpu": {},
-                "memory": {}
-              }
-            },
+            "resources": {},
             "securityContext": {},
             "service": {
               "annotations": {},
@@ -6775,13 +6589,7 @@
             "affinity": {},
             "automountServiceAccountToken": {},
             "config": {},
-            "containerSecurityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {}
-            },
+            "containerSecurityContext": {},
             "deploymentAnnotations": {},
             "enableServiceLinks": {},
             "enabled": {},
@@ -6815,12 +6623,7 @@
             "replicaCount": {},
             "resources": {},
             "runtimeClassName": {},
-            "securityContext": {
-              "runAsNonRoot": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "securityContext": {},
             "serviceAccount": {
               "annotations": {},
               "automountServiceAccountToken": {},
@@ -6838,13 +6641,7 @@
           },
           "clusterResourceNamespace": {},
           "config": {},
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {}
-          },
+          "containerSecurityContext": {},
           "crds": {
             "enabled": {},
             "keep": {}
@@ -6957,12 +6754,7 @@
           "replicaCount": {},
           "resources": {},
           "runtimeClassName": {},
-          "securityContext": {
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "securityContext": {},
           "serviceAccount": {
             "annotations": {},
             "automountServiceAccountToken": {},
@@ -6978,13 +6770,7 @@
             "affinity": {},
             "automountServiceAccountToken": {},
             "backoffLimit": {},
-            "containerSecurityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {}
-            },
+            "containerSecurityContext": {},
             "enableServiceLinks": {},
             "enabled": {},
             "extraArgs": {},
@@ -6995,13 +6781,7 @@
               "registry": {},
               "repository": {}
             },
-            "jobAnnotations": {
-              "helm": {
-                "sh/hook": {},
-                "sh/hook-delete-policy": {},
-                "sh/hook-weight": {}
-              }
-            },
+            "jobAnnotations": {},
             "nodeSelector": {
               "kubernetes": {
                 "io/os": {}
@@ -7010,30 +6790,13 @@
             "podAnnotations": {},
             "podLabels": {},
             "rbac": {
-              "annotations": {
-                "helm": {
-                  "sh/hook": {},
-                  "sh/hook-delete-policy": {},
-                  "sh/hook-weight": {}
-                }
-              }
+              "annotations": {}
             },
             "resources": {},
             "runtimeClassName": {},
-            "securityContext": {
-              "runAsNonRoot": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "securityContext": {},
             "serviceAccount": {
-              "annotations": {
-                "helm": {
-                  "sh/hook": {},
-                  "sh/hook-delete-policy": {},
-                  "sh/hook-weight": {}
-                }
-              },
+              "annotations": {},
               "automountServiceAccountToken": {},
               "create": {},
               "labels": {},
@@ -7056,13 +6819,7 @@
             "automountServiceAccountToken": {},
             "clientCAFile": {},
             "config": {},
-            "containerSecurityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {}
-            },
+            "containerSecurityContext": {},
             "deploymentAnnotations": {},
             "enableClientVerification": {},
             "enableServiceLinks": {},
@@ -7117,12 +6874,7 @@
             "resources": {},
             "runtimeClassName": {},
             "securePort": {},
-            "securityContext": {
-              "runAsNonRoot": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "securityContext": {},
             "serviceAccount": {
               "annotations": {},
               "automountServiceAccountToken": {},
@@ -7141,9 +6893,7 @@
             "topologySpreadConstraints": {},
             "url": {},
             "validatingWebhookConfiguration": {
-              "namespaceSelector": {
-                "matchExpressions": {}
-              }
+              "namespaceSelector": {}
             },
             "validatingWebhookConfigurationAnnotations": {},
             "volumeMounts": {},
@@ -7212,15 +6962,7 @@
               "pod": {
                 "annotations": {},
                 "labels": {},
-                "securityContext": {
-                  "fsGroup": {},
-                  "runAsGroup": {},
-                  "runAsNonRoot": {},
-                  "runAsUser": {},
-                  "seccompProfile": {
-                    "type": {}
-                  }
-                }
+                "securityContext": {}
               },
               "resources": {},
               "securityContext": {},
@@ -7265,31 +7007,14 @@
             },
             "pod": {
               "affinity": {},
-              "annotations": {
-                "gitlab": {
-                  "com/prometheus_port": {},
-                  "com/prometheus_scrape": {}
-                },
-                "prometheus": {
-                  "io/port": {},
-                  "io/scrape": {}
-                }
-              },
+              "annotations": {},
               "extraContainers": {},
               "extraVolumeMounts": {},
               "extraVolumes": {},
               "initContainers": {},
               "labels": {},
               "nodeSelector": {},
-              "securityContext": {
-                "fsGroup": {},
-                "runAsGroup": {},
-                "runAsNonRoot": {},
-                "runAsUser": {},
-                "seccompProfile": {
-                  "type": {}
-                }
-              },
+              "securityContext": {},
               "tolerations": {},
               "topologySpreadConstraints": {}
             },
@@ -7848,18 +7573,7 @@
               "gatewayControllerName": {}
             },
             "lifecycle": {},
-            "livenessProbe": {
-              "failureThreshold": {},
-              "httpGet": {
-                "path": {},
-                "port": {},
-                "scheme": {}
-              },
-              "initialDelaySeconds": {},
-              "periodSeconds": {},
-              "successThreshold": {},
-              "timeoutSeconds": {}
-            },
+            "livenessProbe": {},
             "logging": {
               "level": {},
               "traffic": {}
@@ -7874,18 +7588,7 @@
               "enabled": {},
               "pathOverride": {}
             },
-            "readinessProbe": {
-              "failureThreshold": {},
-              "httpGet": {
-                "path": {},
-                "port": {},
-                "scheme": {}
-              },
-              "initialDelaySeconds": {},
-              "periodSeconds": {},
-              "successThreshold": {},
-              "timeoutSeconds": {}
-            },
+            "readinessProbe": {},
             "replicaCount": {},
             "resources": {},
             "runtimeClassName": {},
@@ -7938,21 +7641,8 @@
               "extraLabels": {},
               "nameOverride": {}
             },
-            "startupProbe": {
-              "failureThreshold": {},
-              "httpGet": {
-                "path": {},
-                "port": {},
-                "scheme": {}
-              },
-              "initialDelaySeconds": {},
-              "periodSeconds": {},
-              "successThreshold": {},
-              "timeoutSeconds": {}
-            },
-            "strategy": {
-              "type": {}
-            },
+            "startupProbe": {},
+            "strategy": {},
             "sync": {
               "fetchParams": {
                 "period": {},
@@ -9449,10 +9139,7 @@
             "gatewayName": {},
             "gatewayNamespace": {},
             "sectionName": {},
-            "timeouts": {
-              "backendRequest": {},
-              "request": {}
-            }
+            "timeouts": {}
           },
           "gc": {
             "blobs": {
@@ -9956,9 +9643,7 @@
             "maxUnavailable": {},
             "minAvailable": {}
           },
-          "podSecurityContext": {
-            "fsGroup": {}
-          },
+          "podSecurityContext": {},
           "podSecurityPolicy": {
             "enabled": {}
           },
@@ -9992,19 +9677,8 @@
           },
           "readinessProbe": {},
           "resources": {},
-          "rollingUpdate": {
-            "maxSurge": {},
-            "maxUnavailable": {}
-          },
-          "securityContext": {
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsGroup": {},
-            "runAsNonRoot": {},
-            "runAsUser": {}
-          },
+          "rollingUpdate": {},
+          "securityContext": {},
           "service": {
             "annotations": {},
             "annotationsTCP": {},
@@ -10080,6 +9754,7 @@
         "ai-gateway.grpc-tls-proxy.imagePullSecrets",
         "ai-gateway.grpc-tls-proxy.nginxConfig",
         "ai-gateway.grpc-tls-proxy.podSecurityContext",
+        "ai-gateway.grpc-tls-proxy.resources",
         "ai-gateway.grpc-tls-proxy.securityContext",
         "ai-gateway.grpc-tls-proxy.service.annotations",
         "ai-gateway.grpcIngress.hosts",
@@ -10115,13 +9790,19 @@
         "certmanager.approveSignerNames",
         "certmanager.cainjector.affinity",
         "certmanager.cainjector.config",
-        "certmanager.cainjector.containerSecurityContext.capabilities.drop",
+        "certmanager.cainjector.containerSecurityContext",
+        "certmanager.cainjector.deploymentAnnotations",
         "certmanager.cainjector.extraArgs",
         "certmanager.cainjector.extraEnv",
         "certmanager.cainjector.networkPolicy.egress",
         "certmanager.cainjector.networkPolicy.ingress",
+        "certmanager.cainjector.podAnnotations",
         "certmanager.cainjector.podLabels",
         "certmanager.cainjector.resources",
+        "certmanager.cainjector.securityContext",
+        "certmanager.cainjector.serviceAccount.annotations",
+        "certmanager.cainjector.serviceAccount.labels",
+        "certmanager.cainjector.serviceAnnotations",
         "certmanager.cainjector.serviceLabels",
         "certmanager.cainjector.strategy",
         "certmanager.cainjector.tolerations",
@@ -10129,7 +9810,8 @@
         "certmanager.cainjector.volumeMounts",
         "certmanager.cainjector.volumes",
         "certmanager.config",
-        "certmanager.containerSecurityContext.capabilities.drop",
+        "certmanager.containerSecurityContext",
+        "certmanager.deploymentAnnotations",
         "certmanager.extraArgs",
         "certmanager.extraContainers",
         "certmanager.extraEnv",
@@ -10141,6 +9823,8 @@
         "certmanager.ingressShim",
         "certmanager.networkPolicy.egress",
         "certmanager.networkPolicy.ingress",
+        "certmanager.podAnnotations",
+        "certmanager.podDnsConfig",
         "certmanager.podLabels",
         "certmanager.prometheus.podmonitor.annotations",
         "certmanager.prometheus.podmonitor.endpointAdditionalProperties",
@@ -10149,13 +9833,23 @@
         "certmanager.prometheus.servicemonitor.endpointAdditionalProperties",
         "certmanager.prometheus.servicemonitor.labels",
         "certmanager.resources",
+        "certmanager.securityContext",
+        "certmanager.serviceAccount.labels",
+        "certmanager.serviceAnnotations",
         "certmanager.serviceIPFamilies",
+        "certmanager.serviceLabels",
         "certmanager.startupapicheck.affinity",
-        "certmanager.startupapicheck.containerSecurityContext.capabilities.drop",
+        "certmanager.startupapicheck.containerSecurityContext",
         "certmanager.startupapicheck.extraArgs",
         "certmanager.startupapicheck.extraEnv",
+        "certmanager.startupapicheck.jobAnnotations",
+        "certmanager.startupapicheck.podAnnotations",
         "certmanager.startupapicheck.podLabels",
+        "certmanager.startupapicheck.rbac.annotations",
         "certmanager.startupapicheck.resources",
+        "certmanager.startupapicheck.securityContext",
+        "certmanager.startupapicheck.serviceAccount.annotations",
+        "certmanager.startupapicheck.serviceAccount.labels",
         "certmanager.startupapicheck.tolerations",
         "certmanager.startupapicheck.volumeMounts",
         "certmanager.startupapicheck.volumes",
@@ -10166,21 +9860,29 @@
         "certmanager.volumes",
         "certmanager.webhook.affinity",
         "certmanager.webhook.config",
-        "certmanager.webhook.containerSecurityContext.capabilities.drop",
+        "certmanager.webhook.containerSecurityContext",
+        "certmanager.webhook.deploymentAnnotations",
         "certmanager.webhook.extraArgs",
         "certmanager.webhook.extraEnv",
         "certmanager.webhook.mutatingWebhookConfiguration.namespaceSelector",
+        "certmanager.webhook.mutatingWebhookConfigurationAnnotations",
         "certmanager.webhook.networkPolicy.egress",
         "certmanager.webhook.networkPolicy.ingress",
+        "certmanager.webhook.podAnnotations",
         "certmanager.webhook.podLabels",
         "certmanager.webhook.resources",
+        "certmanager.webhook.securityContext",
+        "certmanager.webhook.serviceAccount.annotations",
+        "certmanager.webhook.serviceAccount.labels",
+        "certmanager.webhook.serviceAnnotations",
         "certmanager.webhook.serviceIPFamilies",
         "certmanager.webhook.serviceLabels",
         "certmanager.webhook.strategy",
         "certmanager.webhook.tolerations",
         "certmanager.webhook.topologySpreadConstraints",
         "certmanager.webhook.url",
-        "certmanager.webhook.validatingWebhookConfiguration.namespaceSelector.matchExpressions",
+        "certmanager.webhook.validatingWebhookConfiguration.namespaceSelector",
+        "certmanager.webhook.validatingWebhookConfigurationAnnotations",
         "certmanager.webhook.volumeMounts",
         "certmanager.webhook.volumes",
         "envoy-gateway.certgen.job.affinity",
@@ -10189,6 +9891,7 @@
         "envoy-gateway.certgen.job.nodeSelector",
         "envoy-gateway.certgen.job.pod.annotations",
         "envoy-gateway.certgen.job.pod.labels",
+        "envoy-gateway.certgen.job.pod.securityContext",
         "envoy-gateway.certgen.job.resources",
         "envoy-gateway.certgen.job.securityContext",
         "envoy-gateway.certgen.job.tolerations",
@@ -10207,12 +9910,14 @@
         "envoy-gateway.deployment.envoyGateway.strategy",
         "envoy-gateway.deployment.envoyGateway.wasmCacheVolume",
         "envoy-gateway.deployment.pod.affinity",
+        "envoy-gateway.deployment.pod.annotations",
         "envoy-gateway.deployment.pod.extraContainers",
         "envoy-gateway.deployment.pod.extraVolumeMounts",
         "envoy-gateway.deployment.pod.extraVolumes",
         "envoy-gateway.deployment.pod.initContainers",
         "envoy-gateway.deployment.pod.labels",
         "envoy-gateway.deployment.pod.nodeSelector",
+        "envoy-gateway.deployment.pod.securityContext",
         "envoy-gateway.deployment.pod.tolerations",
         "envoy-gateway.deployment.pod.topologySpreadConstraints",
         "envoy-gateway.deployment.ports",
@@ -10251,10 +9956,12 @@
         "gitlab-runner.hpa.metrics",
         "gitlab-runner.imagePullSecrets",
         "gitlab-runner.livenessProbe",
+        "gitlab-runner.metrics.podMonitor.annotations",
         "gitlab-runner.metrics.podMonitor.labels",
         "gitlab-runner.metrics.podMonitor.metricRelabelings",
         "gitlab-runner.metrics.podMonitor.relabelings",
         "gitlab-runner.metrics.podMonitor.tlsConfig",
+        "gitlab-runner.metrics.serviceMonitor.annotations",
         "gitlab-runner.metrics.serviceMonitor.labels",
         "gitlab-runner.metrics.serviceMonitor.metricRelabelings",
         "gitlab-runner.metrics.serviceMonitor.relabelings",
@@ -10305,6 +10012,7 @@
         "gitlab-zoekt.gateway.securityContext",
         "gitlab-zoekt.gateway.tls.certificate.annotations",
         "gitlab-zoekt.gateway.tls.certificate.dnsNames",
+        "gitlab-zoekt.gateway.tls.certificate.privateKey",
         "gitlab-zoekt.gateway.updateStrategy",
         "gitlab-zoekt.global",
         "gitlab-zoekt.imagePullSecrets",
@@ -10367,10 +10075,12 @@
         "haproxy.controller.keda.scaledObject.annotations",
         "haproxy.controller.keda.triggers",
         "haproxy.controller.lifecycle",
+        "haproxy.controller.livenessProbe",
         "haproxy.controller.logging.traffic",
         "haproxy.controller.nodeSelector",
         "haproxy.controller.podAnnotations",
         "haproxy.controller.podLabels",
+        "haproxy.controller.readinessProbe",
         "haproxy.controller.resources",
         "haproxy.controller.service.annotations",
         "haproxy.controller.service.externalIPs",
@@ -10383,6 +10093,8 @@
         "haproxy.controller.service.tcpPorts",
         "haproxy.controller.serviceMonitor.endpoints",
         "haproxy.controller.serviceMonitor.extraLabels",
+        "haproxy.controller.startupProbe",
+        "haproxy.controller.strategy",
         "haproxy.controller.tolerations",
         "haproxy.controller.topologySpreadConstraints",
         "haproxy.podSecurityPolicy.annotations",
@@ -10716,6 +10428,7 @@
         "registry.dnsConfig",
         "registry.gatewayRoute.annotations",
         "registry.gatewayRoute.filters",
+        "registry.gatewayRoute.timeouts",
         "registry.global.hosts.gitlab",
         "registry.global.hosts.registry",
         "registry.global.hosts.tls",
@@ -10747,6 +10460,7 @@
         "registry.rateLimiter.limiters",
         "registry.resources",
         "registry.securityContext",
+        "registry.serviceAccount.annotations",
         "registry.serviceLabels",
         "registry.storage",
         "registry.tls.cipherSuites",
@@ -10783,16 +10497,19 @@
         "traefik.logs.access.filters",
         "traefik.nodeSelector",
         "traefik.persistence.annotations",
+        "traefik.podSecurityContext",
         "traefik.ports",
         "traefik.providers.kubernetesCRD.namespaces",
         "traefik.providers.kubernetesIngress.namespaces",
         "traefik.readinessProbe",
         "traefik.resources",
-        "traefik.securityContext.capabilities.drop",
+        "traefik.rollingUpdate",
+        "traefik.securityContext",
         "traefik.service.annotations",
         "traefik.service.annotationsTCP",
         "traefik.service.annotationsUDP",
         "traefik.service.externalIPs",
+        "traefik.service.ipFamilies",
         "traefik.service.labels",
         "traefik.service.loadBalancerSourceRanges",
         "traefik.service.spec",
@@ -10881,13 +10598,7 @@
           "affinity": {},
           "automountServiceAccountToken": {},
           "config": {},
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {}
-          },
+          "containerSecurityContext": {},
           "deploymentAnnotations": {},
           "enableServiceLinks": {},
           "enabled": {},
@@ -10921,12 +10632,7 @@
           "replicaCount": {},
           "resources": {},
           "runtimeClassName": {},
-          "securityContext": {
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "securityContext": {},
           "serviceAccount": {
             "annotations": {},
             "automountServiceAccountToken": {},
@@ -10944,13 +10650,7 @@
         },
         "clusterResourceNamespace": {},
         "config": {},
-        "containerSecurityContext": {
-          "allowPrivilegeEscalation": {},
-          "capabilities": {
-            "drop": {}
-          },
-          "readOnlyRootFilesystem": {}
-        },
+        "containerSecurityContext": {},
         "crds": {
           "enabled": {},
           "keep": {}
@@ -11044,12 +10744,7 @@
         "replicaCount": {},
         "resources": {},
         "runtimeClassName": {},
-        "securityContext": {
-          "runAsNonRoot": {},
-          "seccompProfile": {
-            "type": {}
-          }
-        },
+        "securityContext": {},
         "serviceAccount": {
           "annotations": {},
           "automountServiceAccountToken": {},
@@ -11065,13 +10760,7 @@
           "affinity": {},
           "automountServiceAccountToken": {},
           "backoffLimit": {},
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {}
-          },
+          "containerSecurityContext": {},
           "enableServiceLinks": {},
           "enabled": {},
           "extraArgs": {},
@@ -11082,13 +10771,7 @@
             "registry": {},
             "repository": {}
           },
-          "jobAnnotations": {
-            "helm": {
-              "sh/hook": {},
-              "sh/hook-delete-policy": {},
-              "sh/hook-weight": {}
-            }
-          },
+          "jobAnnotations": {},
           "nodeSelector": {
             "kubernetes": {
               "io/os": {}
@@ -11097,30 +10780,13 @@
           "podAnnotations": {},
           "podLabels": {},
           "rbac": {
-            "annotations": {
-              "helm": {
-                "sh/hook": {},
-                "sh/hook-delete-policy": {},
-                "sh/hook-weight": {}
-              }
-            }
+            "annotations": {}
           },
           "resources": {},
           "runtimeClassName": {},
-          "securityContext": {
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "securityContext": {},
           "serviceAccount": {
-            "annotations": {
-              "helm": {
-                "sh/hook": {},
-                "sh/hook-delete-policy": {},
-                "sh/hook-weight": {}
-              }
-            },
+            "annotations": {},
             "automountServiceAccountToken": {},
             "create": {},
             "labels": {},
@@ -11144,13 +10810,7 @@
           "automountServiceAccountToken": {},
           "clientCAFile": {},
           "config": {},
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {}
-          },
+          "containerSecurityContext": {},
           "deploymentAnnotations": {},
           "enableClientVerification": {},
           "enableServiceLinks": {},
@@ -11205,12 +10865,7 @@
           "resources": {},
           "runtimeClassName": {},
           "securePort": {},
-          "securityContext": {
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "securityContext": {},
           "serviceAccount": {
             "annotations": {},
             "automountServiceAccountToken": {},
@@ -11229,9 +10884,7 @@
           "topologySpreadConstraints": {},
           "url": {},
           "validatingWebhookConfiguration": {
-            "namespaceSelector": {
-              "matchExpressions": {}
-            }
+            "namespaceSelector": {}
           },
           "validatingWebhookConfigurationAnnotations": {},
           "volumeMounts": {},
@@ -11243,13 +10896,18 @@
         "approveSignerNames",
         "cainjector.affinity",
         "cainjector.config",
-        "cainjector.containerSecurityContext.capabilities.drop",
+        "cainjector.containerSecurityContext",
+        "cainjector.deploymentAnnotations",
         "cainjector.extraArgs",
         "cainjector.extraEnv",
         "cainjector.networkPolicy.egress",
         "cainjector.networkPolicy.ingress",
+        "cainjector.podAnnotations",
         "cainjector.podLabels",
         "cainjector.resources",
+        "cainjector.securityContext",
+        "cainjector.serviceAccount.annotations",
+        "cainjector.serviceAnnotations",
         "cainjector.serviceLabels",
         "cainjector.strategy",
         "cainjector.tolerations",
@@ -11258,7 +10916,8 @@
         "cainjector.volumes",
         "clusterResourceNamespace",
         "config",
-        "containerSecurityContext.capabilities.drop",
+        "containerSecurityContext",
+        "deploymentAnnotations",
         "externalIssuers",
         "extraArgs",
         "extraContainers",
@@ -11269,6 +10928,8 @@
         "ingressShim",
         "networkPolicy.egress",
         "networkPolicy.ingress",
+        "podAnnotations",
+        "podDnsConfig",
         "podLabels",
         "prometheus.podmonitor.annotations",
         "prometheus.podmonitor.endpointAdditionalProperties",
@@ -11277,13 +10938,20 @@
         "prometheus.servicemonitor.endpointAdditionalProperties",
         "prometheus.servicemonitor.labels",
         "resources",
+        "securityContext",
+        "serviceAnnotations",
         "serviceIPFamilies",
         "startupapicheck.affinity",
-        "startupapicheck.containerSecurityContext.capabilities.drop",
+        "startupapicheck.containerSecurityContext",
         "startupapicheck.extraArgs",
         "startupapicheck.extraEnv",
+        "startupapicheck.jobAnnotations",
+        "startupapicheck.podAnnotations",
         "startupapicheck.podLabels",
+        "startupapicheck.rbac.annotations",
         "startupapicheck.resources",
+        "startupapicheck.securityContext",
+        "startupapicheck.serviceAccount.annotations",
         "startupapicheck.tolerations",
         "startupapicheck.volumeMounts",
         "startupapicheck.volumes",
@@ -11295,21 +10963,28 @@
         "volumes",
         "webhook.affinity",
         "webhook.config",
-        "webhook.containerSecurityContext.capabilities.drop",
+        "webhook.containerSecurityContext",
+        "webhook.deploymentAnnotations",
         "webhook.extraArgs",
         "webhook.extraEnv",
         "webhook.mutatingWebhookConfiguration.namespaceSelector",
+        "webhook.mutatingWebhookConfigurationAnnotations",
         "webhook.networkPolicy.egress",
         "webhook.networkPolicy.ingress",
+        "webhook.podAnnotations",
         "webhook.podLabels",
         "webhook.resources",
+        "webhook.securityContext",
+        "webhook.serviceAccount.annotations",
+        "webhook.serviceAnnotations",
         "webhook.serviceIPFamilies",
         "webhook.serviceLabels",
         "webhook.strategy",
         "webhook.tolerations",
         "webhook.topologySpreadConstraints",
         "webhook.url",
-        "webhook.validatingWebhookConfiguration.namespaceSelector.matchExpressions",
+        "webhook.validatingWebhookConfiguration.namespaceSelector",
+        "webhook.validatingWebhookConfigurationAnnotations",
         "webhook.volumeMounts",
         "webhook.volumes"
       ],
@@ -11353,17 +11028,7 @@
             "path": {},
             "port": {}
           },
-          "securityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "securityContext": {},
           "targetNamespaces": {},
           "trust": {
             "namespace": {}
@@ -11405,17 +11070,7 @@
         "defaultPackage": {
           "enabled": {},
           "resources": {},
-          "securityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsNonRoot": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          }
+          "securityContext": {}
         },
         "defaultPackageImage": {
           "_defaultReference": {},
@@ -11443,11 +11098,7 @@
         "imageRegistry": {},
         "nameOverride": {},
         "namespace": {},
-        "nodeSelector": {
-          "kubernetes": {
-            "io/os": {}
-          }
-        },
+        "nodeSelector": {},
         "podDisruptionBudget": {
           "enabled": {},
           "maxUnavailable": {},
@@ -11480,16 +11131,17 @@
         "app.metrics.service.servicemonitor.labels",
         "app.podAnnotations",
         "app.podLabels",
-        "app.securityContext.capabilities.drop",
+        "app.securityContext",
         "app.webhook.service.ipFamilies",
         "app.webhook.tls.certificate.secretTemplate",
         "commonAnnotations",
         "commonLabels",
         "defaultPackage.resources",
-        "defaultPackage.securityContext.capabilities.drop",
+        "defaultPackage.securityContext",
         "extraObjects",
         "global",
         "imagePullSecrets",
+        "nodeSelector",
         "podSecurityContext",
         "resources",
         "secretTargets.authorizedSecrets",
@@ -11904,9 +11556,11 @@
         "longhornGlobalManager.annotations",
         "longhornGlobalManager.nodeSelector",
         "longhornGlobalManager.podDisruptionBudget",
+        "longhornGlobalManager.resources",
         "longhornGlobalManager.tolerations",
         "longhornGlobalManager.topologySpreadConstraints",
         "longhornManager.nodeSelector",
+        "longhornManager.resources",
         "longhornManager.serviceAnnotations",
         "longhornManager.serviceLabels",
         "longhornManager.tolerations",
@@ -12068,6 +11722,7 @@
         "podAnnotations",
         "podLabels",
         "podSecurityContext",
+        "rbac.annotations",
         "resources",
         "scratchData.emptyDir",
         "service.ipFamilies",
@@ -12779,14 +12434,24 @@
         "dapr_operator.apiService.annotations",
         "dapr_operator.deploymentAnnotations",
         "dapr_operator.extraEnvVars",
+        "dapr_operator.global.extraContainers.operator",
+        "dapr_operator.global.extraVolumeMounts.operator",
+        "dapr_operator.global.extraVolumes.operator",
+        "dapr_operator.global.initContainers.operator",
         "dapr_operator.global.k8sLabels",
+        "dapr_operator.global.labels",
         "dapr_operator.global.nodeSelector",
         "dapr_operator.global.priorityClassName",
         "dapr_operator.global.tolerations",
         "dapr_operator.resources",
         "dapr_operator.webhookService.annotations",
         "dapr_placement.extraEnvVars",
+        "dapr_placement.global.extraContainers.placement",
+        "dapr_placement.global.extraVolumeMounts.placement",
+        "dapr_placement.global.extraVolumes.placement",
+        "dapr_placement.global.initContainers.placement",
         "dapr_placement.global.k8sLabels",
+        "dapr_placement.global.labels",
         "dapr_placement.global.nodeSelector",
         "dapr_placement.global.priorityClassName",
         "dapr_placement.global.tolerations",
@@ -12802,7 +12467,12 @@
         "dapr_scheduler.cluster.storageSize",
         "dapr_scheduler.etcdClientEndpoints",
         "dapr_scheduler.extraEnvVars",
+        "dapr_scheduler.global.extraContainers.scheduler",
+        "dapr_scheduler.global.extraVolumeMounts.scheduler",
+        "dapr_scheduler.global.extraVolumes.scheduler",
+        "dapr_scheduler.global.initContainers.scheduler",
         "dapr_scheduler.global.k8sLabels",
+        "dapr_scheduler.global.labels",
         "dapr_scheduler.global.nodeSelector",
         "dapr_scheduler.global.priorityClassName",
         "dapr_scheduler.global.tolerations",
@@ -12812,7 +12482,12 @@
         "dapr_sentry.deploymentAnnotations",
         "dapr_sentry.extraArgs",
         "dapr_sentry.extraEnvVars",
+        "dapr_sentry.global.extraContainers.sentry",
+        "dapr_sentry.global.extraVolumeMounts.sentry",
+        "dapr_sentry.global.extraVolumes.sentry",
+        "dapr_sentry.global.initContainers.sentry",
         "dapr_sentry.global.k8sLabels",
+        "dapr_sentry.global.labels",
         "dapr_sentry.global.nodeSelector",
         "dapr_sentry.global.priorityClassName",
         "dapr_sentry.global.tolerations",
@@ -12824,7 +12499,12 @@
         "dapr_sidecar_injector.allowedServiceAccountsPrefixNames",
         "dapr_sidecar_injector.deploymentAnnotations",
         "dapr_sidecar_injector.extraEnvVars",
+        "dapr_sidecar_injector.global.extraContainers.injector",
+        "dapr_sidecar_injector.global.extraVolumeMounts.injector",
+        "dapr_sidecar_injector.global.extraVolumes.injector",
+        "dapr_sidecar_injector.global.initContainers.injector",
         "dapr_sidecar_injector.global.k8sLabels",
+        "dapr_sidecar_injector.global.labels",
         "dapr_sidecar_injector.global.mtls.controlPlaneTrustDomain",
         "dapr_sidecar_injector.global.nodeSelector",
         "dapr_sidecar_injector.global.priorityClassName",
@@ -13074,9 +12754,7 @@
             "enabled": {},
             "externalIPs": {},
             "externalTrafficPolicy": {},
-            "labels": {
-              "app": {}
-            },
+            "labels": {},
             "loadBalancerIP": {},
             "loadBalancerSourceRanges": {},
             "publishNotReadyAddresses": {},
@@ -13139,6 +12817,11 @@
         "clientApi.ingress.annotations",
         "clientApi.ingress.labels",
         "clientApi.ingress.tls",
+        "clientApi.service.annotations",
+        "clientApi.service.externalIPs",
+        "clientApi.service.labels",
+        "clientApi.service.loadBalancerSourceRanges",
+        "clientApi.service.sessionAffinityConfig",
         "clientApi.traefikTcpRoute.entryPoints",
         "clientApi.traefikTcpRoute.labels",
         "cluster.mode",
@@ -13151,6 +12834,11 @@
         "ctrlPlane.ingress.annotations",
         "ctrlPlane.ingress.labels",
         "ctrlPlane.ingress.tls",
+        "ctrlPlane.service.annotations",
+        "ctrlPlane.service.essionAffinityConfig",
+        "ctrlPlane.service.externalIPs",
+        "ctrlPlane.service.labels",
+        "ctrlPlane.service.loadBalancerSourceRanges",
         "ctrlPlane.traefikTcpRoute.entryPoints",
         "ctrlPlane.traefikTcpRoute.labels",
         "ctrlPlaneCasBundle.caCert",
@@ -13165,6 +12853,7 @@
         "image.additionalArgs",
         "image.args",
         "image.command",
+        "image.pullSecrets",
         "managementApi.altDnsNames",
         "managementApi.dnsNames",
         "managementApi.gatewayTlsRoute.labels",
@@ -13172,6 +12861,11 @@
         "managementApi.ingress.annotations",
         "managementApi.ingress.labels",
         "managementApi.ingress.tls",
+        "managementApi.service.annotations",
+        "managementApi.service.externalIPs",
+        "managementApi.service.labels",
+        "managementApi.service.loadBalancerSourceRanges",
+        "managementApi.service.sessionAffinityConfig",
         "managementApi.traefikTcpRoute.entryPoints",
         "managementApi.traefikTcpRoute.labels",
         "network",
@@ -13180,6 +12874,10 @@
         "podAnnotations",
         "podSecurityContext",
         "prometheus.service.annotations",
+        "prometheus.service.externalIPs",
+        "prometheus.service.labels",
+        "prometheus.service.loadBalancerSourceRanges",
+        "prometheus.service.sessionAffinityConfig",
         "prometheus.serviceMonitor.annotations",
         "prometheus.serviceMonitor.labels",
         "prometheus.serviceMonitor.metricRelabelings",
@@ -13324,13 +13022,7 @@
           "podDisruptionBudget": {},
           "podLabels": {},
           "priorityClassName": {},
-          "readinessProbe": {
-            "httpGet": {
-              "path": {},
-              "port": {}
-            },
-            "initialDelaySeconds": {}
-          },
+          "readinessProbe": {},
           "replicaCount": {},
           "resources": {},
           "runtimeClassName": {},
@@ -13384,6 +13076,7 @@
         "schema.securityContext",
         "schema.serviceAccount",
         "server",
+        "serviceAccount.extraAnnotations",
         "test.affinity",
         "test.containerSecurityContext",
         "test.nodeSelector",
@@ -13394,6 +13087,7 @@
         "test.serviceAccount",
         "test.tolerations",
         "web.additionalEnv",
+        "web.additionalInitContainers",
         "web.additionalVolumeMounts",
         "web.additionalVolumes",
         "web.affinity",
@@ -13408,6 +13102,7 @@
         "web.podAnnotations",
         "web.podDisruptionBudget",
         "web.podLabels",
+        "web.readinessProbe",
         "web.resources",
         "web.securityContext",
         "web.service.annotations",
@@ -14498,11 +14193,7 @@
             "passwordHash": {},
             "username": {}
           },
-          "affinity": {
-            "podAntiAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {}
-            }
-          },
+          "affinity": {},
           "annotations": {},
           "automountServiceAccountToken": {},
           "autoscaling": {
@@ -14524,9 +14215,7 @@
           "configs": {},
           "containerPort": {},
           "containerSecurityContext": {},
-          "deploymentStrategy": {
-            "type": {}
-          },
+          "deploymentStrategy": {},
           "dnsConfig": {},
           "enabled": {},
           "envoy": {
@@ -14610,20 +14299,7 @@
           "lifecycle": {},
           "livenessProbe": {},
           "metrics": {
-            "containerSecurityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "privileged": {},
-              "readOnlyRootFilesystem": {},
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "containerSecurityContext": {},
             "enabled": {},
             "extraArgs": {},
             "image": {
@@ -14632,31 +14308,10 @@
               "repository": {},
               "tag": {}
             },
-            "livenessProbe": {
-              "failureThreshold": {},
-              "httpGet": {
-                "path": {},
-                "port": {}
-              },
-              "initialDelaySeconds": {},
-              "periodSeconds": {},
-              "timeoutSeconds": {}
-            },
-            "readinessProbe": {
-              "failureThreshold": {},
-              "httpGet": {
-                "path": {},
-                "port": {}
-              },
-              "initialDelaySeconds": {},
-              "periodSeconds": {},
-              "timeoutSeconds": {}
-            },
+            "livenessProbe": {},
+            "readinessProbe": {},
             "resizePolicy": {},
-            "resources": {
-              "limits": {},
-              "requests": {}
-            },
+            "resources": {},
             "service": {
               "annotations": {},
               "labels": {}
@@ -15538,16 +15193,7 @@
           "affinity": {},
           "annotations": {},
           "automountServiceAccountToken": {},
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "containerSecurityContext": {},
           "dnsConfig": {},
           "enabled": {},
           "extraArgs": {},
@@ -15566,14 +15212,7 @@
           "kind": {},
           "labelname": {},
           "labels": {},
-          "livenessProbe": {
-            "httpGet": {
-              "path": {},
-              "port": {}
-            },
-            "initialDelaySeconds": {},
-            "timeoutSeconds": {}
-          },
+          "livenessProbe": {},
           "lokiurl": {},
           "nodeSelector": {},
           "podAnnotations": {},
@@ -15586,26 +15225,10 @@
             "unhealthyPodEvictionPolicy": {}
           },
           "podLabels": {},
-          "podSecurityContext": {
-            "fsGroup": {},
-            "fsGroupChangePolicy": {},
-            "runAsGroup": {},
-            "runAsNonRoot": {},
-            "runAsUser": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "podSecurityContext": {},
           "priorityClassName": {},
           "push": {},
-          "readinessProbe": {
-            "httpGet": {
-              "path": {},
-              "port": {}
-            },
-            "initialDelaySeconds": {},
-            "timeoutSeconds": {}
-          },
+          "readinessProbe": {},
           "replicas": {},
           "resizePolicy": {},
           "resources": {},
@@ -15629,12 +15252,7 @@
             "password": {}
           },
           "tolerations": {},
-          "updateStrategy": {
-            "rollingUpdate": {
-              "maxUnavailable": {}
-            },
-            "type": {}
-          }
+          "updateStrategy": {}
         },
         "memberlist": {
           "service": {
@@ -15754,9 +15372,7 @@
               "labels": {},
               "resyncPeriod": {}
             },
-            "labels": {
-              "grafana_dashboard": {}
-            },
+            "labels": {},
             "loki-bloom-build": {
               "enabled": {}
             },
@@ -16970,30 +16586,8 @@
             "sha": {},
             "tag": {}
           },
-          "livenessProbe": {
-            "enabled": {},
-            "failureThreshold": {},
-            "httpGet": {
-              "path": {},
-              "port": {}
-            },
-            "initialDelaySeconds": {},
-            "periodSeconds": {},
-            "successThreshold": {},
-            "timeoutSeconds": {}
-          },
-          "readinessProbe": {
-            "enabled": {},
-            "failureThreshold": {},
-            "httpGet": {
-              "path": {},
-              "port": {}
-            },
-            "initialDelaySeconds": {},
-            "periodSeconds": {},
-            "successThreshold": {},
-            "timeoutSeconds": {}
-          },
+          "livenessProbe": {},
+          "readinessProbe": {},
           "resizePolicy": {},
           "resources": {},
           "rules": {
@@ -17012,20 +16606,9 @@
             "watchMethod": {},
             "watchServerTimeout": {}
           },
-          "securityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "securityContext": {},
           "skipTlsVerify": {},
-          "startupProbe": {
-            "enabled": {}
-          }
+          "startupProbe": {}
         },
         "singleBinary": {},
         "tableManager": {
@@ -17228,6 +16811,7 @@
         }
       },
       "open": [
+        "annotations",
         "backend.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution",
         "backend.annotations",
         "backend.autoscaling.behavior",
@@ -17618,11 +17202,12 @@
         "distributor.tolerations",
         "distributor.topologySpreadConstraints",
         "extraObjects",
-        "gateway.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution",
+        "gateway.affinity",
         "gateway.annotations",
         "gateway.autoscaling.behavior",
         "gateway.configs",
         "gateway.containerSecurityContext",
+        "gateway.deploymentStrategy",
         "gateway.dnsConfig",
         "gateway.envoyConfig.file",
         "gateway.envoyConfig.jwt.audiences",
@@ -17642,11 +17227,12 @@
         "gateway.kedaAutoscaling.triggers",
         "gateway.lifecycle",
         "gateway.livenessProbe",
-        "gateway.metrics.containerSecurityContext.capabilities.drop",
+        "gateway.metrics.containerSecurityContext",
         "gateway.metrics.extraArgs",
+        "gateway.metrics.livenessProbe",
+        "gateway.metrics.readinessProbe",
         "gateway.metrics.resizePolicy",
-        "gateway.metrics.resources.limits",
-        "gateway.metrics.resources.requests",
+        "gateway.metrics.resources",
         "gateway.metrics.service.annotations",
         "gateway.metrics.service.labels",
         "gateway.metrics.startupProbe",
@@ -17911,7 +17497,7 @@
         "loki.testSchemaConfig.configs",
         "lokiCanary.affinity",
         "lokiCanary.annotations",
-        "lokiCanary.containerSecurityContext.capabilities.drop",
+        "lokiCanary.containerSecurityContext",
         "lokiCanary.dnsConfig",
         "lokiCanary.extraArgs",
         "lokiCanary.extraEnv",
@@ -17919,11 +17505,14 @@
         "lokiCanary.extraVolumeMounts",
         "lokiCanary.extraVolumes",
         "lokiCanary.labels",
+        "lokiCanary.livenessProbe",
         "lokiCanary.nodeSelector",
         "lokiCanary.podAnnotations",
         "lokiCanary.podDisruptionBudget.annotations",
         "lokiCanary.podDisruptionBudget.labels",
         "lokiCanary.podLabels",
+        "lokiCanary.podSecurityContext",
+        "lokiCanary.readinessProbe",
         "lokiCanary.resizePolicy",
         "lokiCanary.resources",
         "lokiCanary.service.annotations",
@@ -17934,6 +17523,7 @@
         "lokiCanary.startupProbe",
         "lokiCanary.tenant.bearerToken",
         "lokiCanary.tolerations",
+        "lokiCanary.updateStrategy",
         "memberlist.service.annotations",
         "memberlist.service.name",
         "memcached.containerSecurityContext",
@@ -17962,6 +17552,7 @@
         "monitoring.dashboards.grafanaOperator.folderUID",
         "monitoring.dashboards.grafanaOperator.instanceSelector",
         "monitoring.dashboards.grafanaOperator.labels",
+        "monitoring.dashboards.labels",
         "monitoring.multiCluster.clusterName",
         "monitoring.rules.additionalAggregationLabels",
         "monitoring.rules.additionalRuleAnnotations",
@@ -18393,9 +17984,12 @@
         "serviceAccount.annotations",
         "serviceAccount.imagePullSecrets",
         "serviceAccount.labels",
+        "sidecar.livenessProbe",
+        "sidecar.readinessProbe",
         "sidecar.resizePolicy",
         "sidecar.resources",
-        "sidecar.securityContext.capabilities.drop",
+        "sidecar.securityContext",
+        "sidecar.startupProbe",
         "singleBinary",
         "tableManager.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution",
         "tableManager.annotations",
@@ -18513,12 +18107,7 @@
         "replicas": {},
         "revisionHistoryLimit": {},
         "route": {},
-        "securityContext": {
-          "fsGroup": {},
-          "runAsGroup": {},
-          "runAsNonRoot": {},
-          "runAsUser": {}
-        },
+        "securityContext": {},
         "service": {
           "annotations": {},
           "clusterIP": {},
@@ -18664,6 +18253,7 @@
         "podAnnotations",
         "podLabels",
         "route",
+        "securityContext",
         "service.annotations",
         "service.externalIPs",
         "service.labels",
@@ -18771,22 +18361,8 @@
             "tag": {}
           },
           "resizePolicy": {},
-          "resources": {
-            "requests": {}
-          },
-          "securityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "runAsGroup": {},
-            "runAsNonRoot": {},
-            "runAsUser": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          }
+          "resources": {},
+          "securityContext": {}
         },
         "controller": {
           "affinity": {},
@@ -18908,8 +18484,8 @@
         "configReloader.customArgs",
         "configReloader.image.digest",
         "configReloader.resizePolicy",
-        "configReloader.resources.requests",
-        "configReloader.securityContext.capabilities.drop",
+        "configReloader.resources",
+        "configReloader.securityContext",
         "controller.affinity",
         "controller.autoscaling",
         "controller.dnsConfig",
@@ -19199,11 +18775,7 @@
           "image": {},
           "initContainers": {},
           "kedaAutoscaling": {
-            "behavior": {
-              "scaleDown": {
-                "policies": {}
-              }
-            },
+            "behavior": {},
             "enabled": {},
             "fallback": {},
             "maxReplicaCount": {},
@@ -19703,9 +19275,7 @@
             "port": {},
             "type": {}
           },
-          "containerSecurityContext": {
-            "readOnlyRootFilesystem": {}
-          },
+          "containerSecurityContext": {},
           "customCommandJob": {
             "containerSecurityContext": {},
             "exitCommand": {},
@@ -20035,11 +19605,7 @@
           "image": {},
           "initContainers": {},
           "kedaAutoscaling": {
-            "behavior": {
-              "scaleDown": {
-                "policies": {}
-              }
-            },
+            "behavior": {},
             "enabled": {},
             "fallback": {},
             "maxReplicaCount": {},
@@ -20283,11 +19849,7 @@
           "image": {},
           "initContainers": {},
           "kedaAutoscaling": {
-            "behavior": {
-              "scaleDown": {
-                "policies": {}
-              }
-            },
+            "behavior": {},
             "enabled": {},
             "fallback": {},
             "maxReplicaCount": {},
@@ -20350,16 +19912,7 @@
           "image": {},
           "initContainers": {},
           "kedaAutoscaling": {
-            "behavior": {
-              "scaleDown": {
-                "policies": {},
-                "stabilizationWindowSeconds": {}
-              },
-              "scaleUp": {
-                "policies": {},
-                "stabilizationWindowSeconds": {}
-              }
-            },
+            "behavior": {},
             "enabled": {},
             "fallback": {},
             "maxReplicaCount": {},
@@ -20413,11 +19966,7 @@
           "image": {},
           "initContainers": {},
           "kedaAutoscaling": {
-            "behavior": {
-              "scaleDown": {
-                "policies": {}
-              }
-            },
+            "behavior": {},
             "enabled": {},
             "fallback": {},
             "maxReplicaCount": {},
@@ -20713,7 +20262,7 @@
         "distributor.extraVolumeMounts",
         "distributor.extraVolumes",
         "distributor.initContainers",
-        "distributor.kedaAutoscaling.behavior.scaleDown.policies",
+        "distributor.kedaAutoscaling.behavior",
         "distributor.livenessProbe",
         "distributor.nodeSelector",
         "distributor.podAnnotations",
@@ -20865,6 +20414,8 @@
         "minio.consoleService.externalIPs",
         "minio.consoleService.loadBalancerSourceRanges",
         "minio.consoleService.port",
+        "minio.containerSecurityContext",
+        "minio.customCommandJob.containerSecurityContext",
         "minio.customCommandJob.extraVolumeMounts",
         "minio.customCommandJob.extraVolumes",
         "minio.customCommandJob.resources",
@@ -20881,11 +20432,19 @@
         "minio.ingress.labels",
         "minio.ingress.path",
         "minio.ingress.tls",
+        "minio.makeBucketJob.affinity",
+        "minio.makeBucketJob.annotations",
+        "minio.makeBucketJob.containerSecurityContext",
+        "minio.makeBucketJob.dnsConfig",
         "minio.makeBucketJob.nodeSelector",
         "minio.makeBucketJob.podAnnotations",
         "minio.makeBucketJob.resources",
+        "minio.makeBucketJob.tolerations",
+        "minio.makePolicyJob.containerSecurityContext",
         "minio.makePolicyJob.resources",
+        "minio.makeServiceAccountJob.containerSecurityContext",
         "minio.makeServiceAccountJob.resources",
+        "minio.makeUserJob.containerSecurityContext",
         "minio.makeUserJob.resources",
         "minio.metrics.serviceMonitor.additionalLabels",
         "minio.metrics.serviceMonitor.annotations",
@@ -20981,7 +20540,7 @@
         "query_frontend.extraVolumeMounts",
         "query_frontend.extraVolumes",
         "query_frontend.initContainers",
-        "query_frontend.kedaAutoscaling.behavior.scaleDown.policies",
+        "query_frontend.kedaAutoscaling.behavior",
         "query_frontend.livenessProbe",
         "query_frontend.nodeSelector",
         "query_frontend.podAnnotations",
@@ -21071,7 +20630,7 @@
         "ruler.extraVolumeMounts",
         "ruler.extraVolumes",
         "ruler.initContainers",
-        "ruler.kedaAutoscaling.behavior.scaleDown.policies",
+        "ruler.kedaAutoscaling.behavior",
         "ruler.livenessProbe",
         "ruler.nodeSelector",
         "ruler.podAnnotations",
@@ -21097,8 +20656,7 @@
         "ruler_querier.extraVolumeMounts",
         "ruler_querier.extraVolumes",
         "ruler_querier.initContainers",
-        "ruler_querier.kedaAutoscaling.behavior.scaleDown.policies",
-        "ruler_querier.kedaAutoscaling.behavior.scaleUp.policies",
+        "ruler_querier.kedaAutoscaling.behavior",
         "ruler_querier.livenessProbe",
         "ruler_querier.nodeSelector",
         "ruler_querier.podAnnotations",
@@ -21122,7 +20680,7 @@
         "ruler_query_frontend.extraVolumeMounts",
         "ruler_query_frontend.extraVolumes",
         "ruler_query_frontend.initContainers",
-        "ruler_query_frontend.kedaAutoscaling.behavior.scaleDown.policies",
+        "ruler_query_frontend.kedaAutoscaling.behavior",
         "ruler_query_frontend.livenessProbe",
         "ruler_query_frontend.nodeSelector",
         "ruler_query_frontend.podAnnotations",
@@ -21247,11 +20805,7 @@
           "remoteNodeIdentity": {}
         },
         "MTU": {},
-        "affinity": {
-          "podAntiAffinity": {
-            "requiredDuringSchedulingIgnoredDuringExecution": {}
-          }
-        },
+        "affinity": {},
         "agent": {},
         "agentNotReadyTaintKey": {},
         "aksbyocni": {
@@ -21507,11 +21061,7 @@
         "clustermesh": {
           "annotations": {},
           "apiserver": {
-            "affinity": {
-              "podAntiAffinity": {
-                "preferredDuringSchedulingIgnoredDuringExecution": {}
-              }
-            },
+            "affinity": {},
             "etcd": {
               "init": {
                 "extraArgs": {},
@@ -21520,12 +21070,7 @@
               },
               "lifecycle": {},
               "resources": {},
-              "securityContext": {
-                "allowPrivilegeEscalation": {},
-                "capabilities": {
-                  "drop": {}
-                }
-              },
+              "securityContext": {},
               "storageMedium": {}
             },
             "etcdQPS": {},
@@ -21553,12 +21098,7 @@
               "lifecycle": {},
               "readinessProbe": {},
               "resources": {},
-              "securityContext": {
-                "allowPrivilegeEscalation": {},
-                "capabilities": {
-                  "drop": {}
-                }
-              }
+              "securityContext": {}
             },
             "lifecycle": {},
             "metrics": {
@@ -21596,30 +21136,16 @@
                 "scrapeTimeout": {}
               }
             },
-            "nodeSelector": {
-              "kubernetes": {
-                "io/os": {}
-              }
-            },
+            "nodeSelector": {},
             "podAnnotations": {},
             "podDisruptionBudget": {},
             "podLabels": {},
-            "podSecurityContext": {
-              "fsGroup": {},
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {}
-            },
+            "podSecurityContext": {},
             "priorityClassName": {},
             "readinessProbe": {},
             "replicas": {},
             "resources": {},
-            "securityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              }
-            },
+            "securityContext": {},
             "service": {
               "annotations": {},
               "enableSessionAffinity": {},
@@ -21663,13 +21189,7 @@
             },
             "tolerations": {},
             "topologySpreadConstraints": {},
-            "updateStrategy": {
-              "rollingUpdate": {
-                "maxSurge": {},
-                "maxUnavailable": {}
-              },
-              "type": {}
-            }
+            "updateStrategy": {}
           },
           "cacheTTL": {},
           "config": {
@@ -21727,16 +21247,7 @@
           "iptablesRemoveAWSRules": {},
           "logFile": {},
           "readCniConf": {},
-          "resources": {
-            "limits": {
-              "cpu": {},
-              "memory": {}
-            },
-            "requests": {
-              "cpu": {},
-              "memory": {}
-            }
-          },
+          "resources": {},
           "uninstall": {}
         },
         "commonLabels": {},
@@ -21859,11 +21370,7 @@
               "useDigest": {}
             },
             "minReadySeconds": {},
-            "nodeSelector": {
-              "kubernetes": {
-                "io/os": {}
-              }
-            },
+            "nodeSelector": {},
             "podAnnotations": {},
             "podLabels": {},
             "priorityClassName": {},
@@ -21872,24 +21379,13 @@
               "initialDelaySeconds": {},
               "periodSeconds": {}
             },
-            "resources": {
-              "requests": {
-                "cpu": {},
-                "memory": {}
-              }
-            },
+            "resources": {},
             "secrets": {
               "bootstrapRootCert": {}
             },
             "terminationGracePeriodSeconds": {},
             "tolerations": {},
-            "updateStrategy": {
-              "rollingUpdate": {
-                "maxSurge": {},
-                "maxUnavailable": {}
-              },
-              "type": {}
-            }
+            "updateStrategy": {}
           }
         },
         "endpointHealthChecking": {
@@ -21925,19 +21421,7 @@
           "subnetTagsFilter": {}
         },
         "envoy": {
-          "affinity": {
-            "nodeAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {
-                "nodeSelectorTerms": {}
-              }
-            },
-            "podAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {}
-            },
-            "podAntiAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {}
-            }
-          },
+          "affinity": {},
           "annotations": {},
           "baseID": {},
           "bootstrapConfigMap": {},
@@ -21996,18 +21480,10 @@
           "nodeLocality": {
             "enabled": {}
           },
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "podAnnotations": {},
           "podLabels": {},
-          "podSecurityContext": {
-            "appArmorProfile": {
-              "type": {}
-            }
-          },
+          "podSecurityContext": {},
           "policyRestoreTimeoutDuration": {},
           "priorityClassName": {},
           "prometheus": {
@@ -22038,10 +21514,7 @@
               "keepCapNetBindService": {}
             },
             "privileged": {},
-            "seLinuxOptions": {
-              "level": {},
-              "type": {}
-            }
+            "seLinuxOptions": {}
           },
           "startupProbe": {
             "enabled": {},
@@ -22053,12 +21526,7 @@
           "streamIdleTimeoutDurationSeconds": {},
           "terminationGracePeriodSeconds": {},
           "tolerations": {},
-          "updateStrategy": {
-            "rollingUpdate": {
-              "maxUnavailable": {}
-            },
-            "type": {}
-          },
+          "updateStrategy": {},
           "useOriginalSourceAddress": {},
           "xdsMode": {},
           "xffNumTrustedHopsL7PolicyEgress": {},
@@ -22230,11 +21698,7 @@
             }
           },
           "relay": {
-            "affinity": {
-              "podAffinity": {
-                "requiredDuringSchedulingIgnoredDuringExecution": {}
-              }
-            },
+            "affinity": {},
             "annotations": {},
             "enabled": {},
             "extraEnv": {},
@@ -22258,20 +21722,11 @@
               "format": {},
               "level": {}
             },
-            "nodeSelector": {
-              "kubernetes": {
-                "io/os": {}
-              }
-            },
+            "nodeSelector": {},
             "podAnnotations": {},
             "podDisruptionBudget": {},
             "podLabels": {},
-            "podSecurityContext": {
-              "fsGroup": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "podSecurityContext": {},
             "pprof": {
               "address": {},
               "blockProfileRate": {},
@@ -22298,19 +21753,7 @@
             "resources": {},
             "retryTimeout": {},
             "rollOutPods": {},
-            "securityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {},
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "securityContext": {},
             "service": {
               "nodePort": {},
               "type": {}
@@ -22338,12 +21781,7 @@
             },
             "tolerations": {},
             "topologySpreadConstraints": {},
-            "updateStrategy": {
-              "rollingUpdate": {
-                "maxUnavailable": {}
-              },
-              "type": {}
-            }
+            "updateStrategy": {}
           },
           "skipUnknownCGroupIDs": {},
           "socketPath": {},
@@ -22382,12 +21820,7 @@
                 "useDigest": {}
               },
               "resources": {},
-              "securityContext": {
-                "allowPrivilegeEscalation": {},
-                "capabilities": {
-                  "drop": {}
-                }
-              }
+              "securityContext": {}
             },
             "baseUrl": {},
             "enabled": {},
@@ -22404,12 +21837,7 @@
                 "useDigest": {}
               },
               "resources": {},
-              "securityContext": {
-                "allowPrivilegeEscalation": {},
-                "capabilities": {
-                  "drop": {}
-                }
-              },
+              "securityContext": {},
               "server": {
                 "ipv6": {
                   "enabled": {}
@@ -22425,11 +21853,7 @@
               "tls": {}
             },
             "labels": {},
-            "nodeSelector": {
-              "kubernetes": {
-                "io/os": {}
-              }
-            },
+            "nodeSelector": {},
             "podAnnotations": {},
             "podDisruptionBudget": {},
             "podLabels": {},
@@ -22467,12 +21891,7 @@
             "tmpVolume": {},
             "tolerations": {},
             "topologySpreadConstraints": {},
-            "updateStrategy": {
-              "rollingUpdate": {
-                "maxUnavailable": {}
-              },
-              "type": {}
-            }
+            "updateStrategy": {}
           }
         },
         "identityAllocationMode": {},
@@ -22672,11 +22091,7 @@
           "enableHealthCheckLoadBalancerIP": {},
           "range": {}
         },
-        "nodeSelector": {
-          "kubernetes": {
-            "io/os": {}
-          }
-        },
+        "nodeSelector": {},
         "nodeSelectorLabels": {},
         "nodeinit": {
           "affinity": {},
@@ -22695,18 +22110,10 @@
             "useDigest": {}
           },
           "minReadySeconds": {},
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "podAnnotations": {},
           "podLabels": {},
-          "podSecurityContext": {
-            "appArmorProfile": {
-              "type": {}
-            }
-          },
+          "podSecurityContext": {},
           "prestop": {
             "postScript": {},
             "preScript": {}
@@ -22714,41 +22121,20 @@
           "priorityClassName": {},
           "reconfigureKubelet": {},
           "removeCbrBridge": {},
-          "resources": {
-            "requests": {
-              "cpu": {},
-              "memory": {}
-            }
-          },
+          "resources": {},
           "revertReconfigureKubelet": {},
-          "securityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "add": {}
-            },
-            "privileged": {},
-            "seLinuxOptions": {
-              "level": {},
-              "type": {}
-            }
-          },
+          "securityContext": {},
           "startup": {
             "postScript": {},
             "preScript": {}
           },
           "tolerations": {},
-          "updateStrategy": {
-            "type": {}
-          },
+          "updateStrategy": {},
           "waitForCloudInit": {}
         },
         "nonIdempotentAnnotations": {},
         "operator": {
-          "affinity": {
-            "podAntiAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {}
-            }
-          },
+          "affinity": {},
           "annotations": {},
           "dashboards": {
             "annotations": {},
@@ -22782,19 +22168,11 @@
             "useDigest": {}
           },
           "nodeGCInterval": {},
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "podAnnotations": {},
           "podDisruptionBudget": {},
           "podLabels": {},
-          "podSecurityContext": {
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "podSecurityContext": {},
           "pprof": {
             "address": {},
             "blockProfileRate": {},
@@ -22832,12 +22210,7 @@
           "replicas": {},
           "resources": {},
           "rollOutPods": {},
-          "securityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            }
-          },
+          "securityContext": {},
           "setNodeNetworkStatus": {},
           "setNodeTaints": {},
           "skipCRDCreation": {},
@@ -22848,13 +22221,7 @@
             "restart": {},
             "selector": {}
           },
-          "updateStrategy": {
-            "rollingUpdate": {
-              "maxSurge": {},
-              "maxUnavailable": {}
-            },
-            "type": {}
-          }
+          "updateStrategy": {}
         },
         "pmtuDiscovery": {
           "enabled": {},
@@ -22862,14 +22229,7 @@
         },
         "podAnnotations": {},
         "podLabels": {},
-        "podSecurityContext": {
-          "appArmorProfile": {
-            "type": {}
-          },
-          "seccompProfile": {
-            "type": {}
-          }
-        },
+        "podSecurityContext": {},
         "policyAuditMode": {},
         "policyCIDRMatchMode": {},
         "policyDenyResponse": {},
@@ -22883,11 +22243,7 @@
         },
         "preferIpv6": {},
         "preflight": {
-          "affinity": {
-            "podAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {}
-            }
-          },
+          "affinity": {},
           "annotations": {},
           "enabled": {},
           "envoy": {
@@ -22911,11 +22267,7 @@
             "tag": {},
             "useDigest": {}
           },
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "podAnnotations": {},
           "podDisruptionBudget": {},
           "podLabels": {},
@@ -22926,9 +22278,7 @@
             "periodSeconds": {}
           },
           "resources": {},
-          "securityContext": {
-            "allowPrivilegeEscalation": {}
-          },
+          "securityContext": {},
           "terminationGracePeriodSeconds": {},
           "tolerations": {},
           "updateStrategy": {
@@ -22996,10 +22346,7 @@
             "mountCgroup": {}
           },
           "privileged": {},
-          "seLinuxOptions": {
-            "level": {},
-            "type": {}
-          }
+          "seLinuxOptions": {}
         },
         "serviceAccounts": {
           "cilium": {
@@ -23095,21 +22442,11 @@
             "useDigest": {}
           },
           "minReadySeconds": {},
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "rollOutPods": {},
           "serverPort": {},
           "tolerations": {},
-          "updateStrategy": {
-            "rollingUpdate": {
-              "maxSurge": {},
-              "maxUnavailable": {}
-            },
-            "type": {}
-          }
+          "updateStrategy": {}
         },
         "startupProbe": {
           "failureThreshold": {},
@@ -23150,12 +22487,7 @@
         "tunnelProtocol": {},
         "tunnelSourcePortRange": {},
         "underlayProtocol": {},
-        "updateStrategy": {
-          "rollingUpdate": {
-            "maxUnavailable": {}
-          },
-          "type": {}
-        },
+        "updateStrategy": {},
         "upgradeCompatibility": {},
         "vtep": {
           "cidr": {},
@@ -23170,7 +22502,7 @@
         }
       },
       "open": [
-        "affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution",
+        "affinity",
         "alibabacloud.nodeSpec.securityGroupTags",
         "alibabacloud.nodeSpec.securityGroups",
         "alibabacloud.nodeSpec.vSwitchTags",
@@ -23208,13 +22540,13 @@
         "cgroup.autoMount.resources",
         "ciliumEndpointSlice.rateLimits",
         "clustermesh.annotations",
-        "clustermesh.apiserver.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution",
+        "clustermesh.apiserver.affinity",
         "clustermesh.apiserver.etcd.init.extraArgs",
         "clustermesh.apiserver.etcd.init.extraEnv",
         "clustermesh.apiserver.etcd.init.resources",
         "clustermesh.apiserver.etcd.lifecycle",
         "clustermesh.apiserver.etcd.resources",
-        "clustermesh.apiserver.etcd.securityContext.capabilities.drop",
+        "clustermesh.apiserver.etcd.securityContext",
         "clustermesh.apiserver.extraArgs",
         "clustermesh.apiserver.extraEnv",
         "clustermesh.apiserver.extraVolumeMounts",
@@ -23225,16 +22557,24 @@
         "clustermesh.apiserver.kvstoremesh.lifecycle",
         "clustermesh.apiserver.kvstoremesh.readinessProbe",
         "clustermesh.apiserver.kvstoremesh.resources",
-        "clustermesh.apiserver.kvstoremesh.securityContext.capabilities.drop",
+        "clustermesh.apiserver.kvstoremesh.securityContext",
         "clustermesh.apiserver.lifecycle",
         "clustermesh.apiserver.metrics.serviceMonitor.annotations",
+        "clustermesh.apiserver.metrics.serviceMonitor.etcd.metricRelabelings",
+        "clustermesh.apiserver.metrics.serviceMonitor.etcd.relabelings",
+        "clustermesh.apiserver.metrics.serviceMonitor.kvstoremesh.metricRelabelings",
+        "clustermesh.apiserver.metrics.serviceMonitor.kvstoremesh.relabelings",
         "clustermesh.apiserver.metrics.serviceMonitor.labels",
+        "clustermesh.apiserver.metrics.serviceMonitor.metricRelabelings",
+        "clustermesh.apiserver.metrics.serviceMonitor.relabelings",
+        "clustermesh.apiserver.nodeSelector",
         "clustermesh.apiserver.podAnnotations",
         "clustermesh.apiserver.podDisruptionBudget",
         "clustermesh.apiserver.podLabels",
+        "clustermesh.apiserver.podSecurityContext",
         "clustermesh.apiserver.readinessProbe",
         "clustermesh.apiserver.resources",
-        "clustermesh.apiserver.securityContext.capabilities.drop",
+        "clustermesh.apiserver.securityContext",
         "clustermesh.apiserver.service.annotations",
         "clustermesh.apiserver.service.labels",
         "clustermesh.apiserver.service.loadBalancerSourceRanges",
@@ -23245,6 +22585,7 @@
         "clustermesh.apiserver.tls.auto.subject",
         "clustermesh.apiserver.tolerations",
         "clustermesh.apiserver.topologySpreadConstraints",
+        "clustermesh.apiserver.updateStrategy",
         "clustermesh.config.clusters",
         "clustermesh.mcsapi.corednsAutoConfigure.affinity",
         "clustermesh.mcsapi.corednsAutoConfigure.annotations",
@@ -23256,6 +22597,7 @@
         "clustermesh.mcsapi.corednsAutoConfigure.resources",
         "clustermesh.mcsapi.corednsAutoConfigure.tolerations",
         "cni.chainingMode",
+        "cni.resources",
         "commonLabels",
         "configDriftDetection.ignoredKeys",
         "dashboards.annotations",
@@ -23264,9 +22606,12 @@
         "encryption.ztunnel.extraEnv",
         "encryption.ztunnel.extraVolumeMounts",
         "encryption.ztunnel.extraVolumes",
+        "encryption.ztunnel.nodeSelector",
         "encryption.ztunnel.podAnnotations",
         "encryption.ztunnel.podLabels",
+        "encryption.ztunnel.resources",
         "encryption.ztunnel.tolerations",
+        "encryption.ztunnel.updateStrategy",
         "eni.eniTags",
         "eni.gcTags",
         "eni.instanceTagsFilter",
@@ -23277,9 +22622,7 @@
         "eni.nodeSpec.subnetTags",
         "eni.subnetIDsFilter",
         "eni.subnetTagsFilter",
-        "envoy.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms",
-        "envoy.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution",
-        "envoy.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution",
+        "envoy.affinity",
         "envoy.annotations",
         "envoy.extraArgs",
         "envoy.extraContainers",
@@ -23289,14 +22632,19 @@
         "envoy.extraVolumes",
         "envoy.initContainers",
         "envoy.log.format_json",
+        "envoy.nodeSelector",
         "envoy.podAnnotations",
         "envoy.podLabels",
+        "envoy.podSecurityContext",
         "envoy.prometheus.serviceMonitor.annotations",
         "envoy.prometheus.serviceMonitor.labels",
+        "envoy.prometheus.serviceMonitor.metricRelabelings",
         "envoy.prometheus.serviceMonitor.relabelings",
         "envoy.resources",
         "envoy.securityContext.capabilities.envoy",
+        "envoy.securityContext.seLinuxOptions",
         "envoy.tolerations",
+        "envoy.updateStrategy",
         "etcd.endpoints",
         "extraArgs",
         "extraConfig",
@@ -23320,6 +22668,7 @@
         "hubble.metrics.serviceAnnotations",
         "hubble.metrics.serviceMonitor.annotations",
         "hubble.metrics.serviceMonitor.labels",
+        "hubble.metrics.serviceMonitor.metricRelabelings",
         "hubble.metrics.serviceMonitor.relabelings",
         "hubble.metrics.serviceMonitor.tlsConfig",
         "hubble.metrics.tls.server.extraDnsNames",
@@ -23327,22 +22676,27 @@
         "hubble.peerService.servicePort",
         "hubble.redact.http.headers.allow",
         "hubble.redact.http.headers.deny",
-        "hubble.relay.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution",
+        "hubble.relay.affinity",
         "hubble.relay.annotations",
         "hubble.relay.extraEnv",
         "hubble.relay.extraVolumeMounts",
         "hubble.relay.extraVolumes",
+        "hubble.relay.nodeSelector",
         "hubble.relay.podAnnotations",
         "hubble.relay.podDisruptionBudget",
         "hubble.relay.podLabels",
+        "hubble.relay.podSecurityContext",
         "hubble.relay.prometheus.serviceMonitor.annotations",
         "hubble.relay.prometheus.serviceMonitor.labels",
+        "hubble.relay.prometheus.serviceMonitor.metricRelabelings",
+        "hubble.relay.prometheus.serviceMonitor.relabelings",
         "hubble.relay.resources",
-        "hubble.relay.securityContext.capabilities.drop",
+        "hubble.relay.securityContext",
         "hubble.relay.tls.server.extraDnsNames",
         "hubble.relay.tls.server.extraIpAddresses",
         "hubble.relay.tolerations",
         "hubble.relay.topologySpreadConstraints",
+        "hubble.relay.updateStrategy",
         "hubble.tls.auto.certManagerIssuerRef",
         "hubble.tls.auto.privateKey",
         "hubble.tls.auto.subject",
@@ -23354,18 +22708,19 @@
         "hubble.ui.backend.extraVolumeMounts",
         "hubble.ui.backend.extraVolumes",
         "hubble.ui.backend.resources",
-        "hubble.ui.backend.securityContext.capabilities.drop",
+        "hubble.ui.backend.securityContext",
         "hubble.ui.baseUrl",
         "hubble.ui.frontend.extraEnv",
         "hubble.ui.frontend.extraVolumeMounts",
         "hubble.ui.frontend.extraVolumes",
         "hubble.ui.frontend.resources",
-        "hubble.ui.frontend.securityContext.capabilities.drop",
+        "hubble.ui.frontend.securityContext",
         "hubble.ui.ingress.annotations",
         "hubble.ui.ingress.hosts",
         "hubble.ui.ingress.labels",
         "hubble.ui.ingress.tls",
         "hubble.ui.labels",
+        "hubble.ui.nodeSelector",
         "hubble.ui.podAnnotations",
         "hubble.ui.podDisruptionBudget",
         "hubble.ui.podLabels",
@@ -23375,6 +22730,7 @@
         "hubble.ui.tmpVolume",
         "hubble.ui.tolerations",
         "hubble.ui.topologySpreadConstraints",
+        "hubble.ui.updateStrategy",
         "imagePullSecrets",
         "ingressController.hostNetwork.nodes.matchLabels",
         "ingressController.ingressLBAnnotationPrefixes",
@@ -23390,16 +22746,23 @@
         "logOptions",
         "maglev",
         "monitor.eventTypes",
+        "monitor.resources",
+        "nodeSelector",
         "nodeinit.affinity",
         "nodeinit.annotations",
         "nodeinit.extraEnv",
         "nodeinit.extraVolumeMounts",
         "nodeinit.extraVolumes",
+        "nodeinit.nodeSelector",
         "nodeinit.podAnnotations",
         "nodeinit.podLabels",
-        "nodeinit.securityContext.capabilities.add",
+        "nodeinit.podSecurityContext",
+        "nodeinit.resources",
+        "nodeinit.securityContext",
         "nodeinit.tolerations",
-        "operator.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution",
+        "nodeinit.updateStrategy",
+        "nonIdempotentAnnotations",
+        "operator.affinity",
         "operator.annotations",
         "operator.dashboards.annotations",
         "operator.extraArgs",
@@ -23408,32 +22771,41 @@
         "operator.extraVolumeMounts",
         "operator.extraVolumes",
         "operator.image.tag",
+        "operator.nodeSelector",
         "operator.podAnnotations",
         "operator.podDisruptionBudget",
         "operator.podLabels",
+        "operator.podSecurityContext",
         "operator.prometheus.serviceMonitor.annotations",
         "operator.prometheus.serviceMonitor.labels",
+        "operator.prometheus.serviceMonitor.metricRelabelings",
+        "operator.prometheus.serviceMonitor.relabelings",
         "operator.resources",
-        "operator.securityContext.capabilities.drop",
+        "operator.securityContext",
         "operator.tolerations",
         "operator.topologySpreadConstraints",
         "operator.unmanagedPodWatcher.intervalSeconds",
+        "operator.updateStrategy",
         "podAnnotations",
         "podLabels",
-        "preflight.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution",
+        "podSecurityContext",
+        "preflight.affinity",
         "preflight.annotations",
         "preflight.extraEnv",
         "preflight.extraVolumeMounts",
         "preflight.extraVolumes",
+        "preflight.nodeSelector",
         "preflight.podAnnotations",
         "preflight.podDisruptionBudget",
         "preflight.podLabels",
         "preflight.podSecurityContext",
         "preflight.resources",
+        "preflight.securityContext",
         "preflight.tolerations",
         "prometheus.controllerGroupMetrics",
         "prometheus.serviceMonitor.annotations",
         "prometheus.serviceMonitor.labels",
+        "prometheus.serviceMonitor.metricRelabelings",
         "prometheus.serviceMonitor.relabelings",
         "resources",
         "secretsNamespaceAnnotations",
@@ -23442,6 +22814,7 @@
         "securityContext.capabilities.ciliumAgent",
         "securityContext.capabilities.cleanCiliumState",
         "securityContext.capabilities.mountCgroup",
+        "securityContext.seLinuxOptions",
         "serviceAccounts.cilium.annotations",
         "serviceAccounts.clustermeshApiserver.annotations",
         "serviceAccounts.clustermeshcertgen.annotations",
@@ -23455,12 +22828,15 @@
         "serviceAccounts.ui.annotations",
         "serviceAccounts.ztunnel.annotations",
         "standaloneDnsProxy.annotations",
+        "standaloneDnsProxy.nodeSelector",
         "standaloneDnsProxy.tolerations",
+        "standaloneDnsProxy.updateStrategy",
         "tls.ca.cert",
         "tls.ca.key",
         "tls.caBundle.content",
         "tmpVolume",
-        "tolerations"
+        "tolerations",
+        "updateStrategy"
       ],
       "dynamic": [],
       "charts": ["<root>=cilium@1.20.6"]
@@ -23504,11 +22880,7 @@
           "remoteNodeIdentity": {}
         },
         "MTU": {},
-        "affinity": {
-          "podAntiAffinity": {
-            "requiredDuringSchedulingIgnoredDuringExecution": {}
-          }
-        },
+        "affinity": {},
         "agent": {},
         "agentNotReadyTaintKey": {},
         "aksbyocni": {
@@ -23764,11 +23136,7 @@
         "clustermesh": {
           "annotations": {},
           "apiserver": {
-            "affinity": {
-              "podAntiAffinity": {
-                "preferredDuringSchedulingIgnoredDuringExecution": {}
-              }
-            },
+            "affinity": {},
             "etcd": {
               "init": {
                 "extraArgs": {},
@@ -23777,12 +23145,7 @@
               },
               "lifecycle": {},
               "resources": {},
-              "securityContext": {
-                "allowPrivilegeEscalation": {},
-                "capabilities": {
-                  "drop": {}
-                }
-              },
+              "securityContext": {},
               "storageMedium": {}
             },
             "etcdQPS": {},
@@ -23810,12 +23173,7 @@
               "lifecycle": {},
               "readinessProbe": {},
               "resources": {},
-              "securityContext": {
-                "allowPrivilegeEscalation": {},
-                "capabilities": {
-                  "drop": {}
-                }
-              }
+              "securityContext": {}
             },
             "lifecycle": {},
             "metrics": {
@@ -23853,30 +23211,16 @@
                 "scrapeTimeout": {}
               }
             },
-            "nodeSelector": {
-              "kubernetes": {
-                "io/os": {}
-              }
-            },
+            "nodeSelector": {},
             "podAnnotations": {},
             "podDisruptionBudget": {},
             "podLabels": {},
-            "podSecurityContext": {
-              "fsGroup": {},
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {}
-            },
+            "podSecurityContext": {},
             "priorityClassName": {},
             "readinessProbe": {},
             "replicas": {},
             "resources": {},
-            "securityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              }
-            },
+            "securityContext": {},
             "service": {
               "annotations": {},
               "enableSessionAffinity": {},
@@ -23920,13 +23264,7 @@
             },
             "tolerations": {},
             "topologySpreadConstraints": {},
-            "updateStrategy": {
-              "rollingUpdate": {
-                "maxSurge": {},
-                "maxUnavailable": {}
-              },
-              "type": {}
-            }
+            "updateStrategy": {}
           },
           "cacheTTL": {},
           "config": {
@@ -23984,16 +23322,7 @@
           "iptablesRemoveAWSRules": {},
           "logFile": {},
           "readCniConf": {},
-          "resources": {
-            "limits": {
-              "cpu": {},
-              "memory": {}
-            },
-            "requests": {
-              "cpu": {},
-              "memory": {}
-            }
-          },
+          "resources": {},
           "uninstall": {}
         },
         "commonLabels": {},
@@ -24116,11 +23445,7 @@
               "useDigest": {}
             },
             "minReadySeconds": {},
-            "nodeSelector": {
-              "kubernetes": {
-                "io/os": {}
-              }
-            },
+            "nodeSelector": {},
             "podAnnotations": {},
             "podLabels": {},
             "priorityClassName": {},
@@ -24129,24 +23454,13 @@
               "initialDelaySeconds": {},
               "periodSeconds": {}
             },
-            "resources": {
-              "requests": {
-                "cpu": {},
-                "memory": {}
-              }
-            },
+            "resources": {},
             "secrets": {
               "bootstrapRootCert": {}
             },
             "terminationGracePeriodSeconds": {},
             "tolerations": {},
-            "updateStrategy": {
-              "rollingUpdate": {
-                "maxSurge": {},
-                "maxUnavailable": {}
-              },
-              "type": {}
-            }
+            "updateStrategy": {}
           }
         },
         "endpointHealthChecking": {
@@ -24182,19 +23496,7 @@
           "subnetTagsFilter": {}
         },
         "envoy": {
-          "affinity": {
-            "nodeAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {
-                "nodeSelectorTerms": {}
-              }
-            },
-            "podAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {}
-            },
-            "podAntiAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {}
-            }
-          },
+          "affinity": {},
           "annotations": {},
           "baseID": {},
           "bootstrapConfigMap": {},
@@ -24253,18 +23555,10 @@
           "nodeLocality": {
             "enabled": {}
           },
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "podAnnotations": {},
           "podLabels": {},
-          "podSecurityContext": {
-            "appArmorProfile": {
-              "type": {}
-            }
-          },
+          "podSecurityContext": {},
           "policyRestoreTimeoutDuration": {},
           "priorityClassName": {},
           "prometheus": {
@@ -24295,10 +23589,7 @@
               "keepCapNetBindService": {}
             },
             "privileged": {},
-            "seLinuxOptions": {
-              "level": {},
-              "type": {}
-            }
+            "seLinuxOptions": {}
           },
           "startupProbe": {
             "enabled": {},
@@ -24310,12 +23601,7 @@
           "streamIdleTimeoutDurationSeconds": {},
           "terminationGracePeriodSeconds": {},
           "tolerations": {},
-          "updateStrategy": {
-            "rollingUpdate": {
-              "maxUnavailable": {}
-            },
-            "type": {}
-          },
+          "updateStrategy": {},
           "useOriginalSourceAddress": {},
           "xdsMode": {},
           "xffNumTrustedHopsL7PolicyEgress": {},
@@ -24487,11 +23773,7 @@
             }
           },
           "relay": {
-            "affinity": {
-              "podAffinity": {
-                "requiredDuringSchedulingIgnoredDuringExecution": {}
-              }
-            },
+            "affinity": {},
             "annotations": {},
             "enabled": {},
             "extraEnv": {},
@@ -24515,20 +23797,11 @@
               "format": {},
               "level": {}
             },
-            "nodeSelector": {
-              "kubernetes": {
-                "io/os": {}
-              }
-            },
+            "nodeSelector": {},
             "podAnnotations": {},
             "podDisruptionBudget": {},
             "podLabels": {},
-            "podSecurityContext": {
-              "fsGroup": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "podSecurityContext": {},
             "pprof": {
               "address": {},
               "blockProfileRate": {},
@@ -24555,19 +23828,7 @@
             "resources": {},
             "retryTimeout": {},
             "rollOutPods": {},
-            "securityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {},
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "securityContext": {},
             "service": {
               "nodePort": {},
               "type": {}
@@ -24595,12 +23856,7 @@
             },
             "tolerations": {},
             "topologySpreadConstraints": {},
-            "updateStrategy": {
-              "rollingUpdate": {
-                "maxUnavailable": {}
-              },
-              "type": {}
-            }
+            "updateStrategy": {}
           },
           "skipUnknownCGroupIDs": {},
           "socketPath": {},
@@ -24639,12 +23895,7 @@
                 "useDigest": {}
               },
               "resources": {},
-              "securityContext": {
-                "allowPrivilegeEscalation": {},
-                "capabilities": {
-                  "drop": {}
-                }
-              }
+              "securityContext": {}
             },
             "baseUrl": {},
             "enabled": {},
@@ -24661,12 +23912,7 @@
                 "useDigest": {}
               },
               "resources": {},
-              "securityContext": {
-                "allowPrivilegeEscalation": {},
-                "capabilities": {
-                  "drop": {}
-                }
-              },
+              "securityContext": {},
               "server": {
                 "ipv6": {
                   "enabled": {}
@@ -24682,11 +23928,7 @@
               "tls": {}
             },
             "labels": {},
-            "nodeSelector": {
-              "kubernetes": {
-                "io/os": {}
-              }
-            },
+            "nodeSelector": {},
             "podAnnotations": {},
             "podDisruptionBudget": {},
             "podLabels": {},
@@ -24724,12 +23966,7 @@
             "tmpVolume": {},
             "tolerations": {},
             "topologySpreadConstraints": {},
-            "updateStrategy": {
-              "rollingUpdate": {
-                "maxUnavailable": {}
-              },
-              "type": {}
-            }
+            "updateStrategy": {}
           }
         },
         "identityAllocationMode": {},
@@ -24929,11 +24166,7 @@
           "enableHealthCheckLoadBalancerIP": {},
           "range": {}
         },
-        "nodeSelector": {
-          "kubernetes": {
-            "io/os": {}
-          }
-        },
+        "nodeSelector": {},
         "nodeSelectorLabels": {},
         "nodeinit": {
           "affinity": {},
@@ -24952,18 +24185,10 @@
             "useDigest": {}
           },
           "minReadySeconds": {},
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "podAnnotations": {},
           "podLabels": {},
-          "podSecurityContext": {
-            "appArmorProfile": {
-              "type": {}
-            }
-          },
+          "podSecurityContext": {},
           "prestop": {
             "postScript": {},
             "preScript": {}
@@ -24971,41 +24196,20 @@
           "priorityClassName": {},
           "reconfigureKubelet": {},
           "removeCbrBridge": {},
-          "resources": {
-            "requests": {
-              "cpu": {},
-              "memory": {}
-            }
-          },
+          "resources": {},
           "revertReconfigureKubelet": {},
-          "securityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "add": {}
-            },
-            "privileged": {},
-            "seLinuxOptions": {
-              "level": {},
-              "type": {}
-            }
-          },
+          "securityContext": {},
           "startup": {
             "postScript": {},
             "preScript": {}
           },
           "tolerations": {},
-          "updateStrategy": {
-            "type": {}
-          },
+          "updateStrategy": {},
           "waitForCloudInit": {}
         },
         "nonIdempotentAnnotations": {},
         "operator": {
-          "affinity": {
-            "podAntiAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {}
-            }
-          },
+          "affinity": {},
           "annotations": {},
           "dashboards": {
             "annotations": {},
@@ -25039,19 +24243,11 @@
             "useDigest": {}
           },
           "nodeGCInterval": {},
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "podAnnotations": {},
           "podDisruptionBudget": {},
           "podLabels": {},
-          "podSecurityContext": {
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "podSecurityContext": {},
           "pprof": {
             "address": {},
             "blockProfileRate": {},
@@ -25089,12 +24285,7 @@
           "replicas": {},
           "resources": {},
           "rollOutPods": {},
-          "securityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            }
-          },
+          "securityContext": {},
           "setNodeNetworkStatus": {},
           "setNodeTaints": {},
           "skipCRDCreation": {},
@@ -25105,13 +24296,7 @@
             "restart": {},
             "selector": {}
           },
-          "updateStrategy": {
-            "rollingUpdate": {
-              "maxSurge": {},
-              "maxUnavailable": {}
-            },
-            "type": {}
-          }
+          "updateStrategy": {}
         },
         "pmtuDiscovery": {
           "enabled": {},
@@ -25119,14 +24304,7 @@
         },
         "podAnnotations": {},
         "podLabels": {},
-        "podSecurityContext": {
-          "appArmorProfile": {
-            "type": {}
-          },
-          "seccompProfile": {
-            "type": {}
-          }
-        },
+        "podSecurityContext": {},
         "policyAuditMode": {},
         "policyCIDRMatchMode": {},
         "policyDenyResponse": {},
@@ -25140,11 +24318,7 @@
         },
         "preferIpv6": {},
         "preflight": {
-          "affinity": {
-            "podAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {}
-            }
-          },
+          "affinity": {},
           "annotations": {},
           "enabled": {},
           "envoy": {
@@ -25168,11 +24342,7 @@
             "tag": {},
             "useDigest": {}
           },
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "podAnnotations": {},
           "podDisruptionBudget": {},
           "podLabels": {},
@@ -25183,9 +24353,7 @@
             "periodSeconds": {}
           },
           "resources": {},
-          "securityContext": {
-            "allowPrivilegeEscalation": {}
-          },
+          "securityContext": {},
           "terminationGracePeriodSeconds": {},
           "tolerations": {},
           "updateStrategy": {
@@ -25253,10 +24421,7 @@
             "mountCgroup": {}
           },
           "privileged": {},
-          "seLinuxOptions": {
-            "level": {},
-            "type": {}
-          }
+          "seLinuxOptions": {}
         },
         "serviceAccounts": {
           "cilium": {
@@ -25352,21 +24517,11 @@
             "useDigest": {}
           },
           "minReadySeconds": {},
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "rollOutPods": {},
           "serverPort": {},
           "tolerations": {},
-          "updateStrategy": {
-            "rollingUpdate": {
-              "maxSurge": {},
-              "maxUnavailable": {}
-            },
-            "type": {}
-          }
+          "updateStrategy": {}
         },
         "startupProbe": {
           "failureThreshold": {},
@@ -25407,12 +24562,7 @@
         "tunnelProtocol": {},
         "tunnelSourcePortRange": {},
         "underlayProtocol": {},
-        "updateStrategy": {
-          "rollingUpdate": {
-            "maxUnavailable": {}
-          },
-          "type": {}
-        },
+        "updateStrategy": {},
         "upgradeCompatibility": {},
         "vtep": {
           "cidr": {},
@@ -25427,7 +24577,7 @@
         }
       },
       "open": [
-        "affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution",
+        "affinity",
         "alibabacloud.nodeSpec.securityGroupTags",
         "alibabacloud.nodeSpec.securityGroups",
         "alibabacloud.nodeSpec.vSwitchTags",
@@ -25465,13 +24615,13 @@
         "cgroup.autoMount.resources",
         "ciliumEndpointSlice.rateLimits",
         "clustermesh.annotations",
-        "clustermesh.apiserver.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution",
+        "clustermesh.apiserver.affinity",
         "clustermesh.apiserver.etcd.init.extraArgs",
         "clustermesh.apiserver.etcd.init.extraEnv",
         "clustermesh.apiserver.etcd.init.resources",
         "clustermesh.apiserver.etcd.lifecycle",
         "clustermesh.apiserver.etcd.resources",
-        "clustermesh.apiserver.etcd.securityContext.capabilities.drop",
+        "clustermesh.apiserver.etcd.securityContext",
         "clustermesh.apiserver.extraArgs",
         "clustermesh.apiserver.extraEnv",
         "clustermesh.apiserver.extraVolumeMounts",
@@ -25482,16 +24632,24 @@
         "clustermesh.apiserver.kvstoremesh.lifecycle",
         "clustermesh.apiserver.kvstoremesh.readinessProbe",
         "clustermesh.apiserver.kvstoremesh.resources",
-        "clustermesh.apiserver.kvstoremesh.securityContext.capabilities.drop",
+        "clustermesh.apiserver.kvstoremesh.securityContext",
         "clustermesh.apiserver.lifecycle",
         "clustermesh.apiserver.metrics.serviceMonitor.annotations",
+        "clustermesh.apiserver.metrics.serviceMonitor.etcd.metricRelabelings",
+        "clustermesh.apiserver.metrics.serviceMonitor.etcd.relabelings",
+        "clustermesh.apiserver.metrics.serviceMonitor.kvstoremesh.metricRelabelings",
+        "clustermesh.apiserver.metrics.serviceMonitor.kvstoremesh.relabelings",
         "clustermesh.apiserver.metrics.serviceMonitor.labels",
+        "clustermesh.apiserver.metrics.serviceMonitor.metricRelabelings",
+        "clustermesh.apiserver.metrics.serviceMonitor.relabelings",
+        "clustermesh.apiserver.nodeSelector",
         "clustermesh.apiserver.podAnnotations",
         "clustermesh.apiserver.podDisruptionBudget",
         "clustermesh.apiserver.podLabels",
+        "clustermesh.apiserver.podSecurityContext",
         "clustermesh.apiserver.readinessProbe",
         "clustermesh.apiserver.resources",
-        "clustermesh.apiserver.securityContext.capabilities.drop",
+        "clustermesh.apiserver.securityContext",
         "clustermesh.apiserver.service.annotations",
         "clustermesh.apiserver.service.labels",
         "clustermesh.apiserver.service.loadBalancerSourceRanges",
@@ -25502,6 +24660,7 @@
         "clustermesh.apiserver.tls.auto.subject",
         "clustermesh.apiserver.tolerations",
         "clustermesh.apiserver.topologySpreadConstraints",
+        "clustermesh.apiserver.updateStrategy",
         "clustermesh.config.clusters",
         "clustermesh.mcsapi.corednsAutoConfigure.affinity",
         "clustermesh.mcsapi.corednsAutoConfigure.annotations",
@@ -25513,6 +24672,7 @@
         "clustermesh.mcsapi.corednsAutoConfigure.resources",
         "clustermesh.mcsapi.corednsAutoConfigure.tolerations",
         "cni.chainingMode",
+        "cni.resources",
         "commonLabels",
         "configDriftDetection.ignoredKeys",
         "dashboards.annotations",
@@ -25521,9 +24681,12 @@
         "encryption.ztunnel.extraEnv",
         "encryption.ztunnel.extraVolumeMounts",
         "encryption.ztunnel.extraVolumes",
+        "encryption.ztunnel.nodeSelector",
         "encryption.ztunnel.podAnnotations",
         "encryption.ztunnel.podLabels",
+        "encryption.ztunnel.resources",
         "encryption.ztunnel.tolerations",
+        "encryption.ztunnel.updateStrategy",
         "eni.eniTags",
         "eni.gcTags",
         "eni.instanceTagsFilter",
@@ -25534,9 +24697,7 @@
         "eni.nodeSpec.subnetTags",
         "eni.subnetIDsFilter",
         "eni.subnetTagsFilter",
-        "envoy.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms",
-        "envoy.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution",
-        "envoy.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution",
+        "envoy.affinity",
         "envoy.annotations",
         "envoy.extraArgs",
         "envoy.extraContainers",
@@ -25546,14 +24707,19 @@
         "envoy.extraVolumes",
         "envoy.initContainers",
         "envoy.log.format_json",
+        "envoy.nodeSelector",
         "envoy.podAnnotations",
         "envoy.podLabels",
+        "envoy.podSecurityContext",
         "envoy.prometheus.serviceMonitor.annotations",
         "envoy.prometheus.serviceMonitor.labels",
+        "envoy.prometheus.serviceMonitor.metricRelabelings",
         "envoy.prometheus.serviceMonitor.relabelings",
         "envoy.resources",
         "envoy.securityContext.capabilities.envoy",
+        "envoy.securityContext.seLinuxOptions",
         "envoy.tolerations",
+        "envoy.updateStrategy",
         "etcd.endpoints",
         "extraArgs",
         "extraConfig",
@@ -25577,6 +24743,7 @@
         "hubble.metrics.serviceAnnotations",
         "hubble.metrics.serviceMonitor.annotations",
         "hubble.metrics.serviceMonitor.labels",
+        "hubble.metrics.serviceMonitor.metricRelabelings",
         "hubble.metrics.serviceMonitor.relabelings",
         "hubble.metrics.serviceMonitor.tlsConfig",
         "hubble.metrics.tls.server.extraDnsNames",
@@ -25584,22 +24751,27 @@
         "hubble.peerService.servicePort",
         "hubble.redact.http.headers.allow",
         "hubble.redact.http.headers.deny",
-        "hubble.relay.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution",
+        "hubble.relay.affinity",
         "hubble.relay.annotations",
         "hubble.relay.extraEnv",
         "hubble.relay.extraVolumeMounts",
         "hubble.relay.extraVolumes",
+        "hubble.relay.nodeSelector",
         "hubble.relay.podAnnotations",
         "hubble.relay.podDisruptionBudget",
         "hubble.relay.podLabels",
+        "hubble.relay.podSecurityContext",
         "hubble.relay.prometheus.serviceMonitor.annotations",
         "hubble.relay.prometheus.serviceMonitor.labels",
+        "hubble.relay.prometheus.serviceMonitor.metricRelabelings",
+        "hubble.relay.prometheus.serviceMonitor.relabelings",
         "hubble.relay.resources",
-        "hubble.relay.securityContext.capabilities.drop",
+        "hubble.relay.securityContext",
         "hubble.relay.tls.server.extraDnsNames",
         "hubble.relay.tls.server.extraIpAddresses",
         "hubble.relay.tolerations",
         "hubble.relay.topologySpreadConstraints",
+        "hubble.relay.updateStrategy",
         "hubble.tls.auto.certManagerIssuerRef",
         "hubble.tls.auto.privateKey",
         "hubble.tls.auto.subject",
@@ -25611,18 +24783,19 @@
         "hubble.ui.backend.extraVolumeMounts",
         "hubble.ui.backend.extraVolumes",
         "hubble.ui.backend.resources",
-        "hubble.ui.backend.securityContext.capabilities.drop",
+        "hubble.ui.backend.securityContext",
         "hubble.ui.baseUrl",
         "hubble.ui.frontend.extraEnv",
         "hubble.ui.frontend.extraVolumeMounts",
         "hubble.ui.frontend.extraVolumes",
         "hubble.ui.frontend.resources",
-        "hubble.ui.frontend.securityContext.capabilities.drop",
+        "hubble.ui.frontend.securityContext",
         "hubble.ui.ingress.annotations",
         "hubble.ui.ingress.hosts",
         "hubble.ui.ingress.labels",
         "hubble.ui.ingress.tls",
         "hubble.ui.labels",
+        "hubble.ui.nodeSelector",
         "hubble.ui.podAnnotations",
         "hubble.ui.podDisruptionBudget",
         "hubble.ui.podLabels",
@@ -25632,6 +24805,7 @@
         "hubble.ui.tmpVolume",
         "hubble.ui.tolerations",
         "hubble.ui.topologySpreadConstraints",
+        "hubble.ui.updateStrategy",
         "imagePullSecrets",
         "ingressController.hostNetwork.nodes.matchLabels",
         "ingressController.ingressLBAnnotationPrefixes",
@@ -25647,16 +24821,23 @@
         "logOptions",
         "maglev",
         "monitor.eventTypes",
+        "monitor.resources",
+        "nodeSelector",
         "nodeinit.affinity",
         "nodeinit.annotations",
         "nodeinit.extraEnv",
         "nodeinit.extraVolumeMounts",
         "nodeinit.extraVolumes",
+        "nodeinit.nodeSelector",
         "nodeinit.podAnnotations",
         "nodeinit.podLabels",
-        "nodeinit.securityContext.capabilities.add",
+        "nodeinit.podSecurityContext",
+        "nodeinit.resources",
+        "nodeinit.securityContext",
         "nodeinit.tolerations",
-        "operator.affinity.podAntiAffinity.requiredDuringSchedulingIgnoredDuringExecution",
+        "nodeinit.updateStrategy",
+        "nonIdempotentAnnotations",
+        "operator.affinity",
         "operator.annotations",
         "operator.dashboards.annotations",
         "operator.extraArgs",
@@ -25665,32 +24846,41 @@
         "operator.extraVolumeMounts",
         "operator.extraVolumes",
         "operator.image.tag",
+        "operator.nodeSelector",
         "operator.podAnnotations",
         "operator.podDisruptionBudget",
         "operator.podLabels",
+        "operator.podSecurityContext",
         "operator.prometheus.serviceMonitor.annotations",
         "operator.prometheus.serviceMonitor.labels",
+        "operator.prometheus.serviceMonitor.metricRelabelings",
+        "operator.prometheus.serviceMonitor.relabelings",
         "operator.resources",
-        "operator.securityContext.capabilities.drop",
+        "operator.securityContext",
         "operator.tolerations",
         "operator.topologySpreadConstraints",
         "operator.unmanagedPodWatcher.intervalSeconds",
+        "operator.updateStrategy",
         "podAnnotations",
         "podLabels",
-        "preflight.affinity.podAffinity.requiredDuringSchedulingIgnoredDuringExecution",
+        "podSecurityContext",
+        "preflight.affinity",
         "preflight.annotations",
         "preflight.extraEnv",
         "preflight.extraVolumeMounts",
         "preflight.extraVolumes",
+        "preflight.nodeSelector",
         "preflight.podAnnotations",
         "preflight.podDisruptionBudget",
         "preflight.podLabels",
         "preflight.podSecurityContext",
         "preflight.resources",
+        "preflight.securityContext",
         "preflight.tolerations",
         "prometheus.controllerGroupMetrics",
         "prometheus.serviceMonitor.annotations",
         "prometheus.serviceMonitor.labels",
+        "prometheus.serviceMonitor.metricRelabelings",
         "prometheus.serviceMonitor.relabelings",
         "resources",
         "secretsNamespaceAnnotations",
@@ -25699,6 +24889,7 @@
         "securityContext.capabilities.ciliumAgent",
         "securityContext.capabilities.cleanCiliumState",
         "securityContext.capabilities.mountCgroup",
+        "securityContext.seLinuxOptions",
         "serviceAccounts.cilium.annotations",
         "serviceAccounts.clustermeshApiserver.annotations",
         "serviceAccounts.clustermeshcertgen.annotations",
@@ -25712,12 +24903,15 @@
         "serviceAccounts.ui.annotations",
         "serviceAccounts.ztunnel.annotations",
         "standaloneDnsProxy.annotations",
+        "standaloneDnsProxy.nodeSelector",
         "standaloneDnsProxy.tolerations",
+        "standaloneDnsProxy.updateStrategy",
         "tls.ca.cert",
         "tls.ca.key",
         "tls.caBundle.content",
         "tmpVolume",
-        "tolerations"
+        "tolerations",
+        "updateStrategy"
       ],
       "dynamic": [],
       "charts": ["<root>=cilium@1.20.6"]
@@ -26568,11 +25762,7 @@
         },
         "imagePullSecrets": {},
         "master": {
-          "affinity": {
-            "nodeAffinity": {
-              "preferredDuringSchedulingIgnoredDuringExecution": {}
-            }
-          },
+          "affinity": {},
           "annotations": {},
           "config": {},
           "denyLabelNs": {},
@@ -26697,11 +25887,7 @@
           },
           "tolerations": {},
           "updateInterval": {},
-          "updateStrategy": {
-            "rollingUpdate": {
-              "maxUnavailable": {}
-            }
-          },
+          "updateStrategy": {},
           "watchNamespace": {}
         },
         "worker": {
@@ -26753,11 +25939,7 @@
             "name": {}
           },
           "tolerations": {},
-          "updateStrategy": {
-            "rollingUpdate": {
-              "maxUnavailable": {}
-            }
-          }
+          "updateStrategy": {}
         }
       },
       "open": [
@@ -26779,7 +25961,7 @@
         "gc.tolerations",
         "global",
         "imagePullSecrets",
-        "master.affinity.nodeAffinity.preferredDuringSchedulingIgnoredDuringExecution",
+        "master.affinity",
         "master.annotations",
         "master.config",
         "master.denyLabelNs",
@@ -26814,6 +25996,7 @@
         "topologyUpdater.securityContext",
         "topologyUpdater.serviceAccount.annotations",
         "topologyUpdater.tolerations",
+        "topologyUpdater.updateStrategy",
         "worker.affinity",
         "worker.annotations",
         "worker.config",
@@ -26830,7 +26013,8 @@
         "worker.resources",
         "worker.securityContext",
         "worker.serviceAccount.annotations",
-        "worker.tolerations"
+        "worker.tolerations",
+        "worker.updateStrategy"
       ],
       "dynamic": [],
       "charts": ["<root>=node-feature-discovery@0.20.1"]
@@ -28967,9 +28151,7 @@
             "maxAllowed": {},
             "minAllowed": {},
             "recommenders": {},
-            "updatePolicy": {
-              "updateMode": {}
-            }
+            "updatePolicy": {}
           }
         },
         "cleanPrometheusOperatorObjectNames": {},
@@ -28999,13 +28181,7 @@
             "affinity": {},
             "annotations": {},
             "automountServiceAccountToken": {},
-            "containerSecurityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {}
-            },
+            "containerSecurityContext": {},
             "enabled": {},
             "env": {},
             "extraVolumeMounts": {},
@@ -29028,22 +28204,10 @@
               }
             },
             "labels": {},
-            "nodeSelector": {
-              "kubernetes": {
-                "io/os": {}
-              }
-            },
+            "nodeSelector": {},
             "podAnnotations": {},
             "podLabels": {},
-            "podSecurityContext": {
-              "fsGroup": {},
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "podSecurityContext": {},
             "resources": {},
             "serviceAccount": {
               "annotations": {},
@@ -29226,17 +28390,7 @@
           },
           "command": {},
           "configMapAnnotations": {},
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "privileged": {},
-            "readOnlyRootFilesystem": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "containerSecurityContext": {},
           "createConfigmap": {},
           "dashboardProviders": {},
           "dashboards": {},
@@ -29249,9 +28403,7 @@
           "defaultDashboardsTimezone": {},
           "defaultShellOptions": {},
           "deleteDatasources": {},
-          "deploymentStrategy": {
-            "type": {}
-          },
+          "deploymentStrategy": {},
           "dnsConfig": {},
           "dnsPolicy": {},
           "downloadDashboards": {
@@ -29259,16 +28411,7 @@
             "envFromSecret": {},
             "envValueFrom": {},
             "resources": {},
-            "securityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            }
+            "securityContext": {}
           },
           "downloadDashboardsImage": {
             "pullPolicy": {},
@@ -29359,18 +28502,7 @@
               "targetMemory": {}
             },
             "command": {},
-            "containerSecurityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "privileged": {},
-              "readOnlyRootFilesystem": {},
-              "runAsNonRoot": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "containerSecurityContext": {},
             "deploymentStrategy": {},
             "dnsConfig": {},
             "dnsPolicy": {},
@@ -29413,14 +28545,7 @@
             "resources": {},
             "revisionHistoryLimit": {},
             "schedulerName": {},
-            "securityContext": {
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "securityContext": {},
             "serverURL": {},
             "service": {
               "annotations": {},
@@ -29476,18 +28601,7 @@
               "tag": {}
             },
             "resources": {},
-            "securityContext": {
-              "capabilities": {
-                "add": {},
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {},
-              "runAsNonRoot": {},
-              "runAsUser": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            }
+            "securityContext": {}
           },
           "labels": {},
           "ldap": {
@@ -29497,15 +28611,7 @@
           },
           "lifecycleHooks": {},
           "listenerSet": {},
-          "livenessProbe": {
-            "failureThreshold": {},
-            "httpGet": {
-              "path": {},
-              "port": {}
-            },
-            "initialDelaySeconds": {},
-            "timeoutSeconds": {}
-          },
+          "livenessProbe": {},
           "name": {},
           "nameOverride": {},
           "namespaceOverride": {},
@@ -29570,23 +28676,13 @@
             "useExistingClusterRole": {},
             "useExistingRole": {}
           },
-          "readinessProbe": {
-            "httpGet": {
-              "path": {},
-              "port": {}
-            }
-          },
+          "readinessProbe": {},
           "replicas": {},
           "resources": {},
           "revisionHistoryLimit": {},
           "route": {},
           "schedulerName": {},
-          "securityContext": {
-            "fsGroup": {},
-            "runAsGroup": {},
-            "runAsNonRoot": {},
-            "runAsUser": {}
-          },
+          "securityContext": {},
           "service": {
             "annotations": {},
             "appProtocol": {},
@@ -29648,17 +28744,7 @@
           },
           "startupProbe": {},
           "testFramework": {
-            "containerSecurityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "privileged": {},
-              "readOnlyRootFilesystem": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            },
+            "containerSecurityContext": {},
             "enabled": {},
             "hookType": {},
             "image": {
@@ -29668,14 +28754,7 @@
             },
             "imagePullPolicy": {},
             "resources": {},
-            "securityContext": {
-              "runAsGroup": {},
-              "runAsNonRoot": {},
-              "runAsUser": {},
-              "seccompProfile": {
-                "type": {}
-              }
-            }
+            "securityContext": {}
           },
           "tolerations": {},
           "topologySpreadConstraints": {},
@@ -29776,11 +28855,7 @@
             "ingress": {},
             "podSelector": {}
           },
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "podAnnotations": {},
           "podDisruptionBudget": {},
           "podLabels": {},
@@ -29887,16 +28962,7 @@
           "enabled": {},
           "jobNameOverride": {},
           "serviceMonitor": {},
-          "tlsConfig": {
-            "ca": {
-              "configMap": {
-                "key": {},
-                "name": {}
-              }
-            },
-            "insecureSkipVerify": {},
-            "serverName": {}
-          }
+          "tlsConfig": {}
         },
         "kubeControllerManager": {
           "enabled": {},
@@ -30324,25 +29390,14 @@
             "maxAllowed": {},
             "minAllowed": {},
             "recommenders": {},
-            "updatePolicy": {
-              "updateMode": {}
-            }
+            "updatePolicy": {}
           }
         },
         "prometheus-node-exporter": {
           "affinity": {},
           "commonLabels": {},
           "configmaps": {},
-          "containerSecurityContext": {
-            "allowPrivilegeEscalation": {},
-            "capabilities": {
-              "drop": {}
-            },
-            "readOnlyRootFilesystem": {},
-            "seccompProfile": {
-              "type": {}
-            }
-          },
+          "containerSecurityContext": {},
           "daemonsetAnnotations": {},
           "defaultArgs": {},
           "dnsConfig": {},
@@ -30426,11 +29481,7 @@
             "enabled": {},
             "ingress": {}
           },
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "permissionInitContainer": {
             "extraCommands": {},
             "fixes": {},
@@ -30443,13 +29494,7 @@
             },
             "securityContext": {}
           },
-          "podAnnotations": {
-            "cluster-autoscaler": {
-              "kubernetes": {
-                "io/safe-to-evict": {}
-              }
-            }
-          },
+          "podAnnotations": {},
           "podLabels": {},
           "priorityClassName": {},
           "prometheus": {
@@ -30478,12 +29523,7 @@
           "restartPolicy": {},
           "revisionHistoryLimit": {},
           "secrets": {},
-          "securityContext": {
-            "fsGroup": {},
-            "runAsGroup": {},
-            "runAsNonRoot": {},
-            "runAsUser": {}
-          },
+          "securityContext": {},
           "service": {
             "annotations": {},
             "clusterIP": {},
@@ -30529,12 +29569,7 @@
             "volumeName": {}
           },
           "tolerations": {},
-          "updateStrategy": {
-            "rollingUpdate": {
-              "maxUnavailable": {}
-            },
-            "type": {}
-          },
+          "updateStrategy": {},
           "version": {},
           "verticalPodAutoscaler": {
             "controlledResources": {},
@@ -30587,18 +29622,8 @@
           },
           "nameOverride": {},
           "namespaceOverride": {},
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
-          "podAnnotations": {
-            "cluster-autoscaler": {
-              "kubernetes": {
-                "io/safe-to-evict": {}
-              }
-            }
-          },
+          "nodeSelector": {},
+          "podAnnotations": {},
           "podLabels": {},
           "priorityClassName": {},
           "prometheus": {
@@ -30623,12 +29648,7 @@
           "releaseLabel": {},
           "resources": {},
           "secrets": {},
-          "securityContext": {
-            "windowsOptions": {
-              "hostProcess": {},
-              "runAsUserName": {}
-            }
-          },
+          "securityContext": {},
           "service": {
             "annotations": {},
             "nodePort": {},
@@ -30647,12 +29667,7 @@
           "sidecarVolumeMount": {},
           "sidecars": {},
           "tolerations": {},
-          "updateStrategy": {
-            "rollingUpdate": {
-              "maxUnavailable": {}
-            },
-            "type": {}
-          }
+          "updateStrategy": {}
         },
         "prometheusOperator": {
           "admissionWebhooks": {},
@@ -30715,11 +29730,7 @@
             "flavor": {},
             "matchLabels": {}
           },
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "podAnnotations": {},
           "podDisruptionBudget": {
             "enabled": {},
@@ -30804,9 +29815,7 @@
             "maxAllowed": {},
             "minAllowed": {},
             "recommenders": {},
-            "updatePolicy": {
-              "updateMode": {}
-            }
+            "updatePolicy": {}
           }
         },
         "thanosRuler": {
@@ -31031,6 +30040,8 @@
         "alertmanager.verticalPodAutoscaler.controlledResources",
         "alertmanager.verticalPodAutoscaler.maxAllowed",
         "alertmanager.verticalPodAutoscaler.minAllowed",
+        "alertmanager.verticalPodAutoscaler.recommenders",
+        "alertmanager.verticalPodAutoscaler.updatePolicy",
         "commonLabels",
         "coreDns.service.ipDualStack.ipFamilies",
         "coreDns.service.selector",
@@ -31038,13 +30049,15 @@
         "crds.global.imageRegistry",
         "crds.upgradeJob.affinity",
         "crds.upgradeJob.annotations",
-        "crds.upgradeJob.containerSecurityContext.capabilities.drop",
+        "crds.upgradeJob.containerSecurityContext",
         "crds.upgradeJob.env",
         "crds.upgradeJob.extraVolumeMounts",
         "crds.upgradeJob.extraVolumes",
         "crds.upgradeJob.labels",
+        "crds.upgradeJob.nodeSelector",
         "crds.upgradeJob.podAnnotations",
         "crds.upgradeJob.podLabels",
+        "crds.upgradeJob.podSecurityContext",
         "crds.upgradeJob.resources",
         "crds.upgradeJob.serviceAccount.annotations",
         "crds.upgradeJob.serviceAccount.labels",
@@ -31089,10 +30102,15 @@
         "defaultRules.additionalRuleGroupLabels.configReloaders",
         "defaultRules.additionalRuleGroupLabels.etcd",
         "defaultRules.additionalRuleGroupLabels.general",
+        "defaultRules.additionalRuleGroupLabels.k8sContainerCpuLimits",
+        "defaultRules.additionalRuleGroupLabels.k8sContainerCpuRequests",
         "defaultRules.additionalRuleGroupLabels.k8sContainerCpuUsageSecondsTotal",
         "defaultRules.additionalRuleGroupLabels.k8sContainerMemoryCache",
+        "defaultRules.additionalRuleGroupLabels.k8sContainerMemoryLimits",
+        "defaultRules.additionalRuleGroupLabels.k8sContainerMemoryRequests",
         "defaultRules.additionalRuleGroupLabels.k8sContainerMemoryRss",
         "defaultRules.additionalRuleGroupLabels.k8sContainerMemorySwap",
+        "defaultRules.additionalRuleGroupLabels.k8sContainerMemoryWorkingSetBytes",
         "defaultRules.additionalRuleGroupLabels.k8sContainerResource",
         "defaultRules.additionalRuleGroupLabels.k8sPodOwner",
         "defaultRules.additionalRuleGroupLabels.kubeApiserverAvailability",
@@ -31117,6 +30135,7 @@
         "defaultRules.additionalRuleGroupLabels.nodeExporterRecording",
         "defaultRules.additionalRuleGroupLabels.prometheus",
         "defaultRules.additionalRuleGroupLabels.prometheusOperator",
+        "defaultRules.additionalRuleGroupLabels.windows",
         "defaultRules.additionalRuleLabels",
         "defaultRules.annotations",
         "defaultRules.appNamespacesOperator",
@@ -31129,18 +30148,21 @@
         "grafana.admin.existingSecret",
         "grafana.affinity",
         "grafana.alerting",
+        "grafana.annotations",
         "grafana.autoscaling.behavior",
-        "grafana.containerSecurityContext.capabilities.drop",
+        "grafana.configMapAnnotations",
+        "grafana.containerSecurityContext",
         "grafana.dashboardProviders",
         "grafana.dashboards",
         "grafana.dashboardsConfigMaps",
         "grafana.datasources",
         "grafana.deleteDatasources",
+        "grafana.deploymentStrategy",
         "grafana.dnsConfig",
         "grafana.downloadDashboards.env",
         "grafana.downloadDashboards.envValueFrom",
         "grafana.downloadDashboards.resources",
-        "grafana.downloadDashboards.securityContext.capabilities.drop",
+        "grafana.downloadDashboards.securityContext",
         "grafana.env",
         "grafana.envFromConfigMaps",
         "grafana.envFromSecret",
@@ -31149,6 +30171,7 @@
         "grafana.envValueFrom",
         "grafana.extraConfigmapMounts",
         "grafana.extraContainerVolumes",
+        "grafana.extraContainers",
         "grafana.extraEmptyDirMounts",
         "grafana.extraExposePorts",
         "grafana.extraInitContainers",
@@ -31162,8 +30185,9 @@
         "grafana.hostAliases",
         "grafana.image.pullSecrets",
         "grafana.imageRenderer.affinity",
+        "grafana.imageRenderer.annotations",
         "grafana.imageRenderer.autoscaling.behavior",
-        "grafana.imageRenderer.containerSecurityContext.capabilities.drop",
+        "grafana.imageRenderer.containerSecurityContext",
         "grafana.imageRenderer.deploymentStrategy",
         "grafana.imageRenderer.dnsConfig",
         "grafana.imageRenderer.env",
@@ -31174,14 +30198,20 @@
         "grafana.imageRenderer.extraVolumes",
         "grafana.imageRenderer.hostAliases",
         "grafana.imageRenderer.image.pullSecrets",
+        "grafana.imageRenderer.labels",
         "grafana.imageRenderer.networkPolicy.extraIngressSelectors",
         "grafana.imageRenderer.nodeSelector",
         "grafana.imageRenderer.podAnnotations",
+        "grafana.imageRenderer.podLabels",
         "grafana.imageRenderer.readinessProbe",
         "grafana.imageRenderer.resources",
+        "grafana.imageRenderer.securityContext",
+        "grafana.imageRenderer.service.annotations",
+        "grafana.imageRenderer.service.labels",
         "grafana.imageRenderer.serviceMonitor.labels",
         "grafana.imageRenderer.serviceMonitor.namespace",
         "grafana.imageRenderer.serviceMonitor.relabelings",
+        "grafana.imageRenderer.serviceMonitor.scrapeProtocols",
         "grafana.imageRenderer.serviceMonitor.targetLabels",
         "grafana.imageRenderer.serviceMonitor.tlsConfig",
         "grafana.imageRenderer.tolerations",
@@ -31193,11 +30223,12 @@
         "grafana.ingress.pathType",
         "grafana.ingress.tls",
         "grafana.initChownData.resources",
-        "grafana.initChownData.securityContext.capabilities.add",
-        "grafana.initChownData.securityContext.capabilities.drop",
+        "grafana.initChownData.securityContext",
+        "grafana.labels",
         "grafana.ldap.config",
         "grafana.lifecycleHooks",
         "grafana.listenerSet",
+        "grafana.livenessProbe",
         "grafana.networkPolicy.egress.ports",
         "grafana.networkPolicy.egress.to",
         "grafana.networkPolicy.explicitIpBlocks",
@@ -31206,33 +30237,43 @@
         "grafana.notifiers",
         "grafana.operator",
         "grafana.persistence.accessModes",
+        "grafana.persistence.annotations",
         "grafana.persistence.extraPvcLabels",
         "grafana.persistence.finalizers",
         "grafana.persistence.persistentVolumeClaimRetentionPolicy",
+        "grafana.persistence.selectorLabels",
         "grafana.plugins",
+        "grafana.podAnnotations",
         "grafana.podDisruptionBudget",
+        "grafana.podLabels",
         "grafana.rbac.extraClusterRoleRules",
         "grafana.rbac.extraRoleRules",
         "grafana.rbac.namespaces",
+        "grafana.readinessProbe",
         "grafana.resources",
         "grafana.route",
+        "grafana.securityContext",
         "grafana.service.annotations",
+        "grafana.service.externalIPs",
         "grafana.service.ipFamilies",
         "grafana.service.labels",
         "grafana.service.loadBalancerSourceRanges",
         "grafana.service.port",
+        "grafana.serviceAccount.annotations",
         "grafana.serviceAccount.labels",
         "grafana.serviceMonitor.basicAuth",
         "grafana.serviceMonitor.labels",
         "grafana.serviceMonitor.metricRelabelings",
         "grafana.serviceMonitor.namespace",
         "grafana.serviceMonitor.relabelings",
+        "grafana.serviceMonitor.scrapeProtocols",
         "grafana.serviceMonitor.targetLabels",
         "grafana.serviceMonitor.tlsConfig",
         "grafana.sidecar",
         "grafana.startupProbe",
-        "grafana.testFramework.containerSecurityContext.capabilities.drop",
+        "grafana.testFramework.containerSecurityContext",
         "grafana.testFramework.resources",
+        "grafana.testFramework.securityContext",
         "grafana.tolerations",
         "grafana.topologySpreadConstraints",
         "grafana.verticalPodAutoscaler",
@@ -31266,6 +30307,7 @@
         "kube-state-metrics.networkPolicy.egress",
         "kube-state-metrics.networkPolicy.ingress",
         "kube-state-metrics.networkPolicy.podSelector",
+        "kube-state-metrics.nodeSelector",
         "kube-state-metrics.podAnnotations",
         "kube-state-metrics.podDisruptionBudget",
         "kube-state-metrics.podLabels",
@@ -31289,9 +30331,12 @@
         "kube-state-metrics.verticalPodAutoscaler.controlledResources",
         "kube-state-metrics.verticalPodAutoscaler.maxAllowed",
         "kube-state-metrics.verticalPodAutoscaler.minAllowed",
+        "kube-state-metrics.verticalPodAutoscaler.recommenders",
+        "kube-state-metrics.verticalPodAutoscaler.updatePolicy",
         "kube-state-metrics.volumeMounts",
         "kube-state-metrics.volumes",
         "kubeApiServer.serviceMonitor",
+        "kubeApiServer.tlsConfig",
         "kubeControllerManager.endpoints",
         "kubeControllerManager.service.ipDualStack.ipFamilies",
         "kubeControllerManager.service.selector",
@@ -31315,7 +30360,7 @@
         "prometheus-node-exporter.affinity",
         "prometheus-node-exporter.commonLabels",
         "prometheus-node-exporter.configmaps",
-        "prometheus-node-exporter.containerSecurityContext.capabilities.drop",
+        "prometheus-node-exporter.containerSecurityContext",
         "prometheus-node-exporter.daemonsetAnnotations",
         "prometheus-node-exporter.defaultArgs",
         "prometheus-node-exporter.dnsConfig",
@@ -31336,15 +30381,18 @@
         "prometheus-node-exporter.kubeRBACProxy.resources",
         "prometheus-node-exporter.livenessProbe.httpGet.httpHeaders",
         "prometheus-node-exporter.networkPolicy.ingress",
+        "prometheus-node-exporter.nodeSelector",
         "prometheus-node-exporter.permissionInitContainer.extraCommands",
         "prometheus-node-exporter.permissionInitContainer.fixes",
         "prometheus-node-exporter.permissionInitContainer.securityContext",
+        "prometheus-node-exporter.podAnnotations",
         "prometheus-node-exporter.podLabels",
         "prometheus-node-exporter.prometheus.monitor",
         "prometheus-node-exporter.prometheus.podMonitor",
         "prometheus-node-exporter.readinessProbe.httpGet.httpHeaders",
         "prometheus-node-exporter.resources",
         "prometheus-node-exporter.secrets",
+        "prometheus-node-exporter.securityContext",
         "prometheus-node-exporter.service.annotations",
         "prometheus-node-exporter.service.ipDualStack.ipFamilies",
         "prometheus-node-exporter.service.labels",
@@ -31356,9 +30404,12 @@
         "prometheus-node-exporter.tlsSecret.secretName",
         "prometheus-node-exporter.tlsSecret.volumeName",
         "prometheus-node-exporter.tolerations",
+        "prometheus-node-exporter.updateStrategy",
         "prometheus-node-exporter.verticalPodAutoscaler.controlledResources",
         "prometheus-node-exporter.verticalPodAutoscaler.maxAllowed",
         "prometheus-node-exporter.verticalPodAutoscaler.minAllowed",
+        "prometheus-node-exporter.verticalPodAutoscaler.recommenders",
+        "prometheus-node-exporter.verticalPodAutoscaler.updatePolicy",
         "prometheus-windows-exporter.affinity",
         "prometheus-windows-exporter.config",
         "prometheus-windows-exporter.configmaps",
@@ -31372,12 +30423,15 @@
         "prometheus-windows-exporter.global.imagePullSecrets",
         "prometheus-windows-exporter.imagePullSecrets",
         "prometheus-windows-exporter.livenessProbe.httpGet.httpHeaders",
+        "prometheus-windows-exporter.nodeSelector",
+        "prometheus-windows-exporter.podAnnotations",
         "prometheus-windows-exporter.podLabels",
         "prometheus-windows-exporter.prometheus.monitor",
         "prometheus-windows-exporter.prometheus.podMonitor",
         "prometheus-windows-exporter.readinessProbe.httpGet.httpHeaders",
         "prometheus-windows-exporter.resources",
         "prometheus-windows-exporter.secrets",
+        "prometheus-windows-exporter.securityContext",
         "prometheus-windows-exporter.service.annotations",
         "prometheus-windows-exporter.serviceAccount.annotations",
         "prometheus-windows-exporter.serviceAccount.imagePullSecrets",
@@ -31385,6 +30439,7 @@
         "prometheus-windows-exporter.sidecarVolumeMount",
         "prometheus-windows-exporter.sidecars",
         "prometheus-windows-exporter.tolerations",
+        "prometheus-windows-exporter.updateStrategy",
         "prometheus.additionalLabels",
         "prometheus.additionalPodMonitors",
         "prometheus.additionalRulesForClusterRole",
@@ -31502,6 +30557,8 @@
         "prometheus.verticalPodAutoscaler.controlledResources",
         "prometheus.verticalPodAutoscaler.maxAllowed",
         "prometheus.verticalPodAutoscaler.minAllowed",
+        "prometheus.verticalPodAutoscaler.recommenders",
+        "prometheus.verticalPodAutoscaler.updatePolicy",
         "prometheusOperator.admissionWebhooks",
         "prometheusOperator.affinity",
         "prometheusOperator.alertmanagerConfigNamespaces",
@@ -31520,6 +30577,7 @@
         "prometheusOperator.namespaces",
         "prometheusOperator.networkPolicy.cilium.egress",
         "prometheusOperator.networkPolicy.matchLabels",
+        "prometheusOperator.nodeSelector",
         "prometheusOperator.podAnnotations",
         "prometheusOperator.podLabels",
         "prometheusOperator.prometheusConfigReloader.resources",
@@ -31540,6 +30598,8 @@
         "prometheusOperator.verticalPodAutoscaler.controlledResources",
         "prometheusOperator.verticalPodAutoscaler.maxAllowed",
         "prometheusOperator.verticalPodAutoscaler.minAllowed",
+        "prometheusOperator.verticalPodAutoscaler.recommenders",
+        "prometheusOperator.verticalPodAutoscaler.updatePolicy",
         "thanosRuler.annotations",
         "thanosRuler.extraSecret.annotations",
         "thanosRuler.extraSecret.data",
@@ -31793,16 +30853,7 @@
             "timeoutSeconds": {}
           },
           "replicas": {},
-          "resources": {
-            "limits": {
-              "cpu": {},
-              "memory": {}
-            },
-            "requests": {
-              "cpu": {},
-              "memory": {}
-            }
-          },
+          "resources": {},
           "restartPolicy": {},
           "s3": {
             "auditLogConfig": {},
@@ -31958,15 +31009,7 @@
           "imageOverride": {},
           "ingresses": {
             "grpc": {
-              "annotations": {
-                "nginx": {
-                  "ingress": {
-                    "kubernetes": {
-                      "io/backend-protocol": {}
-                    }
-                  }
-                }
-              },
+              "annotations": {},
               "className": {},
               "enabled": {},
               "entryPoint": {},
@@ -32407,13 +31450,7 @@
           "trustedUserCAKeys": {}
         },
         "vector": {
-          "affinity": {
-            "nodeAffinity": {
-              "requiredDuringSchedulingIgnoredDuringExecution": {
-                "nodeSelectorTerms": {}
-              }
-            }
-          },
+          "affinity": {},
           "annotations": {},
           "bucketHook": {},
           "containerSecurityContext": {
@@ -32430,11 +31467,7 @@
           "imageOverride": {},
           "masters": {},
           "metricsPort": {},
-          "nodeSelector": {
-            "kubernetes": {
-              "io/os": {}
-            }
-          },
+          "nodeSelector": {},
           "podAnnotations": {},
           "podLabels": {},
           "podSecurityContext": {},
@@ -32479,15 +31512,7 @@
           "imagesFixOrientation": {},
           "index": {},
           "ingress": {
-            "annotations": {
-              "nginx": {
-                "ingress": {
-                  "kubernetes": {
-                    "io/app-root": {}
-                  }
-                }
-              }
-            },
+            "annotations": {},
             "className": {},
             "enabled": {},
             "host": {},
@@ -32623,16 +31648,7 @@
             "timeoutSeconds": {}
           },
           "replicas": {},
-          "resources": {
-            "limits": {
-              "cpu": {},
-              "memory": {}
-            },
-            "requests": {
-              "cpu": {},
-              "memory": {}
-            }
-          },
+          "resources": {},
           "restartPolicy": {},
           "schedulerName": {},
           "serviceAccountName": {},
@@ -32696,6 +31712,7 @@
         "allInOne.podAnnotations",
         "allInOne.podLabels",
         "allInOne.podSecurityContext",
+        "allInOne.resources",
         "allInOne.s3.auditLogConfig",
         "allInOne.s3.createBuckets",
         "allInOne.s3.createBucketsHook",
@@ -32730,6 +31747,8 @@
         "cosi.extraVolumes",
         "cosi.initContainers",
         "cosi.nodeSelector",
+        "cosi.podAnnotations",
+        "cosi.podLabels",
         "cosi.podSecurityContext",
         "cosi.resources",
         "cosi.sidecar.resources",
@@ -32738,6 +31757,7 @@
         "filer.affinity",
         "filer.annotations",
         "filer.containerSecurityContext",
+        "filer.data.annotations",
         "filer.extraArgs",
         "filer.extraVolumeMounts",
         "filer.extraVolumes",
@@ -32747,12 +31767,14 @@
         "filer.httpRoute.parentRefs",
         "filer.httpRoute.rules",
         "filer.imageOverride",
+        "filer.ingresses.grpc.annotations",
         "filer.ingresses.grpc.labels",
         "filer.ingresses.grpc.tls",
         "filer.ingresses.http.annotations",
         "filer.ingresses.http.labels",
         "filer.ingresses.http.tls",
         "filer.initContainers",
+        "filer.logs.annotations",
         "filer.nodeSelector",
         "filer.notificationConfig",
         "filer.podAnnotations",
@@ -32776,6 +31798,7 @@
         "master.annotations",
         "master.config",
         "master.containerSecurityContext",
+        "master.data.annotations",
         "master.extraArgs",
         "master.extraVolumeMounts",
         "master.extraVolumes",
@@ -32789,6 +31812,7 @@
         "master.ingress.labels",
         "master.ingress.tls",
         "master.initContainers",
+        "master.logs.annotations",
         "master.nodeSelector",
         "master.podAnnotations",
         "master.podLabels",
@@ -32871,13 +31895,14 @@
         "sftp.tolerations",
         "sftp.topologySpreadConstraints",
         "sftp.trustedUserCAKeys",
-        "vector.affinity.nodeAffinity.requiredDuringSchedulingIgnoredDuringExecution.nodeSelectorTerms",
+        "vector.affinity",
         "vector.annotations",
         "vector.bucketHook",
         "vector.containerSecurityContext.capabilities.drop",
         "vector.createBuckets",
         "vector.extraArgs",
         "vector.extraEnvironmentVars",
+        "vector.nodeSelector",
         "vector.podAnnotations",
         "vector.podLabels",
         "vector.podSecurityContext",
@@ -32896,6 +31921,7 @@
         "volume.idx",
         "volume.idxVolMoveResources",
         "volume.imageOverride",
+        "volume.ingress.annotations",
         "volume.ingress.labels",
         "volume.logs",
         "volume.podAnnotations",
@@ -32918,6 +31944,7 @@
         "worker.podAnnotations",
         "worker.podLabels",
         "worker.podSecurityContext",
+        "worker.resources",
         "worker.serviceMonitor.annotations",
         "worker.sidecars",
         "worker.tolerations",
@@ -35966,14 +34993,7 @@
             },
             "port": {},
             "resources": {},
-            "securityContext": {
-              "allowPrivilegeEscalation": {},
-              "capabilities": {
-                "drop": {}
-              },
-              "readOnlyRootFilesystem": {},
-              "runAsNonRoot": {}
-            },
+            "securityContext": {},
             "tlsServerName": {}
           },
           "podMonitor": {
@@ -36187,7 +35207,7 @@
         "metrics.exporter.extraEnv",
         "metrics.exporter.extraVolumeMounts",
         "metrics.exporter.resources",
-        "metrics.exporter.securityContext.capabilities.drop",
+        "metrics.exporter.securityContext",
         "metrics.podMonitor.annotations",
         "metrics.podMonitor.labels",
         "metrics.podMonitor.metricRelabelings",
@@ -36251,11 +35271,7 @@
     },
     "https://weaviate.github.io/weaviate-helm|weaviate|17.9.1": {
       "literal": {
-        "affinity": {
-          "podAntiAffinity": {
-            "preferredDuringSchedulingIgnoredDuringExecution": {}
-          }
-        },
+        "affinity": {},
         "annotations": {},
         "args": {},
         "authentication": {},
@@ -37264,7 +36280,8 @@
         }
       },
       "open": [
-        "affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution",
+        "affinity",
+        "annotations",
         "args",
         "authentication",
         "authorization",
@@ -37278,10 +36295,13 @@
         "containerSecurityContext",
         "env.RAFT_BOOTSTRAP_EXPECT",
         "env.RAFT_METADATA_ONLY_VOTERS",
+        "extraVolumeMounts",
+        "extraVolumes",
         "global",
         "grpcService.annotations",
         "grpcService.loadBalancerSourceRanges",
         "grpcService.ports",
+        "hostAliases",
         "image.pullSecrets",
         "initContainers.extraInitContainers",
         "livenessProbe.probeType",
@@ -37347,6 +36367,7 @@
         "modules.text2vec-transformers.passageQueryServices.query.securityContext",
         "modules.text2vec-transformers.resources",
         "modules.text2vec-transformers.securityContext",
+        "nodeSelector",
         "offload.s3.envSecrets",
         "offload.s3.secrets",
         "query_defaults",
@@ -37359,6 +36380,7 @@
         "service.loadBalancerSourceRanges",
         "service.ports",
         "startupProbe.probeType",
+        "tolerations",
         "updateStrategy"
       ],
       "dynamic": ["livenessProbe.probe", "readinessProbe.probe", "startupProbe.probe"],

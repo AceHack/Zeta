@@ -332,6 +332,52 @@ export function templateValuesRefs(text: string): { literal: string[]; open: str
     }
   }
 
+  // BLOCK-SCOPED `with .Values.<path>` + `toYaml`/`toJson`/`toPrettyJson` OF `.`
+  // (including `omit`/`pick . "key"`). MEASURED 2026-09-22 on loki
+  // (`sidecar.startupProbe` in `charts/loki/templates/_pod.tpl`):
+  //   {{- with .Values.sidecar.startupProbe }}
+  //     {{- if .enabled }}startupProbe: {{- toYaml (omit . "enabled") | nindent 8 }}{{- end }}
+  //   {{- end }}
+  // Track block scope so a plain `with .Values.foo` without `toYaml` never opens
+  // `foo`, and an inner `with`/`range` shadowing `.` never attributes a dump to
+  // the outer `with`.
+  const blockStack: Array<{ kind: "with" | "range" | "other"; path?: string }> = [];
+  const dumpDotPattern = /(?:toYaml|toJson|toPrettyJson)\s+(?:\(\s*(?:omit|pick)\s+)?\.(?:\s|\)|$)|\.\s*\|\s*(?:toYaml|toJson|toPrettyJson)\b/;
+  for (const actionMatch of text.matchAll(/\{\{-?\s*([\s\S]*?)\s*-?\}\}/g)) {
+    const body = (actionMatch[1] ?? "").trim();
+    if (body === "" || body.startsWith("/*")) continue;
+    if (/^end\b/.test(body)) {
+      blockStack.pop();
+      continue;
+    }
+    if (/^(?:else\s+with|with)\b/.test(body)) {
+      if (/^else\s+with\b/.test(body)) blockStack.pop();
+      const withMatch = body.match(/^(?:else\s+)?with\s+\.Values\.([A-Za-z_][A-Za-z0-9_.-]*)\b/);
+      const path = withMatch?.[1]?.replace(/\.$/, "");
+      blockStack.push(path ? { kind: "with", path } : { kind: "with" });
+      continue;
+    }
+    if (/^range\b/.test(body)) {
+      blockStack.push({ kind: "range" });
+      continue;
+    }
+    if (/^(?:if|define|block)\b/.test(body)) {
+      blockStack.push({ kind: "other" });
+      continue;
+    }
+    if (dumpDotPattern.test(body)) {
+      // Nearest frame that rebinds `.` (a `with` or `range`).
+      for (let i = blockStack.length - 1; i >= 0; i -= 1) {
+        const frame = blockStack[i]!;
+        if (frame.kind === "range") break;
+        if (frame.kind === "with") {
+          if (frame.path) open.push(frame.path);
+          break;
+        }
+      }
+    }
+  }
+
   // COMPUTED REACH -- and `get .Values "edition"` IS NOT ONE.
   //
   // `index`/`get`/`pluck`/`dig` on `.Values` is the dynamic-path form, but only

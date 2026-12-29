@@ -47,11 +47,12 @@ spec:
             failureThreshold: 10
         dashboard:
           enabled: true
-          serviceType: ClusterIP
+          service:
+            type: ClusterIP
           resources:
             requests: { cpu: 10m, memory: 48Mi }
-        notifications:
-          enabled: true
+        # Notifications use the chart's own `notifications.{configmap,secret}.create` defaults;
+        # the former `notifications.enabled` key does not exist in argo-rollouts.
   destination:
     server: https://kubernetes.default.svc
     namespace: argo-rollouts

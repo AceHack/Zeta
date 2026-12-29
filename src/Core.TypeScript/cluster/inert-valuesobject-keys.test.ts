@@ -863,25 +863,19 @@ describe("the CLI's exit code — the thing CI actually reads", () => {
     expect(runCli(["--offline"]).status).toBe(0);
   });
 
-  test("exits 1 when the baseline is empty — the 15 acknowledged findings are REAL, not absent", () => {
+  test("exits 1 when the baseline is empty — the 5 acknowledged findings are REAL, not absent", () => {
     // Points the run at a baseline path that does not exist, which loads as an
     // empty baseline. If this exits 0, either the findings evaporated or the
     // exit code stopped depending on them.
     const run = runCli(["--offline", "--baseline", "src/Core.TypeScript/cluster/testdata/no-such-baseline.json"]);
     expect(run.status).toBe(1);
-    // Previously 12 (see the mimir entries' own "11 -> 14" note above this
-    // block; the two counts were never reconciled and that is a pre-existing
-    // imprecision, not one this change resolves). 12 -> 15 on WP18 (2026-09-22):
-    // three loki `sidecar.startupProbe.*` entries, same false-positive-of-the-
-    // derivation class as the mimir storage keys (a `toYaml (omit . "enabled")`
-    // dump this static scan cannot see into), acknowledged with the render
-    // that proves they work. Emptying the baseline must turn EVERY
-    // acknowledged finding back into a refusal, so this count tracks the
-    // baseline or the assertion stops proving the findings are real.
-    // 15 -> 16 (2026-09-27, 081M3BTKNNB087G0R000EPCNJ1): the scan now covers
-    // k8s/bootstrap, whose spire HelmChart carries the same removed
-    // `skipKubeletVerification` key the spire Application does.
-    expect(run.stdout).toContain("REFUSED (16)");
+    // 16 -> 5 (2026-12-29): cleared argo-rollouts (dashboard.service.type,
+    // notifications.enabled), dapr (dapr_placement.replicaCount), headlamp
+    // (config.watchNamespaces), weaviate (modules.*-ollama.{apiEndpoint,modelId}),
+    // and Loki sidecar.startupProbe.* (via block-scoped `with` + `toYaml` detection).
+    // Remaining 5: 3 mimir commented-default false positives + 2 spire
+    // `skipKubeletVerification` entries.
+    expect(run.stdout).toContain("REFUSED (5)");
     expect(run.stdout).toContain("FAILED");
   });
 });
@@ -914,7 +908,7 @@ describe("foldChart over a SYNTHETIC chart — the extraction itself, not a pre-
     writeFileSync(join(root, "values.yaml"), ["own:", "  key: 1", "wideOpen: {}"].join("\n"), "utf8");
     writeFileSync(
       join(root, "templates", "main.yaml"),
-      ["{{ .Values.conditionalOnly.host }}", "{{- .Values.piped.subtree | toYaml | nindent 4 }}"].join("\n"),
+      ["{{ .Values.conditionalOnly.host }}", "{{- .Values.piped.subtree | toYaml | nindent 4 }}", "{{- with .Values.sidecar.startupProbe }}{{- if .enabled }}startupProbe: {{- toYaml (omit . \"enabled\") | nindent 8 }}{{- end }}{{- end }}", "{{- with .Values.plainWith }}{{ .bar }}{{- end }}"].join("\n"),
       "utf8",
     );
 
@@ -975,6 +969,15 @@ describe("foldChart over a SYNTHETIC chart — the extraction itself, not a pre-
 
   test("the PIPELINE `| toYaml` form opens the subtree", () => {
     expect(classifyPath("piped.subtree.anything", schema)).toBe("accepted");
+  });
+
+  test("block-scoped `with .Values.<path>` + `toYaml (omit . ...)` opens the subtree", () => {
+    expect(classifyPath("sidecar.startupProbe.failureThreshold", schema)).toBe("accepted");
+    expect(classifyPath("sidecar.startupProbe.httpGet.path", schema)).toBe("accepted");
+  });
+
+  test("negative control: a plain `with .Values.foo` without `toYaml` does NOT open `foo`", () => {
+    expect(classifyPath("plainWith.anythingElse", schema)).toBe("inert");
   });
 
   test("and a key nobody names is still INERT — the extractor did not just accept everything", () => {
