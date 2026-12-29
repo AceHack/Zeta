@@ -1,0 +1,12 @@
+{
+  "pr_number": 18156,
+  "archive_path": "docs/history/pr-reviews/2026/12/29/PR-18156-fix-k8s-resolve-mimir-s-3-commented-default-inert-valuesobject-false-positives.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-29T07:55:37.694Z",
+  "schema_version": "v1",
+  "commit_sha": "c3d177eaf2cbc7c5452d9210dd8752dfcb7836cb",
+  "title": "fix(k8s): resolve Mimir's 3 commented-default inert valuesObject false positives",
+  "state": "MERGED",
+  "merged_at": "2026-12-29T07:54:56Z",
+  "head_ref": "fix/k8s-inert-mimir-commented-defaults"
+}
