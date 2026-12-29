@@ -1,0 +1,12 @@
+{
+  "pr_number": 18158,
+  "archive_path": "docs/history/pr-reviews/2026/12/29/PR-18158-fix-codeql-clear-last-2-error-alerts-2-trivial-conditionals-and-ignore-vendored-.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-29T19:56:39.050Z",
+  "schema_version": "v1",
+  "commit_sha": "97b8c1cf64677904c4bc7fbbd49069d53f9e3218",
+  "title": "fix(codeql): clear last 2 error alerts, 2 trivial conditionals, and ignore vendored JS",
+  "state": "MERGED",
+  "merged_at": "2026-12-29T19:55:51Z",
+  "head_ref": "fix/codeql-zero-errors-and-vendored-config"
+}
