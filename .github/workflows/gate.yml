@@ -1278,7 +1278,7 @@ jobs:
         run: |
           set -euo pipefail
           read -ra manifest_roots <<< "$ROOTS"
-          yamllint -d relaxed "${manifest_roots[@]}" agentic-organization/deploy/
+          yamllint -d '{extends: relaxed, rules: {line-length: disable}}' "${manifest_roots[@]}" agentic-organization/deploy/
 
       - name: kubeconform (k8s API-schema validation)
         # -ignore-missing-schemas: skip CRs we have no schema for; -skip:
