@@ -1,0 +1,12 @@
+{
+  "pr_number": 18153,
+  "archive_path": "docs/history/pr-reviews/2026/12/29/PR-18153-fix-hygiene-paginate-all-check-runs-in-retraction-actuator-post-push-gate.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-29T06:52:35.103Z",
+  "schema_version": "v1",
+  "commit_sha": "dc8c6f32ecd227d8ffa361a079c27bbcaa701e2f",
+  "title": "fix(hygiene): paginate all check-runs in retraction-actuator post-push gate",
+  "state": "MERGED",
+  "merged_at": "2026-12-29T06:51:47Z",
+  "head_ref": "fix/retraction-actuator-check-runs-pagination"
+}
