@@ -1,0 +1,12 @@
+{
+  "pr_number": 18152,
+  "archive_path": "docs/history/pr-reviews/2026/12/29/PR-18152-fix-codeql-break-epoch-cyclic-import-ignore-iris-templates-and-clean-up-quality-.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-29T07:15:58.350Z",
+  "schema_version": "v1",
+  "commit_sha": "89f0a15e701dc831913019e17fcca5331c02486b",
+  "title": "fix(codeql): break epoch cyclic import, ignore iris templates, and clean up quality alerts",
+  "state": "MERGED",
+  "merged_at": "2026-12-29T07:15:11Z",
+  "head_ref": "fix/codeql-cycle-hygiene-and-iris-templates"
+}
