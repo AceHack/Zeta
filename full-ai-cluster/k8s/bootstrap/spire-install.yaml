@@ -118,6 +118,12 @@ spec:
         initialDelaySeconds: 15
         periodSeconds: 60
         timeoutSeconds: 10
+      # WP33 (run 52420141462) — EQUAL to k8s/applications/spire/Application.yaml.
+      readinessProbe:
+        initialDelaySeconds: 5
+        periodSeconds: 10
+        timeoutSeconds: 5
+        failureThreshold: 6
       # PINNED 2026-09-22. `spire-lib.kubectl-image` (charts/spire-lib/templates/_helpers.tpl
       # in chart 0.24.2) derives this hook image's tag from `.Capabilities.KubeVersion.Version`
       # whenever `tools.kubectl.image.tag` is empty -- its own default. K3S reports
@@ -141,5 +147,11 @@ spec:
         unix: { enabled: true }
     spiffe-csi-driver:
       enabled: true
+      # WP33 (run 52420141462) — EQUAL to k8s/applications/spire/Application.yaml.
+      livenessProbe:
+        initialDelaySeconds: 15
+        periodSeconds: 10
+        timeoutSeconds: 5
+        failureThreshold: 12
     spiffe-oidc-discovery-provider:
       enabled: false   # broken pre-delete hook deadlocks uninstall; not needed

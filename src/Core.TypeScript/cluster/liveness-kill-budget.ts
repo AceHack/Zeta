@@ -317,7 +317,9 @@ export const KILL_BUDGET_ALLOWLIST: readonly AllowlistEntry[] = [
   // Covers BOTH gatekeeper-audit and gatekeeper-controller-manager Deployments --
   // both containers are literally named "manager" and share the same shape.
   { app: "open-policy-agent", container: "manager", reason: WP18_RANK_C_REASON },
-  { app: "spire", container: "node-driver-registrar", reason: WP18_RANK_C_REASON },
+  // spire/node-driver-registrar removed from KILL_BUDGET_ALLOWLIST on 2026-12-29:
+  // widened via spiffe-csi-driver.livenessProbe (15s/10s/5s/12 -> 125s kill budget)
+  // after WP33 run 52420141462 measured 6 liveness kills on the 25s chart default.
   // spire-controller-manager removed from KILL_BUDGET_ALLOWLIST on 2026-12-28:
   // spire 0.31.2 exposes .Values.controllerManager.livenessProbe (hardcoded in 0.24.2).
   // admin-tools: charts/temporal/templates/admintools-deployment.yaml hardcodes

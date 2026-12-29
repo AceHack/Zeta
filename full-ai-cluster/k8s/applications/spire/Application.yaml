@@ -167,6 +167,15 @@ spec:
             initialDelaySeconds: 15
             periodSeconds: 60
             timeoutSeconds: 10
+          # WP33 (run 52420141462, constrained 12288m): chart default readinessProbe
+          # (timeoutSeconds 1, periodSeconds 5, failureThreshold 3) left spire-server-0
+          # Ready=False with Restart Count=0 under 12 GiB pressure. Kept equal in
+          # k8s/bootstrap/spire-install.yaml.
+          readinessProbe:
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
           # PINNED 2026-09-22 -- mirrors k8s/bootstrap/spire-install.yaml (see the comment
           # there for the full derivation and the live-VM evidence: run 35687536936,
           # helm-install-spire's post-install-job ErrImagePull-looping on
@@ -208,6 +217,15 @@ spec:
             requests: { cpu: 10m, memory: 32Mi }
           # `nodeDriverRegistrar.resources` was removed upstream in spire 0.31.2
           # (no resources field on the registrar container in daemonset.yaml).
+          # WP33 (run 52420141462, constrained 12288m): chart default livenessProbe
+          # (5s/10s/5s/3 -> 25s kill budget) killed node-driver-registrar x6 into
+          # CrashLoopBackOff. Widen to 125s kill budget / 115s stall tolerance to
+          # match platform controllers (kept equal in k8s/bootstrap/spire-install.yaml).
+          livenessProbe:
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 12
         spiffe-oidc-discovery-provider:
           enabled: false   # broken pre-delete hook deadlocks uninstall; not needed
   destination:

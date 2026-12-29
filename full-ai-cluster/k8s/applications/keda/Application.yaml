@@ -104,15 +104,29 @@ spec:
         # 5+19*10=195s -- comfortably above the 120s floor with real first-boot margin, not
         # the 320s migration-runner figure (hindsight/api) this container's own startup
         # profile does not justify.
+        # WP33 (first-boot-replica run 52420141462, constrained 12288m, zero OOMKills):
+        # all three KEDA pods hit `context deadline exceeded` against the chart's default
+        # `timeoutSeconds: 1` on both liveness and readiness probes (`keda-operator`
+        # CrashLoopBackOff, webhooks + metrics-apiserver Running/not converged). Widen
+        # timeoutSeconds to 5 on both axes alongside failureThreshold: 20.
         operator:
           livenessProbe:
             failureThreshold: 20
+            timeoutSeconds: 5
+          readinessProbe:
+            timeoutSeconds: 5
         webhooks:
           livenessProbe:
             failureThreshold: 20
+            timeoutSeconds: 5
+          readinessProbe:
+            timeoutSeconds: 5
         metricsServer:
           livenessProbe:
             failureThreshold: 20
+            timeoutSeconds: 5
+          readinessProbe:
+            timeoutSeconds: 5
   destination:
     server: https://kubernetes.default.svc
     namespace: keda
