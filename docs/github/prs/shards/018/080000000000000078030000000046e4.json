@@ -1,0 +1,12 @@
+{
+  "pr_number": 18148,
+  "archive_path": "docs/history/pr-reviews/2026/12/29/PR-18148-fix-codeql-resolve-remaining-real-c-typescript-and-python-codeql-warnings.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-29T05:42:45.930Z",
+  "schema_version": "v1",
+  "commit_sha": "63fedec70690b164231d73c01d8ca4e5d4e81e0b",
+  "title": "fix(codeql): resolve remaining real C#, TypeScript, and Python CodeQL warnings",
+  "state": "MERGED",
+  "merged_at": "2026-12-29T05:42:05Z",
+  "head_ref": "fix/codeql-warnings-and-hygiene"
+}
