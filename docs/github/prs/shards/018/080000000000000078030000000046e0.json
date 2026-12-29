@@ -1,0 +1,12 @@
+{
+  "pr_number": 18144,
+  "archive_path": "docs/history/pr-reviews/2026/12/29/PR-18144-fix-k8s-widen-keda-and-spire-probes-for-wp33-12-gib-envelope.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-29T03:11:21.382Z",
+  "schema_version": "v1",
+  "commit_sha": "3da877b42201c6d8d7d641383addcfeef00460c7",
+  "title": "fix(k8s): widen keda and spire probes for WP33 12 GiB envelope",
+  "state": "MERGED",
+  "merged_at": "2026-12-29T03:10:35Z",
+  "head_ref": "fix/wp33-keda-spire-probes"
+}
