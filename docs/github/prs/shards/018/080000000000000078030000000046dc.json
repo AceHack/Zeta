@@ -1,0 +1,12 @@
+{
+  "pr_number": 18140,
+  "archive_path": "docs/history/pr-reviews/2026/12/28/PR-18140-chore-k8s-bump-temporal-0-59-0-1-10-0.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-28T23:54:46.627Z",
+  "schema_version": "v1",
+  "commit_sha": "749e248e659439cbffa0b4f1b5db19a733ff9d06",
+  "title": "chore(k8s): bump temporal 0.59.0 -> 1.10.0",
+  "state": "MERGED",
+  "merged_at": "2026-12-28T23:53:48Z",
+  "head_ref": "chore/k8s-bump-temporal-1-10-0"
+}
