@@ -1,0 +1,12 @@
+{
+  "pr_number": 18160,
+  "archive_path": "docs/history/pr-reviews/2026/12/29/PR-18160-fix-k8s-switch-spire-kubelet-verification-to-verification-type-auto-0-inert-keys.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-29T21:07:53.949Z",
+  "schema_version": "v1",
+  "commit_sha": "caaa246b66d4556008abd6bc18e90e0de994170b",
+  "title": "fix(k8s): switch SPIRE kubelet verification to verification.type=auto (0 inert keys)",
+  "state": "MERGED",
+  "merged_at": "2026-12-29T21:07:01Z",
+  "head_ref": "fix/k8s-spire-kubelet-verification"
+}
