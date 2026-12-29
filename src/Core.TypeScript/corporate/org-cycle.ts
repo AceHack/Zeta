@@ -656,7 +656,7 @@ export function runOrgCycle(deps: OrgCycleDeps): OrgCycleReport {
       const threshold = deps.churnThreshold ?? DEFAULT_CHURN_THRESHOLD;
       let merged = false;
 
-      for (let attempt = 1; attempt <= maxAttempts && !merged; attempt += 1) {
+      for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
         const humanGates = humanGatesFor(deps.checkpoints ?? []);
         const run = runGateChain(chart, {
           ...(humanGates.size === 0 ? {} : { humanRequiredAt: humanGates }),

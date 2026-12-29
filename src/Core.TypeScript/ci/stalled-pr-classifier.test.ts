@@ -15,7 +15,7 @@ import {
   AGGREGATOR_CHECK,
   type PrFacts,
   type CheckFact,
-} from "./stalled-pr-classifier.ts";
+} from "./stalled-pr-classifier";
 
 const REQUIRED = [AGGREGATOR_CHECK, "cross-verify (task-zetaid-resolves)"];
 

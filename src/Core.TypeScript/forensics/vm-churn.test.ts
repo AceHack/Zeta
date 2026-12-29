@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 
-import { parseVmStat } from "./macos-panic-capture.ts";
+import { parseVmStat } from "./macos-panic-capture";
 import {
   appFootprints,
   APP_RULES,
@@ -12,7 +12,7 @@ import {
   parseThreadCounts,
   residentShare,
   VM_COUNTER_KEYS,
-} from "./vm-churn.ts";
+} from "./vm-churn";
 
 describe("churnRates — a rate is a difference, and the first one does not exist", () => {
   const t0 = 1_000_000;

@@ -3488,7 +3488,7 @@ export async function runOrgRuntime(deps: OrgRuntimeDeps): Promise<OrgRuntimeRep
     // again, so an implementation turned back re-ran the reproduction — author and reviewer both —
     // before anyone looked at the new code. Earlier steps' documents stay on the item, in `observe`.
     const passedThisCycle = new Set<GateKind>([...ownedGates].filter((g) => passedBefore(task.workId, g)));
-    for (let attempt = 1; attempt <= maxAttempts && !merged; attempt += 1) {
+    for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
       // ── WHAT THIS HAT ALREADY KNOWS, BEFORE IT DOES ANYTHING ─────────────
       // Injected per work item rather than per gate: the recall scope is the hat and the work, and
       // both are constant across the walk. Injecting fourteen times would inflate `injectedCount`

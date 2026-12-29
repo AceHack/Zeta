@@ -7,7 +7,7 @@
 // class returns unguarded.
 
 import { describe, expect, test } from "bun:test";
-import { auditPaths, GRANDFATHERED, offendingRoot, SANCTIONED } from "./audit-preservation-namespaces.ts";
+import { auditPaths, GRANDFATHERED, offendingRoot, SANCTIONED } from "./audit-preservation-namespaces";
 
 describe("it refuses a NEW preservation root", () => {
   test("an invented root is caught", () => {
