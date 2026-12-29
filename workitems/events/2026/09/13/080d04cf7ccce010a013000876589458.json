@@ -1,0 +1,14 @@
+{
+  "id": "080d04cf7ccce010a013000876589458",
+  "at": "2026-09-13T08:43:31.612Z",
+  "by": "otto-cli",
+  "kind": "created",
+  "payload": {
+    "workItemId": "081M2CYZ6CV087G0R003YXRW93",
+    "type": "bug",
+    "title": "retraction-actuator reads only the first 100 check-runs of 132 to decide post-push pass",
+    "slug": "retraction-actuator-reads-only-the-first-100-check-runs-of-1",
+    "priority": "P2",
+    "filename": "081M2CYZ6CV087G0R003YXRW93-retraction-actuator-reads-only-the-first-100-check-runs-of-1.md"
+  }
+}

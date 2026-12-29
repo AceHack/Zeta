@@ -6,6 +6,7 @@ import { join } from "node:path";
 import {
   ACTUATOR_WORKFLOW,
   bd001OpenTicks,
+  fetchAllCheckRuns,
   git,
   grantedScopes,
   isAttributable,
@@ -223,5 +224,92 @@ describe("readEpisodes — the ledger is untrusted input the moment it is parsed
 
   test("a missing ledger file is an empty ledger, not a throw", () => {
     expect(readEpisodes(join(mkdtempSync(join(tmpdir(), "retraction-episodes-")), "absent.json"))).toEqual({});
+  });
+});
+
+// ── check-runs pagination (081M2CYZ6CV087G0R003YXRW93) ───────────────────────
+
+describe("fetchAllCheckRuns — never decide post_push_gate on a truncated page", () => {
+  const SHA = "0123456789abcdef0123456789abcdef01234567";
+  const makeRun = (name: string, conclusion: string | null = "success") => ({
+    name,
+    status: "completed",
+    conclusion,
+  });
+
+  test("single page returns all runs in one request", async () => {
+    const paths: string[] = [];
+    const runs = await fetchAllCheckRuns(SHA, (path) => {
+      paths.push(path);
+      return Promise.resolve({ total_count: 2, check_runs: [makeRun("build-and-test (a)"), makeRun("lint")] });
+    });
+    expect(paths).toEqual([`/commits/${SHA}/check-runs?per_page=100&page=1`]);
+    expect(runs).toHaveLength(2);
+  });
+
+  test("multi-page (132 check-runs) fetches page 2 and finds failing leg past index 100", async () => {
+    const paths: string[] = [];
+    const page1 = Array.from({ length: 100 }, (_, i) => makeRun(`other-${String(i)}`));
+    const page2 = [
+      ...Array.from({ length: 31 }, (_, i) => makeRun(`other-${String(100 + i)}`)),
+      makeRun("build-and-test (windows)", "failure"),
+    ];
+    const runs = await fetchAllCheckRuns(SHA, (path) => {
+      paths.push(path);
+      if (path.endsWith("&page=1")) return Promise.resolve({ total_count: 132, check_runs: page1 });
+      if (path.endsWith("&page=2")) return Promise.resolve({ total_count: 132, check_runs: page2 });
+      return Promise.reject(new Error(`unexpected path: ${path}`));
+    });
+    expect(paths).toEqual([
+      `/commits/${SHA}/check-runs?per_page=100&page=1`,
+      `/commits/${SHA}/check-runs?per_page=100&page=2`,
+    ]);
+    expect(runs).toHaveLength(132);
+    const legs = runs.filter((c) => c.name.startsWith("build-and-test"));
+    expect(legs).toEqual([makeRun("build-and-test (windows)", "failure")]);
+  });
+
+  test("empty commit (total_count: 0) returns [] in one request", async () => {
+    const paths: string[] = [];
+    const runs = await fetchAllCheckRuns(SHA, (path) => {
+      paths.push(path);
+      return Promise.resolve({ total_count: 0, check_runs: [] });
+    });
+    expect(paths).toEqual([`/commits/${SHA}/check-runs?per_page=100&page=1`]);
+    expect(runs).toEqual([]);
+  });
+
+  test("short read refuses instead of silently returning 100 of 132", async () => {
+    const page1 = Array.from({ length: 100 }, (_, i) => makeRun(`other-${String(i)}`));
+    await expect(
+      fetchAllCheckRuns(SHA, (path) => {
+        if (path.endsWith("&page=1")) return Promise.resolve({ total_count: 132, check_runs: page1 });
+        return Promise.resolve({ total_count: 132, check_runs: [] });
+      }),
+    ).rejects.toThrow(/short read.*132.*100/);
+  });
+
+  test("page-cap truncation refuses instead of silently dropping remaining pages", async () => {
+    const page = Array.from({ length: 100 }, (_, i) => makeRun(`other-${String(i)}`));
+    await expect(
+      fetchAllCheckRuns(
+        SHA,
+        () => Promise.resolve({ total_count: 500, check_runs: page }),
+        2,
+      ),
+    ).rejects.toThrow(/exceeded 2-page cap.*500.*200/);
+  });
+
+  test("malformed response (missing total_count or non-array check_runs) throws", async () => {
+    await expect(fetchAllCheckRuns(SHA, () => Promise.resolve({ check_runs: [] }))).rejects.toThrow(
+      /malformed total_count/,
+    );
+    await expect(fetchAllCheckRuns(SHA, () => Promise.resolve({ total_count: -1, check_runs: [] }))).rejects.toThrow(
+      /malformed total_count/,
+    );
+    await expect(
+      fetchAllCheckRuns(SHA, () => Promise.resolve({ total_count: 1, check_runs: "nope" })),
+    ).rejects.toThrow(/malformed check_runs/);
+    await expect(fetchAllCheckRuns(SHA, () => Promise.resolve(null))).rejects.toThrow(/malformed response/);
   });
 });

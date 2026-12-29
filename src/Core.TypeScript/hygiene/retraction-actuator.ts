@@ -500,6 +500,74 @@ async function gh(path: string): Promise<unknown> {
   return JSON.parse(res.value.body);
 }
 
+export interface CheckRunFact {
+  readonly name: string;
+  readonly status: string;
+  readonly conclusion: string | null;
+}
+
+export interface CheckRunsPage {
+  readonly total_count: number;
+  readonly check_runs: readonly CheckRunFact[];
+}
+
+export const CHECK_RUNS_PER_PAGE = 100;
+export const MAX_CHECK_RUN_PAGES = 20;
+
+/**
+ * Fetch every check-run page for a commit and verify the aggregate count against
+ * `total_count` (081M2CYZ6CV087G0R003YXRW93).
+ *
+ * A single `?per_page=100` request silently drops runs past index 100; for an
+ * automated retraction gate, a truncated list is indistinguishable from a green
+ * or still-running subset. Refuse malformed payloads, short reads, and page-cap
+ * truncation rather than returning a partial picture.
+ */
+export async function fetchAllCheckRuns(
+  pushedSha: string,
+  fetchPage: (path: string) => Promise<unknown> = gh,
+  maxPages: number = MAX_CHECK_RUN_PAGES,
+): Promise<CheckRunFact[]> {
+  const all: CheckRunFact[] = [];
+  let expectedTotal = 0;
+
+  for (let page = 1; page <= maxPages; page += 1) {
+    const raw = await fetchPage(
+      `/commits/${pushedSha}/check-runs?per_page=${String(CHECK_RUNS_PER_PAGE)}&page=${String(page)}`,
+    );
+    if (typeof raw !== "object" || raw === null) {
+      throw new Error(`fetchAllCheckRuns: malformed response on page ${String(page)} (expected object)`);
+    }
+    const candidate = raw as Partial<CheckRunsPage>;
+    const totalCount = candidate.total_count;
+    const pageRuns = candidate.check_runs;
+    if (typeof totalCount !== "number" || !Number.isInteger(totalCount) || totalCount < 0) {
+      throw new Error(`fetchAllCheckRuns: malformed total_count on page ${String(page)}`);
+    }
+    if (!Array.isArray(pageRuns)) {
+      throw new Error(`fetchAllCheckRuns: malformed check_runs on page ${String(page)} (expected array)`);
+    }
+
+    expectedTotal = Math.max(expectedTotal, totalCount);
+    for (const item of pageRuns) {
+      all.push(item as CheckRunFact);
+    }
+
+    if (all.length >= totalCount) {
+      return all;
+    }
+    if (pageRuns.length === 0) {
+      throw new Error(
+        `fetchAllCheckRuns: short read on page ${String(page)}: expected ${String(totalCount)} check-runs, got ${String(all.length)}`,
+      );
+    }
+  }
+
+  throw new Error(
+    `fetchAllCheckRuns: exceeded ${String(maxPages)}-page cap: expected ${String(expectedTotal)} check-runs, got ${String(all.length)}`,
+  );
+}
+
 /**
  * The workflow file, or "" when it is absent.
  *
@@ -583,10 +651,8 @@ if (invokedDirectly) {
 
   // Post-push validation first, if we previously pushed (post_push_gate by SHA).
   if (machine.kind === "landed" && pushedSha !== undefined) {
-    const checks = (await gh(`/commits/${pushedSha}/check-runs?per_page=100`)) as {
-      check_runs: { name: string; status: string; conclusion: string | null }[];
-    };
-    const legs = checks.check_runs.filter((c) => c.name.startsWith("build-and-test"));
+    const allChecks = await fetchAllCheckRuns(pushedSha);
+    const legs = allChecks.filter((c) => c.name.startsWith("build-and-test"));
     if (legs.length > 0 && legs.every((c) => c.status === "completed")) {
       const pass = legs.every((c) => c.conclusion === "success");
       const r = step(episodeId, machine, { kind: "post_push_gate", tick: latestTick, pass });

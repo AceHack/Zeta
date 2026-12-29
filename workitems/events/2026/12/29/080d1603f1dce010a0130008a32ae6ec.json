@@ -1,0 +1,11 @@
+{
+  "id": "080d1603f1dce010a0130008a32ae6ec",
+  "at": "2026-12-29T06:30:27.996Z",
+  "by": "otto-cli",
+  "kind": "state-changed",
+  "payload": {
+    "workItemId": "081M2CYZ6CV087G0R003YXRW93",
+    "from": "backlog",
+    "to": "done"
+  }
+}
