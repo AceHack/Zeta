@@ -1,0 +1,12 @@
+{
+  "pr_number": 18150,
+  "archive_path": "docs/history/pr-reviews/2026/12/29/PR-18150-fix-k8s-resolve-11-of-16-inert-valuesobject-keys-and-with-toyaml-schema-detectio.md",
+  "source_ids": [],
+  "fetched_at": "2026-12-29T06:20:52.728Z",
+  "schema_version": "v1",
+  "commit_sha": "4eeed4a8782dd9c034e69725c9bf4f882b0a5326",
+  "title": "fix(k8s): resolve 11 of 16 inert valuesObject keys and with+toYaml schema detection",
+  "state": "MERGED",
+  "merged_at": "2026-12-29T06:20:03Z",
+  "head_ref": "fix/k8s-inert-valuesobject-keys"
+}
