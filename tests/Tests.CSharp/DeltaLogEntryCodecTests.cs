@@ -167,7 +167,6 @@ public class DeltaLogEntryCodecTests
 
         foreach (var v in vectors)
         {
-            var name = v.GetProperty("name").GetString();
             var expectedHex = v.GetProperty("cbor").GetString();
             var e = EntryOfJson(v.GetProperty("entry"));
 

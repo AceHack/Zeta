@@ -54,7 +54,7 @@ public class CrossVerifyTests
     private static int? AsIntOrNull(YamlValue v, string ctx) =>
         v switch
         {
-            YamlValue.YNull => (int?)null,
+            YamlValue.YNull => null,
             YamlValue.YInt i => checked((int)i.Value),
             _ => throw new InvalidOperationException($"expected Int or Null at {ctx}, got {v.GetType().Name}"),
         };

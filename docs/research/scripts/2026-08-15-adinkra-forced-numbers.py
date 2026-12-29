@@ -123,14 +123,9 @@ def flip_vertex(v, d):
     return frozenset(d)
 
 
-# enumerate the full gauge orbit of `standard` under the 2^16 vertex-flip subsets
+# enumerate the full gauge orbit of `standard` via coboundary space over GF(2)
 orbit = set()
 base = frozenset(standard)
-for mask in range(1 << 16):
-    # incremental would be faster; do it via XOR of coboundary vectors
-    pass
-
-# faster: coboundary space = span of the 16 vertex-flip vectors over GF(2)
 edge_index = {e: k for k, e in enumerate(alledges)}
 
 

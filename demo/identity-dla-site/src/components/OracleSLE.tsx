@@ -78,7 +78,6 @@ function runSLE(seed: number, W: number, H: number, kappa: number, nSteps: numbe
 
   // Simulation parameters
   const dt = 0.01;
-  const sqrtKappaDt = Math.sqrt(kappa * dt);
 
   // SLE curve in upper half-plane coordinates
   // We map [0, T] → curve points, then project to pixel grid
@@ -92,7 +91,6 @@ function runSLE(seed: number, W: number, H: number, kappa: number, nSteps: numbe
   // We want the t where S_Loew = ln(3√2) ≈ 1.447
   // -ln(t/κ) = ln(3√2) → t/κ = exp(-ln(3√2)) = 1/(3√2) = STICKING_THRESHOLD
   // → t_* = κ · STICKING_THRESHOLD ≈ 5.7 · 0.2357 ≈ 1.343
-  const tStar = kappa * STICKING_THRESHOLD;
 
   // Zipper: track the curve tip in the upper half-plane
   // The tip at time t is approximately at (W_t, 0+) in the Loewner frame
@@ -198,7 +196,6 @@ export default function OracleSLE({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [result, setResult] = useState<SLEResult | null>(null);
   const [kappa, setKappa] = useState<number>(KAPPA_OBS);
-  const [showBoth, setShowBoth] = useState(false);
 
   // Stable ref for onResult to avoid infinite loops when parent re-renders
   const onResultRef = useRef(onResult);

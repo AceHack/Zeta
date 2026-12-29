@@ -83,7 +83,7 @@ function asTransitionContext(value: unknown): OrgEventTransitionContext | undefi
 }
 
 function isTransitionContext(value: unknown): value is OrgEventTransitionContext {
-  if (typeof value !== "object" || value === null) {
+  if (value === null || typeof value !== "object") {
     return false;
   }
   const candidate = value as Partial<OrgEventTransitionContext>;

@@ -235,8 +235,8 @@ export function motorReadout(connectome: Connectome, osc: OscillatorState): numb
   // Let's use it to toggle between keys 1 and 2 depending on whether it's positive or negative.
   // Orbit 1 needs key 1 to transition.
   if (motorCos > 0) return 1;
-  if (motorCos <= 0) return 2;
-  return 0;
+  if (Number.isNaN(motorCos)) return 0;
+  return 2;
 }
 
 // ── Stateful controller ────────────────────────────────────────────────────

@@ -51,24 +51,9 @@ interface FeedState {
 // ── GitHub raw content URL ────────────────────────────────────────────────────
 
 const REPO = "Lucent-Financial-Group/Zeta";
-const BRANCH = "main"; // oracle readings are committed to main via heartbeat workflow
 const ORACLE_READINGS_BASE = `https://api.github.com/repos/${REPO}/contents/docs/oracle-readings`;
 
 // ── Money velocity oracle (Bitcoin UTXO age via mempool.space) ───────────────
-
-// Standard HODL wave buckets (days)
-const UTXO_AGE_BUCKETS = [
-  { label: "< 1d",    minDays: 0,    maxDays: 1    },
-  { label: "1d-1w",   minDays: 1,    maxDays: 7    },
-  { label: "1w-1m",   minDays: 7,    maxDays: 30   },
-  { label: "1m-3m",   minDays: 30,   maxDays: 90   },
-  { label: "3m-6m",   minDays: 90,   maxDays: 180  },
-  { label: "6m-1y",   minDays: 180,  maxDays: 365  },
-  { label: "1y-2y",   minDays: 365,  maxDays: 730  },
-  { label: "2y-5y",   minDays: 730,  maxDays: 1825 },
-  { label: "5y-10y",  minDays: 1825, maxDays: 3650 },
-  { label: "> 10y",   minDays: 3650, maxDays: 99999 },
-];
 
 function moneyRho(medianAgeDays: number): number {
   const L = medianAgeDays / 365;
@@ -91,7 +76,7 @@ async function fetchMoneyVelocity(): Promise<MoneyVelocityData> {
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) throw new Error(`mempool.space ${res.status}`);
-    const data = await res.json();
+    await res.json();
     // mempool.space statistics gives us mempool age, not UTXO age.
     // Use the median confirmation time as a proxy for L.
     // For a proper UTXO age distribution, we would need the HODL waves API.

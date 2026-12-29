@@ -614,7 +614,7 @@ async function main() {
   };
   
   // Just run 1 tick for test
-  world = await swarm.tick(world);
+  await swarm.tick(world);
   console.log("Swarm test tick complete.");
   return 0;
 }

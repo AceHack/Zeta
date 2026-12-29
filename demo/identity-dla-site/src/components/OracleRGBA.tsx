@@ -157,7 +157,7 @@ function boxCountDf(cluster: Uint8Array | Uint32Array, grid: number): number {
     const nb = Math.ceil(grid / bs); let count = 0;
     for (let by = 0; by < nb; by++) for (let bx = 0; bx < nb; bx++) {
       let occ = false;
-      outer: for (let dy = 0; dy < bs && !occ; dy++) for (let dx = 0; dx < bs && !occ; dx++) {
+      outer: for (let dy = 0; dy < bs; dy++) for (let dx = 0; dx < bs; dx++) {
         const px = bx*bs+dx, py = by*bs+dy;
         if (px < grid && py < grid && cluster[py*grid+px]) { occ = true; break outer; }
       }
@@ -260,7 +260,6 @@ export default function OracleRGBA({ seed = 42 }: { seed?: number }) {
         const totalH = Array.from(harmonic).reduce((a,b)=>a+b,0);
         const hlAmp = HL_A * HL_LAMBDA0 * clusterSize * (totalH / clusterSize) / clusterSize;
         // Update HL exact state with the attachment angle of the last particle
-        const lastAngle = Math.atan2(0, 1); // placeholder — use cluster centroid angle
         hlState = hlExactAddParticle(hlState, (clusterSize * 0.618033988) % (2 * Math.PI));
         const hlExactAmp = hlExactAmplitude(hlState);
         newSnaps.push({ n: clusterSize, df, hlAmp, hlExactAmp });
@@ -612,8 +611,6 @@ export default function OracleRGBA({ seed = 42 }: { seed?: number }) {
           {/* Bars */}
           {ORACLE_REFS.map((o, i) => {
             const x = i * 22 + 12;
-            const barH = Math.max(2, ((o.df800 - 1.3) / 0.5) * 60);
-            const y = 75 - barH;
             // Use finalDf for Oracle 17 if available
             const df = o.id === 17 && finalDf !== null ? finalDf : o.df800;
             const bh = Math.max(2, ((df - 1.3) / 0.5) * 60);

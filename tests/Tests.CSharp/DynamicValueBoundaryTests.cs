@@ -153,7 +153,7 @@ public sealed class DynamicValueBoundaryTests
             new Field("by", BinaryType.Default, true),
         }, metadata: null);
 
-        var batch = new RecordBatch(schema, columns, depth + 1);
+        using var batch = new RecordBatch(schema, columns, depth + 1);
         using var ms = new MemoryStream();
         using (var writer = new ArrowStreamWriter(ms, schema))
         {

@@ -1176,7 +1176,7 @@ public static class DynamicValues
             'n' => '\n',
             'r' => '\r',
             't' => '\t',
-            _ => (char?)null,
+            _ => null,
         };
         if (rep is not char rc)
         {

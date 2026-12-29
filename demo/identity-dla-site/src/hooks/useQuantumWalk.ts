@@ -53,7 +53,7 @@
  */
 
 import { useEffect, useState } from "react";
-import { fractalDim, STICKING_THRESHOLD, liveSeed, ORACLE_PRIME_OFFSETS } from "./useDLA";
+import { fractalDim, STICKING_THRESHOLD, ORACLE_PRIME_OFFSETS } from "./useDLA";
 
 export interface QuantumGrid {
   cells: Uint8Array;      // collapsed cluster (measurement outcome)

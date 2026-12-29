@@ -226,7 +226,7 @@ function boxCountDf(cluster: Uint8Array, grid: number): number {
     const nb = Math.ceil(grid / bs); let count = 0;
     for (let by = 0; by < nb; by++) for (let bx = 0; bx < nb; bx++) {
       let occ = false;
-      outer: for (let dy = 0; dy < bs && !occ; dy++) for (let dx = 0; dx < bs && !occ; dx++) {
+      outer: for (let dy = 0; dy < bs; dy++) for (let dx = 0; dx < bs; dx++) {
         const px = bx*bs+dx, py = by*bs+dy;
         if (px < grid && py < grid && cluster[py*grid+px]) { occ = true; break outer; }
       }
@@ -873,7 +873,7 @@ export default function OracleRaceMode() {
                   return <line key={si} x1={x1} y1={y1} x2={x2} y2={y2} stroke={ORACLE_COLORS[r.id-1]} strokeWidth="1" opacity="0.7" />;
                 })}
                 {/* Final dot */}
-                <circle cx={(N_RACE/N_RACE)*396+2} cy={140-((r.df-1.0)/1.0)*130} r="3" fill={ORACLE_COLORS[r.id-1]} />
+                <circle cx={398} cy={140-((r.df-1.0)/1.0)*130} r="3" fill={ORACLE_COLORS[r.id-1]} />
               </g>
             ))}
             {/* Rolling PLV second y-axis (right side, teal, scaled 0→1 mapped to 0→140) */}

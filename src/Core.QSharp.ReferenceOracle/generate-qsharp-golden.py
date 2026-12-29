@@ -59,7 +59,6 @@ def dump_operation(name: str, qubits: int) -> list[list[complex]]:
 def single_qubit_probs_from_operation(name: str) -> dict[str, float]:
     matrix = dump_operation(name, 1)
     zero_amp = matrix[0][0]
-    one_amp = matrix[1][0]
     return single_qubit_probs(abs(zero_amp) ** 2)
 
 

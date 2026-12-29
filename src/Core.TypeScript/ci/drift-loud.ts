@@ -957,15 +957,15 @@ export class GhLookupUnavailable extends Error {
 async function ghJson<T>(url: string, token: string): Promise<T> {
   let lastStatus: number | undefined;
   let lastWhy = "";
-  for (let attempt = 0; attempt <= GH_RETRY_DELAYS_MS.length; attempt += 1) {
+  for (let attempt = 0; ; attempt += 1) {
     try {
       return await ghJsonOnce<T>(url, token);
     } catch (err) {
       if (!(err instanceof GhTransient)) throw err; // a real refusal: 404, truncation, bad JSON
       lastStatus = err.status;
       lastWhy = err.message;
-      const delay = GH_RETRY_DELAYS_MS[attempt];
-      if (delay === undefined) break;
+      if (attempt >= GH_RETRY_DELAYS_MS.length) break;
+      const delay = GH_RETRY_DELAYS_MS[attempt]!;
       // Jitter so a fleet of lanes hitting one degraded edge does not resonate.
       await new Promise((ok) => setTimeout(ok, delay + Math.floor(Math.random() * 200)));
     }

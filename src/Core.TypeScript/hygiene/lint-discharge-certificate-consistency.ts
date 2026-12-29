@@ -191,7 +191,7 @@ export function scanRegister(body: string): readonly DischargeRow[] {
 
 /** A certificate is consistent only if it explicitly states a discharged status. */
 export function certificateAgrees(raw: string): { ok: boolean; status: string } {
-  let status = "<unparseable>";
+  let status: string;
   try {
     const parsed = JSON.parse(raw) as Record<string, unknown>;
     status = typeof parsed.status === "string" ? parsed.status : "<no status field>";

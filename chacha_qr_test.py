@@ -1,6 +1,3 @@
-import struct
-import yaml
-
 # ChaCha quarter-round on a single 32-bit state variable `a`
 # Normally QR is over (a,b,c,d), but the generator IR models a single accumulator `x`.
 # Wait, the IR is a unary function `x -> f(x)`.

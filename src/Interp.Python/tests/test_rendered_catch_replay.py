@@ -22,6 +22,7 @@ from zeta_interp.rendered_catch_replay import (
     exact,
     parse,
     replay,
+    source_manifest,
     source_receipt,
     write_new,
 )
@@ -168,16 +169,14 @@ def test_cost_corpus_indices_and_stream_hash_bytes(batch):
 
 
 def test_archival_admission_precedes_input_parse_and_replay(monkeypatch):
-    import zeta_interp.rendered_catch_replay as module
-
     def refuse(*args):
         raise ValueError("source not archived")
 
     def never(*args):
         pytest.fail("ran expensive replay before source admission")
 
-    monkeypatch.setattr(module, "source_manifest", refuse)
-    monkeypatch.setattr(module, "run_batch", never)
+    monkeypatch.setattr("zeta_interp.rendered_catch_replay.source_manifest", refuse)
+    monkeypatch.setattr("zeta_interp.rendered_catch_replay.run_batch", never)
     with pytest.raises(ValueError, match="not archived"):
         replay(b"not-json", b"not-json", ROOT)
 
@@ -192,11 +191,8 @@ def test_own_module_origin_and_invocation_are_admitted_before_git(tmp_path):
 
 
 def test_own_commit_must_contain_the_claimed_source_bytes(monkeypatch):
-    import zeta_interp.rendered_catch_replay as module
-
     monkeypatch.setattr(
-        module,
-        "admitted_sources",
+        "zeta_interp.rendered_catch_replay.admitted_sources",
         lambda root: (
             "a" * 40,
             [{"File": "example.py", "Sha256": sha(b"admitted bytes")}],
@@ -208,9 +204,9 @@ def test_own_commit_must_contain_the_claimed_source_bytes(monkeypatch):
             b"b" * 40 if args == ("rev-parse", "HEAD") else b"different committed bytes"
         )
 
-    monkeypatch.setattr(module, "git", fake_git)
+    monkeypatch.setattr("zeta_interp.rendered_catch_replay.git", fake_git)
     with pytest.raises(ValueError, match="HEAD differs"):
-        module.source_manifest(ROOT, ["native.json", "cost.json", "replay.json"])
+        source_manifest(ROOT, ["native.json", "cost.json", "replay.json"])
 
 
 @pytest.mark.parametrize("raw", [b'{"x":1,"x":2}', b'{"x":NaN}', b'{"x":Infinity}'])

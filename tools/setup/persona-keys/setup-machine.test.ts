@@ -22,7 +22,7 @@ import { resolveCaDisposition } from "./ca.ts";
 import { setupMachine, formatSetupMachine, type SetupMachineOptions } from "./setup-machine.ts";
 
 const PUB = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDwJVbQNiFzUCiOhc mymac (zeta-machine)";
-const CERT = "ssh-ed25519-cert-v01@openssh.com AAAAI" + "cert-public-text aaron@mymac";
+const CERT = `ssh-ed25519-cert-v01@openssh.com ${"AAAAI"}cert-public-text aaron@mymac`;
 
 /** A counting underlying biometric door — records every HUMAN-facing prompt so a test can
  *  assert it fired exactly once (the one-fingerprint property). Returns `ok` per the fixture. */

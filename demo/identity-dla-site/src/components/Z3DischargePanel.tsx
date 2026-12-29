@@ -22,10 +22,6 @@ import { useEffect, useMemo, useRef } from "react";
 const STICKING_THRESHOLD = 1 / (3 * Math.SQRT2);
 const LOEWNER_TARGET = Math.log(3 * Math.SQRT2); // ~ 1.447 nats
 
-// Analytic S_Loew at tStar = kappa*STICKING_THRESHOLD:
-// S_Loew(tStar) = -ln(tStar/kappa) = -ln(STICKING_THRESHOLD) = ln(3*sqrt(2)) -- exact, kappa-independent
-const ANALYTIC_VALUE = -Math.log(STICKING_THRESHOLD); // = ln(3*sqrt(2)) ~ 1.4427
-
 interface KappaResult {
   kappa: number;
   label: string;

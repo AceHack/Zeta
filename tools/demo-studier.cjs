@@ -13,7 +13,7 @@
  *   exit  : 0 learned something, non-zero learned nothing
  */
 
-const { readdirSync, readFileSync, statSync } = require("node:fs");
+const { readdirSync, readFileSync } = require("node:fs");
 const { join } = require("node:path");
 
 let input = "";

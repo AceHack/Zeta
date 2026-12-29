@@ -333,7 +333,7 @@ def check_root(r):
     kind = r['Outcome']['Kind']
     if kind == 'enclosure':
         v = r['Outcome']['Value']
-        lo, hi = interval(v['LogRatio'])
+        _ = interval(v['LogRatio'])
         ml, mh = interval(v['Mean'])
         vl, vh = interval(v['Variance'])
         assert vl > 0 and mh - ml <= Fraction(1, 10**50) and vh - vl <= Fraction(1, 10**50)
